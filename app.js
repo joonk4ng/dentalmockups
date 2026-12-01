@@ -1,9 +1,9 @@
 // ==========================================================================
-// Sunrise Dental of Eugene — Swiss Midnight Hybrid Interactive Script
+// Sunrise Dental of Eugene — Swiss Midnight (Warm & Patient-First) Script
 // ==========================================================================
 
 document.addEventListener('DOMContentLoaded', () => {
-  // --- 1. Clinical Protocol Tab Switcher ---
+  // --- 1. Care Discipline Tab Switcher ---
   const protocolTabs = document.querySelectorAll('.protocol-tab');
   const protocolPanes = document.querySelectorAll('.protocol-pane');
   const heroIndexLinks = document.querySelectorAll('.index-item[data-protocol]');
@@ -35,7 +35,40 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // --- 2. Mobile Navigation Drawer ---
+  // --- 2. Interactive FAQ Accordion ---
+  const faqItems = document.querySelectorAll('.faq-item');
+
+  faqItems.forEach((item) => {
+    const trigger = item.querySelector('.faq-question');
+    if (!trigger) return;
+
+    trigger.addEventListener('click', () => {
+      const isCurrentlyOpen = item.classList.contains('open');
+
+      faqItems.forEach((other) => {
+        other.classList.remove('open');
+        const btn = other.querySelector('.faq-question');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+      });
+
+      if (!isCurrentlyOpen) {
+        item.classList.add('open');
+        trigger.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+
+  // --- 3. Interactive Comfort Preference Toggles in Booking Card ---
+  const comfortPills = document.querySelectorAll('.comfort-pill');
+
+  comfortPills.forEach((pill) => {
+    pill.addEventListener('click', () => {
+      const selected = pill.classList.toggle('selected');
+      pill.setAttribute('aria-pressed', selected ? 'true' : 'false');
+    });
+  });
+
+  // --- 4. Mobile Navigation Drawer ---
   const mobileMenuBtn = document.getElementById('mobileMenuBtn');
   const mobileDrawer = document.getElementById('mobileDrawer');
 
@@ -53,10 +86,11 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // --- 3. Consultation Request Form Handling ---
+  // --- 5. Consultation Request Form Handling ---
   const consultationForm = document.getElementById('consultationForm');
   const formSuccess = document.getElementById('formSuccess');
   const resetBookingBtn = document.getElementById('resetBookingBtn');
+  const confirmComfortNote = document.getElementById('confirmComfortNote');
 
   if (consultationForm && formSuccess) {
     consultationForm.addEventListener('submit', (e) => {
@@ -67,10 +101,23 @@ document.addEventListener('DOMContentLoaded', () => {
       const day = document.getElementById('preferredDay').value;
       const focus = document.getElementById('clinicalFocus').value;
 
-      document.getElementById('confirmName').textContent = name || 'Patient';
+      const selectedComforts = Array.from(
+        document.querySelectorAll('.comfort-pill.selected')
+      ).map((el) => el.getAttribute('data-comfort'));
+
+      document.getElementById('confirmName').textContent = name || 'Neighbor';
       document.getElementById('confirmPhone').textContent = phone || 'your phone';
       document.getElementById('confirmDay').textContent = day || 'your preferred day';
       document.getElementById('confirmFocus').textContent = focus || 'appointment';
+
+      if (confirmComfortNote) {
+        if (selectedComforts.length > 0) {
+          confirmComfortNote.textContent = `Comfort preferences noted: ${selectedComforts.join(', ')}.`;
+          confirmComfortNote.style.display = 'block';
+        } else {
+          confirmComfortNote.style.display = 'none';
+        }
+      }
 
       consultationForm.classList.add('hidden');
       formSuccess.classList.add('active');
@@ -79,14 +126,79 @@ document.addEventListener('DOMContentLoaded', () => {
     if (resetBookingBtn) {
       resetBookingBtn.addEventListener('click', () => {
         consultationForm.reset();
+        comfortPills.forEach((pill) => {
+          pill.classList.remove('selected');
+          pill.setAttribute('aria-pressed', 'false');
+        });
         consultationForm.classList.remove('hidden');
         formSuccess.classList.remove('active');
       });
     }
   }
 
-  // --- 4. Smooth Anchor Scrolling with Sticky Header Offset ---
+  // --- 6. Smile Gallery Category Filter ---
+  const galleryFilterBtns = document.querySelectorAll('.gallery-filter-btn');
+  const galleryCards = document.querySelectorAll('.gallery-card');
+
+  galleryFilterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const filter = btn.getAttribute('data-filter');
+
+      galleryFilterBtns.forEach((item) => item.classList.remove('active'));
+      btn.classList.add('active');
+
+      galleryCards.forEach((card) => {
+        const category = card.getAttribute('data-category');
+        const shouldShow = filter === 'all' || category === filter;
+        card.classList.toggle('hidden-card', !shouldShow);
+      });
+    });
+  });
+
+  // --- 7. Pre-fill Booking Form Focus from Promotions / Gallery CTAs ---
+  const clinicalFocusSelect = document.getElementById('clinicalFocus');
+  document.querySelectorAll('[data-prefill-focus]').forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      const desiredFocus = trigger.getAttribute('data-prefill-focus');
+      if (clinicalFocusSelect && desiredFocus) {
+        clinicalFocusSelect.value = desiredFocus;
+      }
+      if (consultationForm && formSuccess) {
+        consultationForm.classList.remove('hidden');
+        formSuccess.classList.remove('active');
+      }
+    });
+  });
+
+  // --- 8. Smooth Anchor Scrolling & Active Top-Bar Highlighting ---
   const siteHeader = document.querySelector('.site-header');
+  const navLinks = document.querySelectorAll('.desktop-nav .nav-link');
+  const trackedSections = Array.from(navLinks)
+    .map((link) => {
+      const href = link.getAttribute('href');
+      const el = href && href !== '#top' ? document.querySelector(href) : null;
+      return { link, href, el };
+    });
+
+  const updateActiveNav = () => {
+    const headerHeight = siteHeader ? siteHeader.offsetHeight : 0;
+    const scrollPos = window.scrollY + headerHeight + 80;
+    let activeHref = '#top';
+
+    trackedSections.forEach(({ href, el }) => {
+      if (el && el.offsetTop <= scrollPos) {
+        activeHref = href;
+      }
+    });
+
+    navLinks.forEach((link) => {
+      link.classList.toggle('active', link.getAttribute('href') === activeHref);
+    });
+  };
+
+  window.addEventListener('scroll', updateActiveNav, { passive: true });
+  updateActiveNav();
+
   document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     anchor.addEventListener('click', (e) => {
       const targetId = anchor.getAttribute('href');
