@@ -91,12 +91,51 @@
 
       <nav class="desktop-nav" aria-label="Primary Navigation">
         <a href="#top" class="nav-link active">Home</a>
-        <a href="#about" class="nav-link">About</a>
-        <a href="#services" class="nav-link">Services</a>
+
+        <div class="nav-dropdown">
+          <a href="#about" class="nav-link nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">
+            About <span class="nav-caret" aria-hidden="true">▾</span>
+          </a>
+          <div class="dropdown-menu" role="menu">
+            <a href="#our-team" role="menuitem">Our Team</a>
+            <a href="#technology" role="menuitem">Technology</a>
+            <a href="#office-pictures" role="menuitem">Office Pictures</a>
+          </div>
+        </div>
+
+        <div class="nav-dropdown">
+          <a href="#services" class="nav-link nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">
+            Services <span class="nav-caret" aria-hidden="true">▾</span>
+          </a>
+          <div class="dropdown-menu dropdown-menu-wide" role="menu">
+            <a href="#service-implants" role="menuitem">Dental Implants</a>
+            <a href="#service-root-canals" role="menuitem">Root Canals</a>
+            <a href="#service-general" role="menuitem">General Dentistry</a>
+            <a href="#service-emergency" role="menuitem">Emergency Dentistry</a>
+            <a href="#service-childrens" role="menuitem">Children’s Dentistry</a>
+            <a href="#service-cosmetic" role="menuitem">Cosmetic Dentistry</a>
+            <a href="#service-crowns-bridges" role="menuitem">Crowns and Bridges</a>
+            <a href="#service-dentures" role="menuitem">Full and Partial Dentures</a>
+            <a href="#service-extraction" role="menuitem">Tooth Extraction</a>
+            <a href="#service-digital-tech" role="menuitem">Digital Technology</a>
+          </div>
+        </div>
+
         <a href="#smile-gallery" class="nav-link">Smile Gallery</a>
         <a href="#testimonials" class="nav-link">Testimonials</a>
         <a href="#promotions" class="nav-link">Promotions</a>
-        <a href="#patient-info" class="nav-link">Patient Info</a>
+
+        <div class="nav-dropdown">
+          <a href="#patient-info" class="nav-link nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">
+            Patient Info <span class="nav-caret" aria-hidden="true">▾</span>
+          </a>
+          <div class="dropdown-menu" role="menu">
+            <a href="#patient-forms" role="menuitem">Forms</a>
+            <a href="#patient-financial" role="menuitem">Financial</a>
+            <a href="#patient-faqs" role="menuitem">FAQs</a>
+          </div>
+        </div>
+
         <a href="#contact" class="nav-link">Contact</a>
       </nav>
 
@@ -111,12 +150,54 @@
     <!-- Mobile Drawer -->
     <div class="mobile-drawer" id="mobileDrawer">
       <a href="#top">Home</a>
-      <a href="#about">About</a>
-      <a href="#services">Services</a>
+
+      <div class="mobile-submenu">
+        <div class="mobile-submenu-head">
+          <a href="#about">About</a>
+          <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-label="Toggle About submenu">+</button>
+        </div>
+        <div class="mobile-submenu-links">
+          <a href="#our-team">Our Team</a>
+          <a href="#technology">Technology</a>
+          <a href="#office-pictures">Office Pictures</a>
+        </div>
+      </div>
+
+      <div class="mobile-submenu">
+        <div class="mobile-submenu-head">
+          <a href="#services">Services</a>
+          <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-label="Toggle Services submenu">+</button>
+        </div>
+        <div class="mobile-submenu-links">
+          <a href="#service-implants">Dental Implants</a>
+          <a href="#service-root-canals">Root Canals</a>
+          <a href="#service-general">General Dentistry</a>
+          <a href="#service-emergency">Emergency Dentistry</a>
+          <a href="#service-childrens">Children’s Dentistry</a>
+          <a href="#service-cosmetic">Cosmetic Dentistry</a>
+          <a href="#service-crowns-bridges">Crowns and Bridges</a>
+          <a href="#service-dentures">Full and Partial Dentures</a>
+          <a href="#service-extraction">Tooth Extraction</a>
+          <a href="#service-digital-tech">Digital Technology</a>
+        </div>
+      </div>
+
       <a href="#smile-gallery">Smile Gallery</a>
       <a href="#testimonials">Testimonials</a>
       <a href="#promotions">Promotions</a>
-      <a href="#patient-info">Patient Info</a>
+
+      <div class="mobile-submenu">
+        <div class="mobile-submenu-head">
+          <a href="#patient-info">Patient Info</a>
+          <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-label="Toggle Patient Info submenu">+</button>
+        </div>
+        <div class="mobile-submenu-links">
+          <a href="#patient-forms">Forms</a>
+          <a href="#patient-financial">Financial</a>
+          <a href="#patient-faqs">FAQs</a>
+        </div>
+      </div>
+
       <a href="#contact">Contact</a>
       <a href="tel:5415550123" class="drawer-phone">📞 Call Our Front Desk: (541) 555-0123</a>
       <a href="#booking-card" class="btn btn-gold btn-full">Schedule a Visit &rarr;</a>
@@ -270,18 +351,106 @@
             </div>
           </div>
 
-          <aside class="about-team-card">
+          <aside class="about-team-card" id="our-team">
             <div class="team-photo-slot">
               <img src="assets/clinic-welcome.jpg" alt="Sunrise Dental of Eugene care team welcoming a patient" class="team-photo">
-              <span class="team-photo-badge">EUGENE CARE TEAM</span>
+              <span class="team-photo-badge">OUR TEAM</span>
             </div>
             <div class="team-card-body">
-              <span class="mono-pill gold">MEET THE TEAM</span>
+              <span class="mono-pill gold">OUR TEAM</span>
               <h3>Led by Compassionate Local Clinicians</h3>
               <p>From gentle hygienists to our welcoming front desk on River Road, our team takes pride in knowing our Eugene patients by name and tailoring every visit to your comfort.</p>
               <a href="#contact" class="link-sky">Meet Us in Person &rarr;</a>
             </div>
           </aside>
+        </div>
+
+        <!-- Technology Spotlight -->
+        <div class="about-subblock" id="technology">
+          <div class="subblock-head">
+            <div>
+              <span class="section-code">TECHNOLOGY</span>
+              <h3>Gentle, Modern Dental Technology</h3>
+            </div>
+            <p class="section-lead">Thoughtfully chosen tools that make diagnostics clearer, faster, and far more comfortable.</p>
+          </div>
+          <div class="tech-grid">
+            <div class="tech-card">
+              <span class="spec-label">01 / DIGITAL 3D SCANNER</span>
+              <strong>No Messy Putty Impressions</strong>
+              <p>Fast optical camera scans create accurate 3D models for crowns, retainers, and aligners without gagging.</p>
+            </div>
+            <div class="tech-card">
+              <span class="spec-label">02 / LOW-DOSE X-RAYS</span>
+              <strong>Ultra-Low Radiation Imaging</strong>
+              <p>High-definition digital sensors reduce radiation exposure while giving crisp views of root and bone health.</p>
+            </div>
+            <div class="tech-card">
+              <span class="spec-label">03 / INTRAORAL CAMERAS</span>
+              <strong>See What We See Together</strong>
+              <p>Tiny chairside cameras display clear close-up photos so every treatment recommendation makes complete sense.</p>
+            </div>
+            <div class="tech-card">
+              <span class="spec-label">04 / WARM-WATER HYGIENE</span>
+              <strong>Sensitive-Tooth Friendly</strong>
+              <p>Temperature-warmed ultrasonic cleanings keep sensitive gums comfortable from start to finish.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Office Pictures (Fillable Slots) -->
+        <div class="about-subblock" id="office-pictures">
+          <div class="subblock-head">
+            <div>
+              <span class="section-code">OFFICE PICTURES</span>
+              <h3>Inside Our River Road Sanctuary</h3>
+            </div>
+            <p class="section-lead">Designed to feel warm and calming from the moment you walk in—swap in additional clinic photos anytime.</p>
+          </div>
+          <!--
+            HOW TO ADD MORE OFFICE PICTURES:
+            Replace any .photo-placeholder below with:
+            <img src="assets/your-office-photo.jpg" alt="Room description" class="office-photo">
+          -->
+          <div class="office-photos-grid">
+            <figure class="office-photo-card">
+              <div class="office-photo-frame">
+                <img src="assets/clinic-welcome.jpg" alt="Sunrise Dental of Eugene sunlit welcome lounge" class="office-photo">
+              </div>
+              <figcaption>
+                <strong>Welcome Lounge</strong>
+                <span>Warm cedar accents, natural light, and unhurried check-in.</span>
+              </figcaption>
+            </figure>
+
+            <figure class="office-photo-card">
+              <div class="office-photo-frame">
+                <div class="photo-placeholder">
+                  <span class="placeholder-icon">+</span>
+                  <span class="placeholder-label">Add Treatment Suite Photo</span>
+                  <span class="placeholder-hint">Recommended 16:10</span>
+                </div>
+              </div>
+              <figcaption>
+                <strong>Calm Treatment Suites</strong>
+                <span>Ceiling TVs, cozy blankets, and quiet sound-reducing care rooms.</span>
+              </figcaption>
+            </figure>
+
+            <figure class="office-photo-card">
+              <div class="office-photo-frame">
+                <div class="photo-placeholder">
+                  <span class="placeholder-icon">+</span>
+                  <span class="placeholder-label">Add Comfort Bar / Exterior Photo</span>
+                  <span class="placeholder-hint">Recommended 16:10</span>
+                </div>
+              </div>
+              <figcaption>
+                <strong>River Road Entrance &amp; Lounge</strong>
+                <span>Ground-level entry with dedicated off-street patient parking.</span>
+              </figcaption>
+            </figure>
+          </div>
         </div>
 
         <div class="care-subhead" id="care">
@@ -432,61 +601,105 @@
           <p class="section-lead">Thoughtful care for kids, parents, and grandparents—plus cozy amenities designed to put nervous patients at ease.</p>
         </div>
 
-        <div class="swiss-cards-grid">
-          <article class="swiss-card">
+        <div class="services-directory-grid">
+          <article class="swiss-card service-item-card" id="service-implants">
             <div class="card-top-row">
               <span class="card-idx">01</span>
-              <span class="card-badge-sky">FAMILY & KIDS</span>
-            </div>
-            <h3>Cleanings & Pediatric Care</h3>
-            <p>Friendly, patient appointments for children and adults—with side-by-side family scheduling available.</p>
-            <ul class="card-bullets">
-              <li>Gentle checkups & digital X-rays</li>
-              <li>Kid-friendly sealants & fluoride</li>
-              <li>Zero-judgment supportive guidance</li>
-            </ul>
-          </article>
-
-          <article class="swiss-card">
-            <div class="card-top-row">
-              <span class="card-idx">02</span>
               <span class="card-badge-sky">RESTORATIVE</span>
             </div>
-            <h3>Crowns, Implants & Fillings</h3>
-            <p>Strong, comfortable repairs that blend naturally with your teeth and protect long-term bite health.</p>
-            <ul class="card-bullets">
-              <li>Mercury-free tooth-colored fillings</li>
-              <li>Custom ceramic crowns & bridges</li>
-              <li>Dental implant restorations</li>
-            </ul>
+            <h3>Dental Implants</h3>
+            <p>Long-lasting, natural-looking tooth replacements designed to restore full chewing strength and protect jawbone health.</p>
+            <a href="#booking-card" class="service-card-link" data-prefill-focus="New Patient Visit">Schedule Implant Consult &rarr;</a>
           </article>
 
-          <article class="swiss-card card-gold-border">
+          <article class="swiss-card service-item-card" id="service-root-canals">
             <div class="card-top-row">
-              <span class="card-idx gold-text">03</span>
-              <span class="card-badge-gold">COSMETIC</span>
+              <span class="card-idx">02</span>
+              <span class="card-badge-sky">TOOTH SAVING</span>
             </div>
-            <h3>Whitening & Smile Design</h3>
-            <p>Subtle, confidence-boosting cosmetic care tailored to keep your smile looking healthy and natural.</p>
-            <ul class="card-bullets">
-              <li>In-office gentle laser whitening</li>
-              <li>Clear aligner teeth straightening</li>
-              <li>Custom porcelain veneers</li>
-            </ul>
+            <h3>Root Canals</h3>
+            <p>Gentle, modern root canal therapy focused on relieving deep tooth pain and preserving your natural tooth comfortably.</p>
+            <a href="#booking-card" class="service-card-link" data-prefill-focus="Toothache / Urgent">Ask About Pain-Free Care &rarr;</a>
           </article>
 
-          <article class="swiss-card">
+          <article class="swiss-card service-item-card" id="service-general">
+            <div class="card-top-row">
+              <span class="card-idx">03</span>
+              <span class="card-badge-sky">PREVENTIVE</span>
+            </div>
+            <h3>General Dentistry</h3>
+            <p>Thorough exams, warm-water cleanings, gum health support, and tooth-colored fillings to keep everyday oral health effortless.</p>
+            <a href="#booking-card" class="service-card-link" data-prefill-focus="Cleaning & Checkup">Book Cleaning &amp; Exam &rarr;</a>
+          </article>
+
+          <article class="swiss-card service-item-card" id="service-emergency">
             <div class="card-top-row">
               <span class="card-idx">04</span>
               <span class="card-badge-sky">SAME-DAY</span>
             </div>
-            <h3>Emergency Dental Visits</h3>
-            <p>Prompt, compassionate attention for sudden toothaches, chipped teeth, or lost crowns.</p>
-            <ul class="card-bullets">
-              <li>Weekday same-day urgent openings</li>
-              <li>Calm pain-relief focus</li>
-              <li>Clear recovery options</li>
-            </ul>
+            <h3>Emergency Dentistry</h3>
+            <p>Reserved weekday openings for sudden toothaches, chipped teeth, swelling, or lost crowns so you get relief fast.</p>
+            <a href="#booking-card" class="service-card-link" data-prefill-focus="Toothache / Urgent">Request Urgent Visit &rarr;</a>
+          </article>
+
+          <article class="swiss-card service-item-card" id="service-childrens">
+            <div class="card-top-row">
+              <span class="card-idx">05</span>
+              <span class="card-badge-sky">FAMILY &amp; KIDS</span>
+            </div>
+            <h3>Children’s Dentistry</h3>
+            <p>Patience-first visits for kids and teens with gentle cleanings, protective sealants, and side-by-side family scheduling.</p>
+            <a href="#booking-card" class="service-card-link" data-prefill-focus="Family / Kids Visit">Book Family Visit &rarr;</a>
+          </article>
+
+          <article class="swiss-card card-gold-border service-item-card" id="service-cosmetic">
+            <div class="card-top-row">
+              <span class="card-idx gold-text">06</span>
+              <span class="card-badge-gold">COSMETIC</span>
+            </div>
+            <h3>Cosmetic Dentistry</h3>
+            <p>Custom porcelain veneers, gentle laser whitening, bonding, and clear aligners tailored to look naturally like you.</p>
+            <a href="#booking-card" class="service-card-link" data-prefill-focus="Whitening / Cosmetic">Explore Smile Design &rarr;</a>
+          </article>
+
+          <article class="swiss-card service-item-card" id="service-crowns-bridges">
+            <div class="card-top-row">
+              <span class="card-idx">07</span>
+              <span class="card-badge-sky">CUSTOM CERAMIC</span>
+            </div>
+            <h3>Crowns and Bridges</h3>
+            <p>Metal-free ceramic crowns and seamless dental bridges custom-shaded to match surrounding enamel and restore bite balance.</p>
+            <a href="#booking-card" class="service-card-link" data-prefill-focus="New Patient Visit">Request Crown Evaluation &rarr;</a>
+          </article>
+
+          <article class="swiss-card service-item-card" id="service-dentures">
+            <div class="card-top-row">
+              <span class="card-idx">08</span>
+              <span class="card-badge-sky">RESTORATIVE</span>
+            </div>
+            <h3>Full and Partial Dentures</h3>
+            <p>Thoughtfully fitted, comfortable full, partial, and implant-supported dentures crafted for natural speech and confident meals.</p>
+            <a href="#booking-card" class="service-card-link" data-prefill-focus="New Patient Visit">Schedule Fit Consultation &rarr;</a>
+          </article>
+
+          <article class="swiss-card service-item-card" id="service-extraction">
+            <div class="card-top-row">
+              <span class="card-idx">09</span>
+              <span class="card-badge-sky">GENTLE ORAL CARE</span>
+            </div>
+            <h3>Tooth Extraction</h3>
+            <p>Calm, carefully numbed simple and wisdom tooth extractions with clear aftercare instructions and replacement options.</p>
+            <a href="#booking-card" class="service-card-link" data-prefill-focus="Toothache / Urgent">Schedule Assessment &rarr;</a>
+          </article>
+
+          <article class="swiss-card service-item-card" id="service-digital-tech">
+            <div class="card-top-row">
+              <span class="card-idx">10</span>
+              <span class="card-badge-sky">PRECISION CARE</span>
+            </div>
+            <h3>Digital Technology</h3>
+            <p>Putty-free 3D intraoral scanning, low-dose digital X-rays, and chairside imaging for accurate, pressure-free care plans.</p>
+            <a href="#technology" class="service-card-link">See Our Tech &rarr;</a>
           </article>
         </div>
 
@@ -757,22 +970,22 @@
         </div>
 
         <div class="patient-info-grid">
-          <article class="info-card">
-            <span class="card-idx">01</span>
-            <h3>First Visit &amp; Intake Forms</h3>
+          <article class="info-card" id="patient-forms">
+            <span class="card-idx">01 / FORMS</span>
+            <h3>First Visit &amp; Patient Forms</h3>
             <p>Plan to arrive 10 minutes early with your photo ID and insurance card (if applicable). Want a head start? Ask for our quick digital intake link when we confirm your visit.</p>
             <span class="info-tag">Digital or Paper Forms Available</span>
           </article>
 
-          <article class="info-card">
-            <span class="card-idx">02</span>
-            <h3>Insurance &amp; Flexible Payment</h3>
-            <p>We gladly file claims for Delta Dental, MetLife, Cigna, Aetna, BlueCross, and most PPO plans. We also accept HSA/FSA cards and provide clear written estimates upfront.</p>
-            <span class="info-tag">Claims Filed On Your Behalf</span>
+          <article class="info-card" id="patient-financial">
+            <span class="card-idx">02 / FINANCIAL</span>
+            <h3>Insurance &amp; Financial Options</h3>
+            <p>We gladly file claims for Delta Dental, MetLife, Cigna, Aetna, BlueCross, and most PPO plans. We also accept HSA/FSA cards, offer our in-house membership, and give written estimates upfront.</p>
+            <span class="info-tag">Transparent Estimates &amp; Claims Filed</span>
           </article>
 
           <article class="info-card">
-            <span class="card-idx">03</span>
+            <span class="card-idx">03 / ACCESS</span>
             <h3>Parking &amp; Accessibility</h3>
             <p>Enjoy free dedicated off-street parking right outside our River Road entrance, with step-free ground-level access, stroller-friendly hallways, and quiet suites.</p>
             <span class="info-tag">1234 River Rd • Ground-Level Entry</span>
@@ -780,7 +993,7 @@
         </div>
 
         <!-- Interactive FAQ Accordion -->
-        <div class="faq-block">
+        <div class="faq-block" id="patient-faqs">
           <div class="faq-intro">
             <span class="section-code">COMMON QUESTIONS</span>
             <h3>Answers Before You Visit</h3>

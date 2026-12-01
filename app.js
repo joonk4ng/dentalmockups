@@ -68,7 +68,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // --- 4. Mobile Navigation Drawer ---
+  // --- 4. Mobile Navigation Drawer & Expandable Submenus ---
   const mobileMenuBtn = document.getElementById('mobileMenuBtn');
   const mobileDrawer = document.getElementById('mobileDrawer');
 
@@ -78,6 +78,15 @@ document.addEventListener('DOMContentLoaded', () => {
       mobileMenuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
     });
 
+    mobileDrawer.querySelectorAll('.mobile-sub-toggle').forEach((toggle) => {
+      toggle.addEventListener('click', () => {
+        const submenu = toggle.closest('.mobile-submenu');
+        if (!submenu) return;
+        const isExpanded = submenu.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', isExpanded ? 'true' : 'false');
+      });
+    });
+
     mobileDrawer.querySelectorAll('a').forEach((link) => {
       link.addEventListener('click', () => {
         mobileDrawer.classList.remove('open');
@@ -85,6 +94,49 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
   }
+
+  // --- 4b. Desktop Dropdown Accessibility & Click Behavior ---
+  const navDropdowns = document.querySelectorAll('.nav-dropdown');
+
+  const closeAllDropdowns = () => {
+    navDropdowns.forEach((dd) => {
+      dd.classList.remove('open');
+      const trigger = dd.querySelector('.nav-dropdown-trigger');
+      if (trigger) trigger.setAttribute('aria-expanded', 'false');
+    });
+  };
+
+  navDropdowns.forEach((dd) => {
+    const trigger = dd.querySelector('.nav-dropdown-trigger');
+    dd.addEventListener('mouseenter', () => {
+      if (trigger) trigger.setAttribute('aria-expanded', 'true');
+    });
+    dd.addEventListener('mouseleave', () => {
+      if (!dd.classList.contains('open') && trigger) {
+        trigger.setAttribute('aria-expanded', 'false');
+      }
+    });
+    dd.querySelectorAll('.dropdown-menu a').forEach((item) => {
+      item.addEventListener('click', () => {
+        closeAllDropdowns();
+        if (document.activeElement instanceof HTMLElement) {
+          document.activeElement.blur();
+        }
+      });
+    });
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeAllDropdowns();
+    }
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!(e.target instanceof Element) || !e.target.closest('.nav-dropdown')) {
+      closeAllDropdowns();
+    }
+  });
 
   // --- 5. Consultation Request Form Handling ---
   const consultationForm = document.getElementById('consultationForm');
@@ -214,8 +266,15 @@ document.addEventListener('DOMContentLoaded', () => {
       if (targetEl) {
         e.preventDefault();
         const headerHeight = siteHeader ? siteHeader.offsetHeight : 0;
-        const targetTop = targetEl.getBoundingClientRect().top + window.scrollY - headerHeight - 12;
+        const targetTop = targetEl.getBoundingClientRect().top + window.scrollY - headerHeight - 16;
         window.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
+
+        if (targetEl.matches('.service-item-card, .info-card, .about-team-card, .about-subblock, .faq-block')) {
+          targetEl.classList.remove('anchor-highlight');
+          void targetEl.offsetWidth;
+          targetEl.classList.add('anchor-highlight');
+          setTimeout(() => targetEl.classList.remove('anchor-highlight'), 1800);
+        }
       }
     });
   });
