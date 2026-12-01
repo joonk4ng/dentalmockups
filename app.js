@@ -1,135 +1,110 @@
 // ==========================================================================
-// Sunrise Dental of Eugene - 7-Theme & Mobile-Optimized Script
+// Sunrise Dental of Eugene — Swiss Midnight Hybrid Interactive Script
 // ==========================================================================
 
 document.addEventListener('DOMContentLoaded', () => {
+  // --- 1. Clinical Protocol Tab Switcher ---
+  const protocolTabs = document.querySelectorAll('.protocol-tab');
+  const protocolPanes = document.querySelectorAll('.protocol-pane');
+  const heroIndexLinks = document.querySelectorAll('.index-item[data-protocol]');
 
-  // --- 1. Interactive 7-Option Design Switcher ---
-  const switcherPills = document.querySelectorAll('.switcher-pill');
-  const validThemes = [
-    'bento',        // 1. Bento Grid (Modern Apple/Linear Tech)
-    'scandinavian', // 2. Scandinavian (Airy & Architectural)
-    'editorial',    // 3. Editorial Spa (Boutique Wellness Club)
-    'swiss',        // 4. Swiss Modernist (Bold Authority & Grid)
-    'glass',        // 5. Soft Glassmorphism (Frosted Bio-Clean)
-    'midnight',     // 6. Midnight Sunrise (Luxury Cosmetic Dark Mode)
-    'classic'       // 7. Warm & Plain (Original Eugene Community)
-  ];
-
-  const setTheme = (themeName, shouldScroll = false) => {
-    if (!validThemes.includes(themeName)) themeName = 'bento';
-
-    // Set body class
-    document.body.className = `theme-${themeName}`;
-
-    // Update active pill state
-    switcherPills.forEach(pill => {
-      const isTarget = pill.getAttribute('data-theme') === themeName;
-      pill.classList.toggle('active', isTarget);
-      pill.setAttribute('aria-selected', isTarget ? 'true' : 'false');
+  const activateProtocol = (tabId) => {
+    protocolTabs.forEach((tab) => {
+      const isMatch = tab.getAttribute('data-tab') === tabId;
+      tab.classList.toggle('active', isMatch);
+      tab.setAttribute('aria-selected', isMatch ? 'true' : 'false');
     });
 
-    // Store in localStorage & update URL hash quietly
-    try {
-      localStorage.setItem('sunrise_selected_theme', themeName);
-      if (history.replaceState) {
-        history.replaceState(null, '', `#${themeName}`);
-      }
-    } catch (e) {}
-
-    // Scroll to top of content smoothly if user tapped a button
-    if (shouldScroll) {
-      const mainContent = document.getElementById('main-content');
-      if (mainContent) {
-        mainContent.scrollIntoView({ behavior: 'smooth' });
-      }
-    }
+    protocolPanes.forEach((pane) => {
+      pane.classList.toggle('active', pane.id === `pane-${tabId}`);
+    });
   };
 
-  // Attach click listener to each option pill
-  switcherPills.forEach(pill => {
-    pill.addEventListener('click', () => {
-      const targetTheme = pill.getAttribute('data-theme');
-      setTheme(targetTheme, true);
+  protocolTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      activateProtocol(tab.getAttribute('data-tab'));
     });
   });
 
-  // Check URL hash or localStorage on page load
-  const hashTheme = window.location.hash.replace('#', '').toLowerCase();
-  const storedTheme = localStorage.getItem('sunrise_selected_theme');
-  if (validThemes.includes(hashTheme)) {
-    setTheme(hashTheme, false);
-  } else if (validThemes.includes(storedTheme)) {
-    setTheme(storedTheme, false);
-  } else {
-    setTheme('bento', false);
-  }
+  heroIndexLinks.forEach((link) => {
+    link.addEventListener('click', () => {
+      const targetProtocol = link.getAttribute('data-protocol');
+      if (targetProtocol) {
+        activateProtocol(targetProtocol);
+      }
+    });
+  });
 
-
-  // --- 2. Mobile Drawer Navigation ---
+  // --- 2. Mobile Navigation Drawer ---
   const mobileMenuBtn = document.getElementById('mobileMenuBtn');
   const mobileDrawer = document.getElementById('mobileDrawer');
 
   if (mobileMenuBtn && mobileDrawer) {
     mobileMenuBtn.addEventListener('click', () => {
-      mobileDrawer.classList.toggle('open');
+      const isOpen = mobileDrawer.classList.toggle('open');
+      mobileMenuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
     });
 
-    // Close drawer when any link is clicked
-    mobileDrawer.querySelectorAll('a').forEach(link => {
+    mobileDrawer.querySelectorAll('a').forEach((link) => {
       link.addEventListener('click', () => {
         mobileDrawer.classList.remove('open');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
       });
     });
   }
 
+  // --- 3. Consultation Request Form Handling ---
+  const consultationForm = document.getElementById('consultationForm');
+  const formSuccess = document.getElementById('formSuccess');
+  const resetBookingBtn = document.getElementById('resetBookingBtn');
 
-  // --- 3. Interactive Appointment Form ---
-  const appointmentForm = document.getElementById('appointmentForm');
-  const bookingSuccess = document.getElementById('bookingSuccess');
-  const successPatient = document.getElementById('successPatient');
-  const successNumber = document.getElementById('successNumber');
-  const newRequestBtn = document.getElementById('newRequestBtn');
-
-  if (appointmentForm && bookingSuccess) {
-    appointmentForm.addEventListener('submit', (e) => {
+  if (consultationForm && formSuccess) {
+    consultationForm.addEventListener('submit', (e) => {
       e.preventDefault();
 
-      const nameVal = document.getElementById('pName').value.trim();
-      const phoneVal = document.getElementById('pPhone').value.trim();
+      const name = document.getElementById('patientName').value.trim();
+      const phone = document.getElementById('patientPhone').value.trim();
+      const day = document.getElementById('preferredDay').value;
+      const focus = document.getElementById('clinicalFocus').value;
 
-      if (successPatient) successPatient.textContent = nameVal || 'Neighbor';
-      if (successNumber) successNumber.textContent = phoneVal || 'your phone number';
+      document.getElementById('confirmName').textContent = name || 'Patient';
+      document.getElementById('confirmPhone').textContent = phone || 'your phone';
+      document.getElementById('confirmDay').textContent = day || 'your preferred day';
+      document.getElementById('confirmFocus').textContent = focus || 'appointment';
 
-      appointmentForm.classList.add('hidden');
-      bookingSuccess.classList.add('active');
+      consultationForm.classList.add('hidden');
+      formSuccess.classList.add('active');
     });
 
-    if (newRequestBtn) {
-      newRequestBtn.addEventListener('click', () => {
-        appointmentForm.reset();
-        appointmentForm.classList.remove('hidden');
-        bookingSuccess.classList.remove('active');
+    if (resetBookingBtn) {
+      resetBookingBtn.addEventListener('click', () => {
+        consultationForm.reset();
+        consultationForm.classList.remove('hidden');
+        formSuccess.classList.remove('active');
       });
     }
   }
 
+  // --- 4. Smooth Anchor Scrolling with Sticky Header Offset ---
+  const siteHeader = document.querySelector('.site-header');
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener('click', (e) => {
+      const targetId = anchor.getAttribute('href');
+      if (!targetId || targetId === '#') return;
 
-  // --- 4. Smooth Anchor Scrolling ---
-  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-      const targetId = this.getAttribute('href');
-      if (targetId === '#' || targetId === '#top') {
+      if (targetId === '#top') {
         e.preventDefault();
         window.scrollTo({ top: 0, behavior: 'smooth' });
         return;
       }
+
       const targetEl = document.querySelector(targetId);
       if (targetEl) {
         e.preventDefault();
-        targetEl.scrollIntoView({ behavior: 'smooth' });
+        const headerHeight = siteHeader ? siteHeader.offsetHeight : 0;
+        const targetTop = targetEl.getBoundingClientRect().top + window.scrollY - headerHeight - 12;
+        window.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
       }
     });
   });
-
 });

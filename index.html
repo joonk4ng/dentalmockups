@@ -3,18 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-  <title>Sunrise Dental of Eugene | Interactive Design Mockups</title>
-  <meta name="description" content="Explore 7 interactive, modern design concepts for Sunrise Dental of Eugene. Toggle between Bento-Grid, Scandinavian, Editorial Spa, Swiss Modernist, Soft Glass, Midnight Luxury, and Warm Classic layouts.">
+  <title>Sunrise Dental of Eugene | Exacting Care & Radiant Dentistry</title>
+  <meta name="description" content="Sunrise Dental of Eugene — Clinical precision meets tranquil luxury. Modern preventive, restorative, cosmetic, and same-day emergency dentistry in Eugene, OR.">
 
   <!-- Open Graph -->
-  <meta property="og:title" content="Sunrise Dental of Eugene — 7 Modern Design Concepts">
-  <meta property="og:description" content="Click through 7 interactive, mobile-optimized design directions for Sunrise Dental of Eugene.">
+  <meta property="og:title" content="Sunrise Dental of Eugene — Exacting Care. Radiant Precision.">
+  <meta property="og:description" content="Clinical Swiss precision meets tranquil dark-mode luxury. Book your consultation at our River Road practice in Eugene, OR.">
   <meta property="og:image" content="assets/sunrise-logo.png">
+  <meta property="og:type" content="website">
 
-  <!-- Fonts: Plus Jakarta Sans, Playfair Display, Space Grotesk -->
+  <!-- Fonts: Space Grotesk (Swiss display), Playfair Display (Luxury italic), Plus Jakarta Sans (Body), JetBrains Mono (Metadata) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
 
@@ -52,79 +53,25 @@
   }
   </script>
 </head>
-<body class="theme-bento">
+<body>
 
-  <!-- TOP STICKY DESIGN SWITCHER (7 Option Selector) -->
-  <aside class="design-switcher-bar" aria-label="Design Concept Selector">
-    <div class="switcher-container">
-      <div class="switcher-label">
-        <span class="live-dot"></span>
-        <span class="label-text">Select Design:</span>
+  <!-- Ambient Midnight Sunrise Glow -->
+  <div class="ambient-glow glow-sun" aria-hidden="true"></div>
+  <div class="ambient-glow glow-sky" aria-hidden="true"></div>
+
+  <!-- SWISS TELEMETRY TOP BAR -->
+  <div class="swiss-telemetry-bar">
+    <div class="container telemetry-inner">
+      <div class="telemetry-left">
+        <span class="mono-tag"><span class="status-pulse"></span> ACCEPTING NEW PATIENTS</span>
+        <span class="telemetry-sep">/</span>
+        <span class="mono-tag hide-mobile">1234 RIVER RD, EUGENE OR 97404</span>
+        <span class="telemetry-sep hide-mobile">/</span>
+        <span class="mono-tag hide-tablet">MON–FRI 08:00–17:00</span>
       </div>
-      <div class="switcher-pills" role="tablist">
-        <!-- Option 1 -->
-        <button class="switcher-pill active" data-theme="bento" role="tab" aria-selected="true">
-          <span class="pill-icon">🍱</span>
-          <span class="pill-title">Bento Grid</span>
-          <span class="pill-tag">Tech Modern</span>
-        </button>
-
-        <!-- Option 2 -->
-        <button class="switcher-pill" data-theme="scandinavian" role="tab" aria-selected="false">
-          <span class="pill-icon">🏛️</span>
-          <span class="pill-title">Scandinavian</span>
-          <span class="pill-tag">Warm Minimalist</span>
-        </button>
-
-        <!-- Option 3 -->
-        <button class="switcher-pill" data-theme="editorial" role="tab" aria-selected="false">
-          <span class="pill-icon">🌿</span>
-          <span class="pill-title">Editorial Spa</span>
-          <span class="pill-tag">Boutique Wellness</span>
-        </button>
-
-        <!-- Option 4 (NEW) -->
-        <button class="switcher-pill" data-theme="swiss" role="tab" aria-selected="false">
-          <span class="pill-icon">🇨🇭</span>
-          <span class="pill-title">Swiss Modern</span>
-          <span class="pill-tag">Bold Authority</span>
-        </button>
-
-        <!-- Option 5 (NEW) -->
-        <button class="switcher-pill" data-theme="glass" role="tab" aria-selected="false">
-          <span class="pill-icon">🪟</span>
-          <span class="pill-title">Soft Glass</span>
-          <span class="pill-tag">Bio-Clean UI</span>
-        </button>
-
-        <!-- Option 6 (NEW) -->
-        <button class="switcher-pill" data-theme="midnight" role="tab" aria-selected="false">
-          <span class="pill-icon">🌙</span>
-          <span class="pill-title">Midnight Luxury</span>
-          <span class="pill-tag">Cosmetic VIP</span>
-        </button>
-
-        <!-- Option 7 -->
-        <button class="switcher-pill" data-theme="classic" role="tab" aria-selected="false">
-          <span class="pill-icon">☀️</span>
-          <span class="pill-title">Warm & Plain</span>
-          <span class="pill-tag">Original Eugene</span>
-        </button>
-      </div>
-    </div>
-  </aside>
-
-  <!-- TOP CLINIC UTILITY BAR -->
-  <div class="top-clinic-bar">
-    <div class="container clinic-bar-inner">
-      <div class="clinic-location">
-        <span>📍 1234 River Rd, Eugene, OR</span>
-        <span class="bullet">•</span>
-        <span>⏰ Mon–Fri 8am–5pm</span>
-      </div>
-      <div class="clinic-phone">
-        <a href="tel:5415550123" class="phone-tap-link">
-          <svg class="phone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+      <div class="telemetry-right">
+        <a href="tel:5415550123" class="telemetry-phone">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
           </svg>
           <span>(541) 555-0123</span>
@@ -133,491 +80,466 @@
     </div>
   </div>
 
-  <!-- SITE HEADER -->
-  <header class="main-header">
+  <!-- ARCHITECTURAL HEADER -->
+  <header class="site-header">
     <div class="container header-inner">
-      <a href="#top" class="site-logo">
-        <img src="assets/sunrise-logo.png" alt="Sunrise Dental of Eugene" class="logo-image">
+      <a href="#top" class="brand-link" aria-label="Sunrise Dental of Eugene Home">
+        <span class="logo-plate">
+          <img src="assets/sunrise-logo.png" alt="Sunrise Dental of Eugene" class="logo-img">
+        </span>
       </a>
 
-      <nav class="desktop-nav">
-        <a href="#services-area">Services</a>
-        <a href="#pricing-area">Pricing & Care</a>
-        <a href="#reviews-area">Reviews</a>
-        <a href="#booking-area">Location</a>
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a href="#protocols">01 / Protocols</a>
+        <a href="#services">02 / Services</a>
+        <a href="#outcomes">03 / Outcomes</a>
+        <a href="#consultation">04 / Visit</a>
       </nav>
 
-      <div class="header-right">
-        <a href="#booking-card" class="btn btn-primary header-btn">Schedule Visit</a>
-        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open mobile navigation">
+      <div class="header-actions">
+        <a href="#booking-card" class="btn btn-gold-outline header-cta">Book Consultation &rarr;</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false">
           <span></span><span></span><span></span>
         </button>
       </div>
     </div>
 
-    <!-- Mobile Drawer Nav -->
+    <!-- Mobile Drawer -->
     <div class="mobile-drawer" id="mobileDrawer">
-      <a href="#services-area">Our Services</a>
-      <a href="#pricing-area">Pricing & Care</a>
-      <a href="#reviews-area">Patient Reviews</a>
-      <a href="#booking-area">Clinic Location & Hours</a>
-      <a href="tel:5415550123" class="mobile-call-link">📞 Call (541) 555-0123</a>
-      <a href="#booking-card" class="btn btn-primary btn-full mobile-cta">Schedule Online</a>
+      <a href="#protocols">01 / Clinical Protocols</a>
+      <a href="#services">02 / Services & Treatments</a>
+      <a href="#outcomes">03 / Patient Outcomes</a>
+      <a href="#consultation">04 / Eugene Clinic & Hours</a>
+      <a href="tel:5415550123" class="drawer-phone">📞 Direct Line: (541) 555-0123</a>
+      <a href="#booking-card" class="btn btn-gold btn-full">Request Consultation &rarr;</a>
     </div>
   </header>
 
-  <!-- MAIN DYNAMIC CONTENT CONTAINER -->
-  <main id="main-content">
+  <main id="top">
 
     <!-- ===================================================================
-         VIEW 1: MODERN BENTO GRID (Apple/Linear Tech-Forward)
+         HERO SECTION: SWISS PRECISION + MIDNIGHT LUXURY
          =================================================================== -->
-    <section class="view-panel view-bento" id="view-bento">
+    <section class="hero-section">
       <div class="container">
-        <div class="bento-badge-row">
-          <span class="badge-tag"><span class="pulse-dot"></span> NEXT-GENERATION GENTLE DENTISTRY IN EUGENE</span>
-        </div>
-
-        <div class="bento-grid">
-          <div class="bento-card bento-hero">
-            <span class="bento-sub">SUNRISE DENTAL OF EUGENE</span>
-            <h2>Comfortable, Caring Dentistry <span class="highlight-bento">Built for Real Life.</span></h2>
-            <p>We've redesigned the dental visit from the ground up: zero pain, modern digital imaging, transparent flat-rate pricing, and a team that genuinely cares about your peace of mind.</p>
-            <div class="bento-actions">
-              <a href="#booking-card" class="btn btn-primary">Book in 60 Seconds &rarr;</a>
-              <a href="tel:5415550123" class="btn btn-ghost">Call Front Desk</a>
-            </div>
-          </div>
-
-          <div class="bento-card bento-status">
-            <div class="status-indicator">
-              <span class="ping-circle"></span>
-              <strong>Live Openings Today</strong>
-            </div>
-            <div class="next-time-box">
-              <span class="time-label">Next Available Slot:</span>
-              <span class="time-stamp">Today at 2:30 PM</span>
-            </div>
-            <p class="status-note">Same-day emergencies & routine cleanings welcome.</p>
-            <a href="#booking-card" class="bento-mini-btn">Claim Slot &rarr;</a>
-          </div>
-
-          <div class="bento-card bento-reviews">
-            <div class="google-icon-row">
-              <svg class="google-svg" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.34 24 12 24z"/><path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 10.04 0 12s.45 3.82 1.25 5.42l4.03-3.15z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.34 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/></svg>
-              <span class="stars-val">★★★★★</span>
-              <strong>5.0 / 5.0</strong>
-            </div>
-            <p class="review-snippet">"The friendliest dental office in Eugene! Thorough, painless, and completely transparent."</p>
-            <span class="reviewer-tag">— Sarah M., River Rd Patient</span>
-          </div>
-
-          <div class="bento-card bento-preview-tile">
-            <img src="assets/modern-bento-mockup.jpg" alt="Bento UI Concept" class="bento-img">
-            <div class="preview-overlay">
-              <span>View Fullscreen Concept &rarr;</span>
-            </div>
-          </div>
-
-          <div class="bento-card bento-services">
-            <h3>Modern Care Matrix</h3>
-            <div class="services-chips">
-              <span class="chip">✨ Pain-Free Cleanings</span>
-              <span class="chip">🦷 Tooth-Colored Crowns</span>
-              <span class="chip">🧸 Pediatric Dentistry</span>
-              <span class="chip">🚨 Same-Day Emergencies</span>
-              <span class="chip">💎 Laser Whitening</span>
-              <span class="chip">📋 Digital 3D Scans</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- ===================================================================
-         VIEW 2: SCANDINAVIAN WARM MINIMALIST (Airy & Architectural)
-         =================================================================== -->
-    <section class="view-panel view-scandinavian" id="view-scandinavian">
-      <div class="container">
-        <div class="scandi-grid">
-          <div class="scandi-text">
-            <span class="scandi-sub">EUGENE, OREGON • EST. 2026</span>
-            <h1 class="scandi-title">A Calm Sanctuary for Your Smile.</h1>
-            <p class="scandi-lead">We believe dental visits should calm your senses rather than provoke anxiety. Our sun-drenched River Road studio combines natural light, Scandinavian acoustic dampening, and gentle conservative care.</p>
-            
-            <div class="scandi-pillars">
-              <div class="scandi-pillar">
-                <span class="pillar-num">01</span>
-                <div>
-                  <h4>Zero Pressure</h4>
-                  <p>We preserve your natural teeth and only recommend necessary care.</p>
-                </div>
-              </div>
-              <div class="scandi-pillar">
-                <span class="pillar-num">02</span>
-                <div>
-                  <h4>Acoustic Peace</h4>
-                  <p>Noise-canceling suites and warm blankets create a peaceful experience.</p>
-                </div>
-              </div>
-            </div>
-
-            <div class="scandi-cta-row">
-              <a href="#booking-card" class="scandi-pill-btn">Reserve a Private Suite &rarr;</a>
-              <span class="scandi-phone">or call (541) 555-0123</span>
-            </div>
-          </div>
-
-          <div class="scandi-visual">
-            <div class="scandi-frame">
-              <img src="assets/modern-scandinavian-mockup.jpg" alt="Scandinavian Studio Interior" class="scandi-hero-img">
-            </div>
-            <div class="scandi-caption">
-              <span>Sunlight Suites at 1234 River Rd, Eugene</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- ===================================================================
-         VIEW 3: EDITORIAL BOUTIQUE DENTAL SPA (Wellness Club Feel)
-         =================================================================== -->
-    <section class="view-panel view-editorial" id="view-editorial">
-      <div class="container">
-        <div class="editorial-header">
-          <span class="editorial-kicker">WELLNESS • RESTORATION • PRESERVATION</span>
-          <h1 class="editorial-headline">A Refreshing Take on Dental Health.</h1>
-          <p class="editorial-intro">Designed like a boutique wellness retreat. Experience custom aromatherapy, non-toxic materials, and completely transparent flat-rate pricing.</p>
-        </div>
-
-        <div class="editorial-suite-banner">
-          <div class="suite-img-wrapper">
-            <img src="assets/modern-editorial-mockup.jpg" alt="Editorial Dental Lounge">
-          </div>
-        </div>
-
-        <!-- Transparent Flat-Rate Pricing Menu -->
-        <div class="editorial-pricing" id="pricing-area">
-          <div class="pricing-title text-center">
-            <span class="sub-tag">TRANSPARENT PRICING</span>
-            <h3>Simple, Honest Rates. Zero Surprise Bills.</h3>
-          </div>
-
-          <div class="pricing-cards-grid">
-            <div class="price-card">
-              <span class="price-tag">PREVENTATIVE</span>
-              <h4>Comprehensive Exam & Clean</h4>
-              <div class="price-val">$149 <span>/ visit</span></div>
-              <p>Full scale, polish, periodontal charting, and digital low-radiation x-rays.</p>
-              <a href="#booking-card" class="btn btn-secondary btn-full">Book Exam</a>
-            </div>
-
-            <div class="price-card featured-price">
-              <span class="price-tag gold-tag">MOST POPULAR</span>
-              <h4>Annual Family Membership</h4>
-              <div class="price-val">$29 / mo</div>
-              <p>2 cleanings, unlimited x-rays, exams, plus 20% off all restorative procedures.</p>
-              <a href="#booking-card" class="btn btn-primary btn-full">Join Membership</a>
-            </div>
-
-            <div class="price-card">
-              <span class="price-tag">COSMETIC</span>
-              <h4>Express Laser Whitening</h4>
-              <div class="price-val">$299 <span>flat</span></div>
-              <p>Up to 7 shades brighter in a single 45-minute comfortable session.</p>
-              <a href="#booking-card" class="btn btn-secondary btn-full">Book Whitening</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- ===================================================================
-         VIEW 4: SWISS MODERNIST (NEW - Bold Authority & Typographic Grid)
-         =================================================================== -->
-    <section class="view-panel view-swiss" id="view-swiss">
-      <div class="container">
-        <div class="swiss-top-meta">
+        <div class="swiss-meta-strip">
           <span>OR / 97404</span>
-          <span>SUNRISE DENTAL CLINICAL PRACTICE</span>
-          <span>EUGENE, OREGON</span>
+          <span>SUNRISE DENTAL CLINICAL STUDIO</span>
+          <span>LAT 44.0521° N</span>
         </div>
 
-        <div class="swiss-hero-wrapper">
-          <div class="swiss-bold-statement">
-            <h1>EXACTING CARE.<br><span class="swiss-blue">MEASURABLE</span> COMFORT.</h1>
-          </div>
-          
-          <div class="swiss-manifesto-grid">
-            <div class="swiss-lead-col">
-              <p class="swiss-lead-text">
-                We reject confusing medical jargon and rushed procedures. Sunrise Dental operates on strict clinical transparency, uncompromising gentle standards, and clear treatment pathways.
-              </p>
-              <div class="swiss-cta-box">
-                <a href="#booking-card" class="swiss-solid-btn">SCHEDULE APPOINTMENT [ONLINE] &rarr;</a>
-                <span class="swiss-direct-call">DIRECT LINE: (541) 555-0123</span>
-              </div>
+        <div class="hero-grid">
+          <!-- Left: Editorial Swiss Statement -->
+          <div class="hero-copy">
+            <div class="kicker-badge">
+              <span class="kicker-dot"></span>
+              <span>SWISS CLINICAL PRECISION &bull; EUGENE, OR</span>
             </div>
 
-            <div class="swiss-protocols-col">
-              <div class="protocol-row">
-                <span class="protocol-index">01/</span>
-                <div class="protocol-detail">
-                  <h4>DIAGNOSTIC PRECISION</h4>
-                  <p>Sub-millimeter 3D imaging, low-dose digital radiographs, and intraoral cameras.</p>
-                </div>
-              </div>
+            <h1 class="hero-title">
+              EXACTING CARE.<br>
+              <span class="title-accent-sky">MEASURABLE</span>
+              <span class="title-accent-gold">Radiance.</span>
+            </h1>
 
-              <div class="protocol-row">
-                <span class="protocol-index">02/</span>
-                <div class="protocol-detail">
-                  <h4>CONSERVATIVE RESTORATION</h4>
-                  <p>Preservation-first dentistry. We restore structural integrity using biocompatible monolith ceramics.</p>
-                </div>
-              </div>
+            <p class="hero-manifesto">
+              We reject rushed appointments and confusing clinical jargon. Sunrise Dental pairs sub-millimeter digital diagnostics and conservative tooth preservation with the calm atmosphere of a private sanctuary.
+            </p>
 
-              <div class="protocol-row">
-                <span class="protocol-index">03/</span>
-                <div class="protocol-detail">
-                  <h4>RAPID EMERGENCY RESPONSE</h4>
-                  <p>Same-day triage for trauma, severe toothache, and fractures. Dedicated morning slots.</p>
-                </div>
+            <div class="hero-cta-row">
+              <a href="#booking-card" class="btn btn-gold btn-lg">Schedule Consultation &rarr;</a>
+              <a href="tel:5415550123" class="btn btn-ghost-dark btn-lg">Call (541) 555-0123</a>
+            </div>
+
+            <!-- Swiss Key Metrics Strip -->
+            <div class="hero-metrics-grid">
+              <div class="metric-cell">
+                <span class="metric-val">5.0 <span class="gold-star">★</span></span>
+                <span class="metric-lbl">Google Patient Rating</span>
               </div>
+              <div class="metric-cell">
+                <span class="metric-val">01-DAY</span>
+                <span class="metric-lbl">Same-Day Emergency Triage</span>
+              </div>
+              <div class="metric-cell">
+                <span class="metric-val">100%</span>
+                <span class="metric-lbl">PPO Insurance Friendly</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Midnight VIP Clinical Index Card -->
+          <div class="hero-index-card">
+            <div class="index-card-header">
+              <span class="mono-pill">CLINICAL OVERVIEW</span>
+              <span class="live-slot"><span class="ping-dot"></span> Next Opening: Today 2:30 PM</span>
+            </div>
+
+            <div class="protocol-index-list">
+              <a href="#protocols" class="index-item" data-protocol="diagnostics">
+                <span class="idx-num">01/</span>
+                <div class="idx-body">
+                  <h3>Diagnostic Precision</h3>
+                  <p>Low-dose 3D imaging & intraoral scanning with zero guesswork.</p>
+                </div>
+                <span class="idx-arrow">&rarr;</span>
+              </a>
+
+              <a href="#protocols" class="index-item" data-protocol="restorative">
+                <span class="idx-num">02/</span>
+                <div class="idx-body">
+                  <h3>Conservative Restoration</h3>
+                  <p>Biocompatible monolith ceramics & mercury-free composites.</p>
+                </div>
+                <span class="idx-arrow">&rarr;</span>
+              </a>
+
+              <a href="#protocols" class="index-item" data-protocol="cosmetic">
+                <span class="idx-num">03/</span>
+                <div class="idx-body">
+                  <h3>Bespoke Aesthetics</h3>
+                  <p>Hand-crafted porcelain veneers & gentle in-office whitening.</p>
+                </div>
+                <span class="idx-arrow">&rarr;</span>
+              </a>
+
+              <a href="#protocols" class="index-item" data-protocol="emergency">
+                <span class="idx-num">04/</span>
+                <div class="idx-body">
+                  <h3>Rapid Emergency Care</h3>
+                  <p>Reserved daily morning slots for acute pain or fractures.</p>
+                </div>
+                <span class="idx-arrow">&rarr;</span>
+              </a>
+            </div>
+
+            <div class="index-card-footer">
+              <span>Zero waiting room delays &bull; Acoustic private suites</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-
     <!-- ===================================================================
-         VIEW 5: SOFT GLASSMORPHISM (NEW - Translucent Frosted Bio-Clean)
+         SECTION 01: INTERACTIVE CLINICAL PROTOCOLS
          =================================================================== -->
-    <section class="view-panel view-glass" id="view-glass">
-      <div class="glass-orb glass-orb-1"></div>
-      <div class="glass-orb glass-orb-2"></div>
-      <div class="glass-orb glass-orb-3"></div>
-
-      <div class="container glass-relative">
-        <div class="glass-hero-card">
-          <div class="glass-tag">✨ PURE BIOLOGICAL COMFORT</div>
-          <h2>A Breath of Fresh Air in <span class="glass-highlight">Eugene Dental Care</span></h2>
-          <p class="glass-desc">Step into an ultra-clean, serene environment where state-of-the-art care feels completely weightless. Gentle air-flow cleanings, warm blankets, and zero stress.</p>
-
-          <div class="glass-stats-grid">
-            <div class="glass-stat-item">
-              <span class="stat-big">100%</span>
-              <span class="stat-desc">Pain-Free Approach</span>
-            </div>
-            <div class="glass-stat-item">
-              <span class="stat-big">5.0 ★</span>
-              <span class="stat-desc">Patient Satisfaction</span>
-            </div>
-            <div class="glass-stat-item">
-              <span class="stat-big">0 min</span>
-              <span class="stat-desc">Average Waiting Room Time</span>
-            </div>
-          </div>
-
-          <div class="glass-btn-row">
-            <a href="#booking-card" class="glass-cta-btn">Book Your Pain-Free Visit &rarr;</a>
-            <span class="glass-call">or call (541) 555-0123</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- ===================================================================
-         VIEW 6: MIDNIGHT SUNRISE (NEW - Luxury Cosmetic Dark Mode)
-         =================================================================== -->
-    <section class="view-panel view-midnight" id="view-midnight">
-      <div class="midnight-radial-glow"></div>
-      <div class="container midnight-relative">
-        <div class="midnight-grid">
-          <div class="midnight-copy">
-            <span class="gold-kicker">COSMETIC & RESTORATIVE EXCELLENCE</span>
-            <h1>The Art of the <span class="gold-shimmer">Radiant Smile.</span></h1>
-            <p>Sunrise Dental Studio delivers high-aesthetic cosmetic smile design in a tranquil private lounge. From hand-crafted porcelain veneers to gentle laser whitening, discover dentistry elevated to fine art.</p>
-
-            <div class="midnight-features-list">
-              <div class="midnight-feat">
-                <span class="feat-star">✦</span>
-                <span>Bespoke Hand-Crafted Veneers</span>
-              </div>
-              <div class="midnight-feat">
-                <span class="feat-star">✦</span>
-                <span>Private VIP Soundproof Suites</span>
-              </div>
-              <div class="midnight-feat">
-                <span class="feat-star">✦</span>
-                <span>In-Office Laser Spa Whitening</span>
-              </div>
-            </div>
-
-            <div class="midnight-btn-group">
-              <a href="#booking-card" class="btn-gold-vip">Request VIP Consultation &rarr;</a>
-              <a href="tel:5415550123" class="btn-dark-outline">Concierge Line (541) 555-0123</a>
-            </div>
-          </div>
-
-          <div class="midnight-card-frame">
-            <div class="midnight-inner-card">
-              <span class="vip-badge">VIP STUDIO PASS</span>
-              <h3>Private Consultation</h3>
-              <p>Meet 1-on-1 with our lead dentist for a comprehensive 3D smile scan and custom aesthetic treatment plan.</p>
-              <div class="vip-divider"></div>
-              <div class="vip-perks">
-                <span>✓ Zero Wait Guarantee</span>
-                <span>✓ 3D Virtual Smile Preview</span>
-                <span>✓ All PPO Insurances Welcomed</span>
-              </div>
-              <a href="#booking-card" class="btn-gold-full">Claim Consultation</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- ===================================================================
-         VIEW 7: WARM & PLAIN (Original Eugene Community Layout)
-         =================================================================== -->
-    <section class="view-panel view-classic" id="view-classic">
+    <section class="protocols-section" id="protocols">
       <div class="container">
-        <div class="classic-hero-grid">
-          <div class="classic-hero-text">
-            <div class="badge-tag">☀️ WARM & FRIENDLY NEIGHBORHOOD CARE</div>
-            <h1>Gentle, Honest Dental Care in <span class="highlight-blue">Eugene</span></h1>
-            <p>Your trusted dental home in Eugene, Oregon. Gentle routine checkups, pain-free emergency visits, and pediatric care for the entire family.</p>
-            <div class="classic-pills">
-              <span>✔ Accepting New Patients</span>
-              <span>✔ Same-Day Emergencies</span>
-              <span>✔ Most Insurances In-Network</span>
-            </div>
-            <div class="classic-actions">
-              <a href="#booking-card" class="btn btn-primary">Schedule Appointment</a>
-              <a href="tel:5415550123" class="btn btn-secondary">Call (541) 555-0123</a>
-            </div>
+        <div class="section-header-split">
+          <div>
+            <span class="section-code">01 / CLINICAL PROTOCOLS</span>
+            <h2>Precision Standards, <span class="serif-italic">Elevated Comfort.</span></h2>
           </div>
-          <div class="classic-hero-image">
-            <img src="assets/sunrise-mockup-b.jpg" alt="Sunrise Dental Warm Layout">
+          <p class="section-lead">Select a clinical discipline below to inspect our equipment, materials, and transparent patient-first approach.</p>
+        </div>
+
+        <div class="protocol-tabs-layout">
+          <!-- Protocol Selector Buttons -->
+          <div class="protocol-selector" role="tablist" aria-label="Clinical Protocols">
+            <button class="protocol-tab active" data-tab="diagnostics" role="tab" aria-selected="true">
+              <span class="tab-num">01/</span>
+              <span class="tab-name">Preventive & 3D Diagnostics</span>
+            </button>
+            <button class="protocol-tab" data-tab="restorative" role="tab" aria-selected="false">
+              <span class="tab-num">02/</span>
+              <span class="tab-name">Restorative & Implants</span>
+            </button>
+            <button class="protocol-tab" data-tab="cosmetic" role="tab" aria-selected="false">
+              <span class="tab-num">03/</span>
+              <span class="tab-name">Cosmetic Smile Design</span>
+            </button>
+            <button class="protocol-tab" data-tab="emergency" role="tab" aria-selected="false">
+              <span class="tab-num">04/</span>
+              <span class="tab-name">Same-Day Urgent Relief</span>
+            </button>
+          </div>
+
+          <!-- Active Protocol Specification Panel -->
+          <div class="protocol-panel-wrap">
+            <!-- Panel 1: Diagnostics -->
+            <div class="protocol-pane active" id="pane-diagnostics">
+              <div class="pane-top">
+                <span class="mono-pill sky">PROTOCOL 01 // PREVENTION</span>
+                <h3>Thorough Hygiene & Digital Clarity</h3>
+                <p>Early detection keeps dentistry simple, conservative, and affordable. Every routine exam includes ultra-low radiation digital imaging and gentle ultrasonic scaling.</p>
+              </div>
+              <div class="pane-specs-grid">
+                <div class="spec-box">
+                  <span class="spec-label">IMAGING</span>
+                  <strong>3D Intraoral Scanning</strong>
+                  <p>No messy putty impressions; view your teeth in high definition alongside the doctor.</p>
+                </div>
+                <div class="spec-box">
+                  <span class="spec-label">COMFORT</span>
+                  <strong>Warm-Water Biofilm Clean</strong>
+                  <p>Temperature-regulated scaling and gentle polishing for sensitive enamel.</p>
+                </div>
+              </div>
+              <div class="pane-footer">
+                <span class="transparent-note">Transparent Rate: Standard New Patient Exam & X-Rays — $149 (or 100% covered by most PPO plans)</span>
+                <a href="#booking-card" class="btn btn-gold">Book Preventive Visit &rarr;</a>
+              </div>
+            </div>
+
+            <!-- Panel 2: Restorative -->
+            <div class="protocol-pane" id="pane-restorative">
+              <div class="pane-top">
+                <span class="mono-pill sky">PROTOCOL 02 // RESTORATION</span>
+                <h3>Structural Integrity That Looks Natural</h3>
+                <p>When teeth are worn, cracked, or decayed, we reinforce rather than over-treat. We use exclusively mercury-free composite resins and high-strength ceramic crowns.</p>
+              </div>
+              <div class="pane-specs-grid">
+                <div class="spec-box">
+                  <span class="spec-label">MATERIALS</span>
+                  <strong>Monolithic Zirconia & E.max</strong>
+                  <p>Metal-free crowns custom shaded to disappear seamlessly into your natural bite.</p>
+                </div>
+                <div class="spec-box">
+                  <span class="spec-label">ANESTHESIA</span>
+                  <strong>Gentle Micro-Numbing</strong>
+                  <p>Topical pre-numbing gel and buffered warming delivery for virtually painless care.</p>
+                </div>
+              </div>
+              <div class="pane-footer">
+                <span class="transparent-note">All restorations include digital bite verification and clear written estimates beforehand.</span>
+                <a href="#booking-card" class="btn btn-gold">Schedule Restorative Consult &rarr;</a>
+              </div>
+            </div>
+
+            <!-- Panel 3: Cosmetic -->
+            <div class="protocol-pane" id="pane-cosmetic">
+              <div class="pane-top">
+                <span class="mono-pill gold">PROTOCOL 03 // COSMETIC VIP</span>
+                <h3>Refined Aesthetics Without Artificial Bulk</h3>
+                <p>A standout smile should still look authentically yours. We collaborate with master ceramists to design veneers, bonding, and whitening tailored to your facial proportions.</p>
+              </div>
+              <div class="pane-specs-grid">
+                <div class="spec-box">
+                  <span class="spec-label">WHITENING</span>
+                  <strong>In-Office Laser Brightening</strong>
+                  <p>Lift deep staining safely up to 7 shades in a single 45-minute spa-suite visit.</p>
+                </div>
+                <div class="spec-box">
+                  <span class="spec-label">VENEERS</span>
+                  <strong>Ultra-Thin Porcelain</strong>
+                  <p>Minimal-prep shells engineered for natural translucency and long-term stain resistance.</p>
+                </div>
+              </div>
+              <div class="pane-footer">
+                <span class="transparent-note">Includes a complimentary digital smile preview during your private consultation.</span>
+                <a href="#booking-card" class="btn btn-gold">Request Cosmetic Consult &rarr;</a>
+              </div>
+            </div>
+
+            <!-- Panel 4: Emergency -->
+            <div class="protocol-pane" id="pane-emergency">
+              <div class="pane-top">
+                <span class="mono-pill urgent">PROTOCOL 04 // URGENT TRIAGE</span>
+                <h3>Immediate Relief When You Need It Most</h3>
+                <p>Severe toothaches, broken crowns, or playground accidents can't wait two weeks. We hold dedicated capacity every weekday for urgent Eugene cases.</p>
+              </div>
+              <div class="pane-specs-grid">
+                <div class="spec-box">
+                  <span class="spec-label">RESPONSE</span>
+                  <strong>Same-Day Diagnostics</strong>
+                  <p>Rapid digital X-ray evaluation to pinpoint the source of pain and stabilize the tooth.</p>
+                </div>
+                <div class="spec-box">
+                  <span class="spec-label">DIRECT ACCESS</span>
+                  <strong>Priority Phone Triage</strong>
+                  <p>Call (541) 555-0123 before 10:00 AM for priority same-day scheduling.</p>
+                </div>
+              </div>
+              <div class="pane-footer">
+                <span class="transparent-note">Emergency Focused Exam & Diagnostic X-Ray — clear upfront pricing before any treatment.</span>
+                <a href="tel:5415550123" class="btn btn-gold">Call (541) 555-0123 Now &rarr;</a>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-
     <!-- ===================================================================
-         SHARED UNIVERSAL SECTIONS (Services, Reviews & Booking)
+         SECTION 02: SWISS GRID SERVICES & SANCTUARY STANDARDS
          =================================================================== -->
-
-    <!-- Universal Services Overview -->
-    <section class="services-universal" id="services-area">
+    <section class="services-section" id="services">
       <div class="container">
-        <div class="section-title text-center">
-          <span class="sub-tag">COMPREHENSIVE SERVICES</span>
-          <h2>Gentle Care for Every Smile</h2>
-          <p>From routine cleanings to same-day urgent care, we keep your visit simple and stress-free.</p>
+        <div class="section-header-split">
+          <div>
+            <span class="section-code">02 / TREATMENT MATRIX</span>
+            <h2>Complete Care for <span class="serif-italic">Eugene Families.</span></h2>
+          </div>
+          <p class="section-lead">Every suite is acoustically insulated and outfitted with warm blankets, ceiling displays, and zero-pressure consultations.</p>
         </div>
 
-        <div class="services-grid-4">
-          <div class="service-card-clean">
-            <div class="service-icon">🪥</div>
-            <h3>Routine Cleanings</h3>
-            <p>Gentle scaling, polishing, digital x-rays, and comprehensive oral health screenings.</p>
-          </div>
-          <div class="service-card-clean">
-            <div class="service-icon">👑</div>
-            <h3>Restorative Crowns</h3>
-            <p>Mercury-free composite fillings and natural ceramic crowns that last a lifetime.</p>
-          </div>
-          <div class="service-card-clean">
-            <div class="service-icon">🧸</div>
-            <h3>Pediatric Dentistry</h3>
-            <p>A fun, relaxed environment where kids build positive, lifelong oral habits.</p>
-          </div>
-          <div class="service-card-clean emergency-card">
-            <div class="service-icon">🚨</div>
+        <div class="swiss-cards-grid">
+          <article class="swiss-card">
+            <div class="card-top-row">
+              <span class="card-idx">01</span>
+              <span class="card-badge-sky">PREVENTIVE</span>
+            </div>
+            <h3>Cleanings & Family Care</h3>
+            <p>Gentle pediatric and adult hygiene appointments scheduled side-by-side for busy Eugene households.</p>
+            <ul class="card-bullets">
+              <li>Comprehensive oral cancer screening</li>
+              <li>Protective sealants & fluoride options</li>
+              <li>Zero-judgment supportive coaching</li>
+            </ul>
+          </article>
+
+          <article class="swiss-card">
+            <div class="card-top-row">
+              <span class="card-idx">02</span>
+              <span class="card-badge-sky">RESTORATIVE</span>
+            </div>
+            <h3>Crowns, Implants & Fillings</h3>
+            <p>Precision tooth repair using durable ceramic restorations and natural tooth-colored composite.</p>
+            <ul class="card-bullets">
+              <li>100% mercury-free fillings</li>
+              <li>Custom-shaded porcelain crowns</li>
+              <li>Single & multi-tooth implant restorations</li>
+            </ul>
+          </article>
+
+          <article class="swiss-card card-gold-border">
+            <div class="card-top-row">
+              <span class="card-idx gold-text">03</span>
+              <span class="card-badge-gold">AESTHETIC VIP</span>
+            </div>
+            <h3>Whitening & Veneers</h3>
+            <p>Tailored cosmetic enhancements in a quiet, private setting designed for noticeable yet natural results.</p>
+            <ul class="card-bullets">
+              <li>In-office laser whitening sessions</li>
+              <li>Custom clear aligner therapy</li>
+              <li>Hand-layered porcelain veneers</li>
+            </ul>
+          </article>
+
+          <article class="swiss-card">
+            <div class="card-top-row">
+              <span class="card-idx">04</span>
+              <span class="card-badge-sky">URGENT</span>
+            </div>
             <h3>Same-Day Emergencies</h3>
-            <p>Sudden pain or chipped tooth? We reserve same-day urgent slots for rapid relief.</p>
-          </div>
+            <p>Fast diagnosis and calm pain relief for fractured teeth, lost fillings, or sudden sensitivity.</p>
+            <ul class="card-bullets">
+              <li>Dedicated daily emergency blocks</li>
+              <li>Immediate pain stabilization</li>
+              <li>Clear step-by-step recovery plan</li>
+            </ul>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- Universal Patient Reviews -->
-    <section class="reviews-universal" id="reviews-area">
+    <!-- ===================================================================
+         SECTION 03: VERIFIED PATIENT OUTCOMES
+         =================================================================== -->
+    <section class="outcomes-section" id="outcomes">
       <div class="container">
-        <div class="section-title text-center">
-          <span class="sub-tag">PATIENT REVIEWS</span>
-          <h2>Loved by Eugene Families</h2>
+        <div class="section-header-split">
+          <div>
+            <span class="section-code">03 / PATIENT OUTCOMES</span>
+            <h2>Trusted Across <span class="serif-italic">River Road & Eugene.</span></h2>
+          </div>
+          <div class="google-summary-pill">
+            <span class="g-stars">★★★★★</span>
+            <span><strong>5.0 / 5.0</strong> Verified Eugene Patient Rating</span>
+          </div>
         </div>
 
-        <div class="reviews-slider">
-          <div class="review-quote-card">
-            <div class="stars">★★★★★</div>
-            <p class="quote">"I have always had dental anxiety, but the team at Sunrise completely changed my perspective. They explained every step gently and I didn't feel a thing!"</p>
-            <div class="author">
-              <strong>Jennifer M.</strong>
-              <span>River Road Resident • Patient for 2 years</span>
+        <div class="outcomes-grid">
+          <blockquote class="outcome-card">
+            <div class="outcome-meta">
+              <span class="stars">★★★★★</span>
+              <span class="mono-loc">RIVER ROAD • 2-YEAR PATIENT</span>
             </div>
-          </div>
+            <p class="outcome-quote">"I avoided dentists for years due to anxiety. Sunrise Dental operates on a completely different level—calm, spotless, quiet, and they explained every image on screen before touching anything."</p>
+            <footer class="outcome-author">— Jennifer M., Eugene OR</footer>
+          </blockquote>
 
-          <div class="review-quote-card">
-            <div class="stars">★★★★★</div>
-            <p class="quote">"Brought both of my kids (ages 5 and 8) here. The staff was so patient and fun that my kids actually asked when they could come back! Outstanding care."</p>
-            <div class="author">
-              <strong>David & Sarah K.</strong>
-              <span>Eugene Family Patients</span>
+          <blockquote class="outcome-card">
+            <div class="outcome-meta">
+              <span class="stars">★★★★★</span>
+              <span class="mono-loc">SOUTH EUGENE • FAMILY CARE</span>
             </div>
-          </div>
+            <p class="outcome-quote">"Precision without the cold hospital feel. Both of our kids and my spouse come here. Scheduling is seamless, pricing is transparent down to the dollar, and nobody pushes unnecessary work."</p>
+            <footer class="outcome-author">— David & Sarah K., Eugene OR</footer>
+          </blockquote>
+
+          <blockquote class="outcome-card">
+            <div class="outcome-meta">
+              <span class="stars">★★★★★</span>
+              <span class="mono-loc">DOWNTOWN EUGENE • URGENT CARE</span>
+            </div>
+            <p class="outcome-quote">"Cracked a molar at breakfast and they brought me in by 11:00 AM. The temporary and final crown fit flawlessly on the first try. Truly top-tier care."</p>
+            <footer class="outcome-author">— Brian L., Eugene OR</footer>
+          </blockquote>
         </div>
       </div>
     </section>
 
-    <!-- Universal Booking Card Section -->
-    <section class="booking-section-wrap" id="booking-area">
-      <div class="container booking-grid-wrap">
-        <div class="booking-info-left">
-          <span class="sub-tag">APPOINTMENT REQUEST</span>
-          <h2>Ready for Your Best Dental Experience?</h2>
-          <p>Book online in under 60 seconds. Our friendly Eugene staff will call or text to confirm your exact time.</p>
-          <div class="clinic-details-box">
-            <p><strong>📍 Clinic:</strong> 1234 River Rd, Eugene, OR 97404</p>
-            <p><strong>📞 Phone:</strong> <a href="tel:5415550123">(541) 555-0123</a></p>
-            <p><strong>⏰ Hours:</strong> Mon–Fri 8:00 AM – 5:00 PM</p>
-            <p><strong>🛡️ Insurance:</strong> In-network with most major PPO providers</p>
-          </div>
+    <!-- ===================================================================
+         SECTION 04: CLINIC SPECIFICATIONS & CONSULTATION BOOKING
+         =================================================================== -->
+    <section class="consultation-section" id="consultation">
+      <div class="container consultation-grid">
+        <!-- Left: Swiss Practice Specification Table -->
+        <div class="clinic-specs-col">
+          <span class="section-code">04 / VISIT & SPECIFICATIONS</span>
+          <h2>Your Visit, <span class="serif-italic">Simplified.</span></h2>
+          <p class="specs-intro">Request an appointment online in 60 seconds. Our Eugene front desk will follow up promptly by phone or text to confirm your preferred suite time.</p>
+
+          <dl class="swiss-spec-table">
+            <div class="spec-row">
+              <dt>CLINIC ADDRESS</dt>
+              <dd>1234 River Rd, Eugene, OR 97404</dd>
+            </div>
+            <div class="spec-row">
+              <dt>DIRECT TELEPHONE</dt>
+              <dd><a href="tel:5415550123" class="link-sky">(541) 555-0123</a></dd>
+            </div>
+            <div class="spec-row">
+              <dt>PRACTICE HOURS</dt>
+              <dd>Monday – Friday: 08:00 AM – 05:00 PM</dd>
+            </div>
+            <div class="spec-row">
+              <dt>INSURANCE</dt>
+              <dd>In-network with most major PPO dental plans</dd>
+            </div>
+            <div class="spec-row">
+              <dt>PRIVACY STANDARD</dt>
+              <dd>Minimal-data contact request; no sensitive PHI collected here</dd>
+            </div>
+          </dl>
         </div>
 
-        <!-- Interactive Booking Card -->
-        <div class="booking-card" id="booking-card">
-          <div class="card-accent-bar"></div>
-          <div class="card-header">
-            <h3>Request an Appointment</h3>
-            <p>Fast & confidential. No medical history required online.</p>
+        <!-- Right: Midnight Gold Consultation Card -->
+        <div class="consultation-card" id="booking-card">
+          <div class="card-top-gradient"></div>
+          <div class="card-head">
+            <span class="mono-pill gold">PRIVATE CONSULTATION REQUEST</span>
+            <h3>Reserve Your Appointment</h3>
+            <p>No medical history required online. Just your contact details and preferred day.</p>
           </div>
 
-          <form id="appointmentForm" class="clean-form">
+          <form id="consultationForm" class="swiss-dark-form">
             <div class="form-group">
-              <label for="pName">Full Name</label>
-              <input type="text" id="pName" placeholder="Alex Morgan" required>
+              <label for="patientName">FULL NAME</label>
+              <input type="text" id="patientName" placeholder="Alex Morgan" required>
             </div>
 
             <div class="form-group">
-              <label for="pPhone">Phone Number</label>
-              <input type="tel" id="pPhone" placeholder="(541) 555-0199" required>
+              <label for="patientPhone">PHONE NUMBER</label>
+              <input type="tel" id="patientPhone" placeholder="(541) 555-0199" required>
             </div>
 
             <div class="form-row">
               <div class="form-group">
-                <label for="pDay">Preferred Day</label>
-                <select id="pDay" required>
+                <label for="preferredDay">PREFERRED DAY</label>
+                <select id="preferredDay" required>
                   <option value="">Select Day...</option>
                   <option value="Monday">Monday</option>
                   <option value="Tuesday">Tuesday</option>
@@ -628,26 +550,27 @@
               </div>
 
               <div class="form-group">
-                <label for="pService">Service Needed</label>
-                <select id="pService" required>
-                  <option value="cleaning">Cleaning & Checkup</option>
-                  <option value="emergency">Urgent / Toothache</option>
-                  <option value="family">Pediatric / Family</option>
-                  <option value="whitening">Cosmetic Whitening</option>
+                <label for="clinicalFocus">CLINICAL FOCUS</label>
+                <select id="clinicalFocus" required>
+                  <option value="Preventive Exam & Clean">Exam & Cleaning</option>
+                  <option value="Cosmetic / Whitening">Cosmetic / Whitening</option>
+                  <option value="Restorative / Crown">Restorative / Crown</option>
+                  <option value="Same-Day Emergency">Urgent / Toothache</option>
+                  <option value="Family / Pediatric">Family / Pediatric</option>
                 </select>
               </div>
             </div>
 
-            <button type="submit" class="btn btn-primary btn-full submit-btn">Confirm Request &rarr;</button>
-            <p class="privacy-note">🔒 Zero spam. We only contact you to confirm your visit.</p>
+            <button type="submit" class="btn btn-gold btn-full submit-btn">Confirm Request &rarr;</button>
+            <p class="form-privacy">🔒 For your privacy, please do not include sensitive medical conditions or SSNs.</p>
           </form>
 
-          <!-- Success State -->
-          <div class="booking-success" id="bookingSuccess">
-            <div class="success-check">☀️</div>
-            <h3>Request Confirmed!</h3>
-            <p>Thank you, <strong id="successPatient">Neighbor</strong>. Our Eugene front desk will call you at <strong id="successNumber">your phone</strong> shortly to finalize your appointment!</p>
-            <button type="button" class="btn btn-secondary btn-full" id="newRequestBtn">Submit Another Request</button>
+          <!-- Success Confirmation -->
+          <div class="form-success" id="formSuccess">
+            <div class="success-badge">✓</div>
+            <h3>Request Registered</h3>
+            <p>Thank you, <strong id="confirmName">Patient</strong>. Our front desk will call <strong id="confirmPhone">your number</strong> shortly to confirm your <strong id="confirmFocus">appointment</strong> for <strong id="confirmDay">your preferred day</strong>.</p>
+            <button type="button" class="btn btn-ghost-dark btn-full" id="resetBookingBtn">Submit Another Request</button>
           </div>
         </div>
       </div>
@@ -655,26 +578,41 @@
 
   </main>
 
-  <!-- MOBILE BOTTOM STICKY BAR -->
+  <!-- MOBILE STICKY CONVERSION BAR -->
   <div class="mobile-sticky-bar">
-    <a href="tel:5415550123" class="mobile-bar-btn call-btn">
-      <span>📞 Call Office</span>
-    </a>
-    <a href="#booking-card" class="mobile-bar-btn book-btn">
-      <span>📅 Book Visit</span>
-    </a>
+    <a href="tel:5415550123" class="sticky-btn sticky-call">📞 Call (541) 555-0123</a>
+    <a href="#booking-card" class="sticky-btn sticky-book">Book Visit &rarr;</a>
   </div>
 
-  <!-- FOOTER -->
+  <!-- SWISS MIDNIGHT FOOTER -->
   <footer class="site-footer">
-    <div class="container footer-content">
+    <div class="container footer-grid">
       <div class="footer-brand">
-        <img src="assets/sunrise-logo.png" alt="Sunrise Dental of Eugene" class="footer-logo-img">
-        <p>Gentle, modern, and honest dental care for Eugene families. Visit us on River Road.</p>
+        <span class="logo-plate footer-plate">
+          <img src="assets/sunrise-logo.png" alt="Sunrise Dental of Eugene" class="footer-logo">
+        </span>
+        <p>Swiss clinical precision paired with tranquil patient care in Eugene, Oregon.</p>
       </div>
-      <div class="footer-meta">
-        <p>&copy; 2026 Sunrise Dental of Eugene. Fully responsive & mobile-optimized.</p>
+
+      <div class="footer-col">
+        <span class="footer-heading">NAVIGATION</span>
+        <a href="#protocols">01 / Protocols</a>
+        <a href="#services">02 / Services</a>
+        <a href="#outcomes">03 / Outcomes</a>
+        <a href="#consultation">04 / Visit</a>
       </div>
+
+      <div class="footer-col">
+        <span class="footer-heading">EUGENE CLINIC</span>
+        <p>1234 River Rd, Eugene, OR 97404</p>
+        <p><a href="tel:5415550123">(541) 555-0123</a></p>
+        <p>Mon–Fri: 08:00 AM – 05:00 PM</p>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>&copy; 2026 Sunrise Dental of Eugene. All Rights Reserved.</span>
+      <span class="mono-footer">SWISS MIDNIGHT EDITION</span>
     </div>
   </footer>
 
