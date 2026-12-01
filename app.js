@@ -23,6 +23,7 @@ document.addEventListener('DOMContentLoaded', () => {
   protocolTabs.forEach((tab) => {
     tab.addEventListener('click', () => {
       activateProtocol(tab.getAttribute('data-tab'));
+      tab.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
     });
   });
 
@@ -72,10 +73,18 @@ document.addEventListener('DOMContentLoaded', () => {
   const mobileMenuBtn = document.getElementById('mobileMenuBtn');
   const mobileDrawer = document.getElementById('mobileDrawer');
 
+  const closeMobileDrawer = () => {
+    if (!mobileDrawer || !mobileMenuBtn) return;
+    mobileDrawer.classList.remove('open');
+    mobileMenuBtn.setAttribute('aria-expanded', 'false');
+    document.body.classList.remove('drawer-open');
+  };
+
   if (mobileMenuBtn && mobileDrawer) {
     mobileMenuBtn.addEventListener('click', () => {
       const isOpen = mobileDrawer.classList.toggle('open');
       mobileMenuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      document.body.classList.toggle('drawer-open', isOpen);
     });
 
     mobileDrawer.querySelectorAll('.mobile-sub-toggle').forEach((toggle) => {
@@ -88,10 +97,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     mobileDrawer.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        mobileDrawer.classList.remove('open');
-        mobileMenuBtn.setAttribute('aria-expanded', 'false');
-      });
+      link.addEventListener('click', closeMobileDrawer);
     });
   }
 
@@ -129,6 +135,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       closeAllDropdowns();
+      closeMobileDrawer();
     }
   });
 
