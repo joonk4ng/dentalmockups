@@ -3,6 +3,53 @@
 // ==========================================================================
 
 document.addEventListener('DOMContentLoaded', () => {
+  // --- 0. Accessible Version Toggle (High Contrast, Large Text, Reduced Motion) ---
+  const a11yToggleBtns = document.querySelectorAll('[data-a11y-toggle]');
+  const a11yAnnouncer = document.getElementById('a11yAnnouncer');
+  const A11Y_STORAGE_KEY = 'sunrise_accessible_mode';
+
+  const applyAccessibleMode = (enabled, announce = false) => {
+    document.documentElement.classList.toggle('accessible-mode', enabled);
+
+    a11yToggleBtns.forEach((btn) => {
+      btn.setAttribute('aria-pressed', enabled ? 'true' : 'false');
+      const stateEl = btn.querySelector('.a11y-state');
+      if (stateEl) {
+        stateEl.textContent = enabled ? 'ON' : 'OFF';
+      }
+    });
+
+    try {
+      localStorage.setItem(A11Y_STORAGE_KEY, enabled ? 'true' : 'false');
+    } catch (_) {
+      // Ignore storage failures in restricted contexts
+    }
+
+    if (announce && a11yAnnouncer) {
+      a11yAnnouncer.textContent = enabled
+        ? 'Accessible mode enabled: high contrast, larger text, and reduced motion are active.'
+        : 'Accessible mode disabled: standard site theme restored.';
+    }
+  };
+
+  const params = new URLSearchParams(window.location.search);
+  const urlRequestedA11y = params.get('accessible') === '1';
+  let savedA11y = false;
+  try {
+    savedA11y = localStorage.getItem(A11Y_STORAGE_KEY) === 'true';
+  } catch (_) {
+    savedA11y = false;
+  }
+
+  applyAccessibleMode(urlRequestedA11y || savedA11y, false);
+
+  a11yToggleBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const nextState = !document.documentElement.classList.contains('accessible-mode');
+      applyAccessibleMode(nextState, true);
+    });
+  });
+
   // --- 1. Care Discipline Tab Switcher ---
   const protocolTabs = document.querySelectorAll('.protocol-tab');
   const protocolPanes = document.querySelectorAll('.protocol-pane');
@@ -263,9 +310,12 @@ document.addEventListener('DOMContentLoaded', () => {
       const targetId = anchor.getAttribute('href');
       if (!targetId || targetId === '#') return;
 
+      const isAccessible = document.documentElement.classList.contains('accessible-mode');
+      const scrollBehavior = isAccessible ? 'auto' : 'smooth';
+
       if (targetId === '#top') {
         e.preventDefault();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: scrollBehavior });
         return;
       }
 
@@ -274,9 +324,9 @@ document.addEventListener('DOMContentLoaded', () => {
         e.preventDefault();
         const headerHeight = siteHeader ? siteHeader.offsetHeight : 0;
         const targetTop = targetEl.getBoundingClientRect().top + window.scrollY - headerHeight - 16;
-        window.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
+        window.scrollTo({ top: Math.max(0, targetTop), behavior: scrollBehavior });
 
-        if (targetEl.matches('.service-item-card, .info-card, .about-team-card, .about-subblock, .faq-block')) {
+        if (!isAccessible && targetEl.matches('.service-item-card, .info-card, .about-team-card, .about-subblock, .faq-block')) {
           targetEl.classList.remove('anchor-highlight');
           void targetEl.offsetWidth;
           targetEl.classList.add('anchor-highlight');

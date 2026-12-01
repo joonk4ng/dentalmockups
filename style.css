@@ -174,10 +174,89 @@ img {
   gap: 0.45rem;
   color: var(--sun-gold);
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .telemetry-phone:hover {
   color: var(--sky-blue-bright);
+}
+
+.telemetry-right {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+/* Skip Link & Screen Reader Utilities */
+.skip-link {
+  position: absolute;
+  top: -120px;
+  left: 1rem;
+  z-index: 9999;
+  background: var(--sun-gold);
+  color: #0b1324;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  padding: 0.7rem 1.15rem;
+  border-radius: var(--radius-sm);
+  border: 2px solid #0b1324;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.skip-link:focus {
+  top: 0.75rem;
+  outline: 3px solid var(--sky-blue-bright);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Accessible Version Toggle Button */
+.a11y-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.68rem;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-full);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: var(--transition);
+}
+
+.a11y-toggle-btn:hover {
+  border-color: var(--sun-gold);
+  color: var(--sun-gold);
+}
+
+.a11y-toggle-btn[aria-pressed="true"] {
+  background: #0b1324;
+  border-color: #0b1324;
+  color: #ffdd00;
+}
+
+.a11y-drawer-btn {
+  width: 100%;
+  justify-content: center;
+  padding: 0.72rem 1rem;
+  font-size: 0.84rem;
+  min-height: 44px;
 }
 
 .icon-sm {
@@ -2529,8 +2608,21 @@ img {
     padding: 0.65rem 1rem;
   }
   .swiss-telemetry-bar {
-    font-size: 0.66rem;
+    font-size: 0.64rem;
     padding: 0.45rem 0;
+  }
+  .telemetry-inner {
+    gap: 0.5rem;
+  }
+  .telemetry-right {
+    gap: 0.5rem;
+  }
+  .a11y-toggle-btn {
+    padding: 0.28rem 0.52rem;
+    font-size: 0.62rem;
+  }
+  .telemetry-left .mono-tag {
+    font-size: 0.6rem;
   }
   .swiss-meta-strip span:nth-child(2) {
     display: none;
@@ -2553,4 +2645,332 @@ img {
     grid-template-columns: 1fr 1fr;
     gap: 0.5rem 1rem;
   }
+}
+
+/* ==========================================================================
+   ACCESSIBLE MODE (HIGH CONTRAST, LARGE TEXT, ZERO MOTION, STRONG FOCUS)
+   ========================================================================== */
+html.accessible-mode {
+  font-size: 18px;
+  scroll-behavior: auto !important;
+  --bg-obsidian: #ffffff;
+  --bg-surface: #eef2f6;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f8fafc;
+
+  --sky-blue: #005288;
+  --sky-blue-bright: #00447c;
+  --sun-gold: #854d0e;
+  --sun-gold-deep: #713f12;
+  --urgent-coral: #9f1239;
+
+  --text-primary: #0b1324;
+  --text-secondary: #1e293b;
+  --text-muted: #334155;
+  --text-dim: #334155;
+
+  --border-grid: #64748b;
+  --border-strong: #334155;
+  --border-gold: #0b1324;
+  --border-sky: #00447c;
+}
+
+@media (max-width: 768px) {
+  html.accessible-mode {
+    font-size: 17px;
+  }
+}
+
+html.accessible-mode *,
+html.accessible-mode *::before,
+html.accessible-mode *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+html.accessible-mode body {
+  background-color: #ffffff;
+  color: #0b1324;
+  line-height: 1.8;
+  letter-spacing: 0.012em;
+}
+
+html.accessible-mode .ambient-glow {
+  display: none;
+}
+
+html.accessible-mode .swiss-telemetry-bar {
+  background-color: #f8fafc;
+  color: #0b1324;
+  border-bottom: 2px solid #0b1324;
+}
+
+html.accessible-mode .telemetry-phone {
+  color: #00447c;
+  text-decoration: underline;
+}
+
+html.accessible-mode .status-pulse,
+html.accessible-mode .ping-dot {
+  background-color: #15803d;
+  box-shadow: none;
+}
+
+html.accessible-mode .a11y-toggle-btn {
+  background: #0b1324;
+  color: #ffdd00;
+  border: 2px solid #0b1324;
+}
+
+html.accessible-mode .site-header {
+  background: #ffffff;
+  backdrop-filter: none;
+  border-bottom: 2px solid #0b1324;
+}
+
+html.accessible-mode .desktop-nav a {
+  color: #0b1324;
+  font-size: 0.88rem;
+}
+
+html.accessible-mode .desktop-nav a:hover,
+html.accessible-mode .desktop-nav a.active {
+  color: #00447c;
+  border-bottom-color: #00447c;
+}
+
+html.accessible-mode .dropdown-menu {
+  background: #ffffff;
+  border: 2px solid #0b1324;
+  border-top: 4px solid #00447c;
+  box-shadow: 0 10px 24px rgba(11, 19, 36, 0.22);
+}
+
+html.accessible-mode .desktop-nav .dropdown-menu a {
+  color: #0b1324;
+  border-bottom: 1px solid #cbd5e1;
+}
+
+html.accessible-mode .desktop-nav .dropdown-menu a:hover,
+html.accessible-mode .desktop-nav .dropdown-menu a:focus-visible {
+  background: #0b1324;
+  color: #ffffff;
+}
+
+html.accessible-mode .mobile-menu-btn {
+  border: 2px solid #0b1324;
+}
+
+html.accessible-mode .mobile-menu-btn span {
+  background-color: #0b1324;
+}
+
+html.accessible-mode .mobile-drawer {
+  background-color: #ffffff;
+  border-top: 2px solid #0b1324;
+}
+
+html.accessible-mode .mobile-drawer a,
+html.accessible-mode .mobile-submenu-head a,
+html.accessible-mode .mobile-submenu-links a {
+  color: #0b1324;
+}
+
+html.accessible-mode .mobile-sub-toggle {
+  background: #eef2f6;
+  border: 2px solid #0b1324;
+  color: #0b1324;
+}
+
+html.accessible-mode .btn,
+html.accessible-mode .sticky-btn,
+html.accessible-mode .comfort-pill,
+html.accessible-mode .gallery-filter-btn,
+html.accessible-mode .protocol-tab,
+html.accessible-mode .faq-question {
+  min-height: 48px;
+}
+
+html.accessible-mode .btn-gold,
+html.accessible-mode .sticky-book {
+  background: #0b1324;
+  color: #ffdd00;
+  border: 2px solid #0b1324;
+  box-shadow: none;
+}
+
+html.accessible-mode .btn-gold:hover {
+  background: #00447c;
+  color: #ffffff;
+  border-color: #00447c;
+  filter: none;
+  transform: none;
+}
+
+html.accessible-mode .btn-ghost-dark,
+html.accessible-mode .sticky-call {
+  background: #ffffff;
+  color: #0b1324;
+  border: 2px solid #0b1324;
+}
+
+html.accessible-mode .btn-ghost-dark:hover {
+  background: #00447c;
+  color: #ffffff;
+  border-color: #00447c;
+}
+
+html.accessible-mode .serif-italic,
+html.accessible-mode .title-accent-gold {
+  font-family: var(--font-display);
+  font-style: normal;
+  font-weight: 700;
+  color: #00447c;
+}
+
+html.accessible-mode .title-accent-sky {
+  color: #00447c;
+  text-decoration-color: #00447c;
+}
+
+html.accessible-mode .kicker-badge,
+html.accessible-mode .mono-pill.sky,
+html.accessible-mode .card-badge-sky {
+  background: #e0f2fe;
+  color: #003a6b;
+  border: 2px solid #00447c;
+}
+
+html.accessible-mode .mono-pill.gold,
+html.accessible-mode .card-badge-gold {
+  background: #fef3c7;
+  color: #713f12;
+  border: 2px solid #713f12;
+}
+
+html.accessible-mode .mono-pill.urgent {
+  background: #ffe4e6;
+  color: #881337;
+  border: 2px solid #881337;
+}
+
+html.accessible-mode .hero-metrics-grid,
+html.accessible-mode .hero-index-card,
+html.accessible-mode .about-story-card,
+html.accessible-mode .about-team-card,
+html.accessible-mode .tech-card,
+html.accessible-mode .office-photo-card,
+html.accessible-mode .protocol-tabs-layout,
+html.accessible-mode .spec-box,
+html.accessible-mode .swiss-card,
+html.accessible-mode .comfort-strip,
+html.accessible-mode .gallery-card,
+html.accessible-mode .gallery-cta-bar,
+html.accessible-mode .outcome-card,
+html.accessible-mode .google-summary-pill,
+html.accessible-mode .promo-card,
+html.accessible-mode .info-card,
+html.accessible-mode .faq-item,
+html.accessible-mode .consultation-card {
+  background: #ffffff;
+  border: 2px solid #334155;
+  box-shadow: none;
+}
+
+html.accessible-mode .swiss-card:hover,
+html.accessible-mode .gallery-card:hover,
+html.accessible-mode .promo-card:hover {
+  transform: none;
+  border-color: #00447c;
+}
+
+html.accessible-mode .protocol-selector {
+  background: #eef2f6;
+}
+
+html.accessible-mode .protocol-tab {
+  color: #0b1324;
+}
+
+html.accessible-mode .protocol-tab.active,
+html.accessible-mode .gallery-filter-btn.active,
+html.accessible-mode .comfort-pill.selected {
+  background: #0b1324;
+  color: #ffffff;
+  border-color: #0b1324;
+}
+
+html.accessible-mode .protocol-tab.active .tab-num {
+  color: #ffdd00;
+}
+
+html.accessible-mode .amenity-tags span,
+html.accessible-mode .comfort-pill,
+html.accessible-mode .gallery-filter-btn {
+  background: #f8fafc;
+  color: #0b1324;
+  border: 2px solid #334155;
+}
+
+html.accessible-mode .photo-caption-bar,
+html.accessible-mode .team-photo-badge,
+html.accessible-mode .ba-badge {
+  background: #0b1324;
+  color: #ffffff;
+  border-color: #0b1324;
+}
+
+html.accessible-mode .live-slot {
+  color: #86efac;
+}
+
+html.accessible-mode .ba-photo-slot,
+html.accessible-mode .office-photo-frame {
+  background: #eef2f6;
+}
+
+html.accessible-mode .photo-placeholder {
+  background: #f8fafc;
+  border: 2px dashed #334155;
+}
+
+html.accessible-mode .placeholder-icon {
+  border-color: #00447c;
+  color: #00447c;
+}
+
+html.accessible-mode .form-group input,
+html.accessible-mode .form-group select {
+  background: #ffffff;
+  color: #0b1324;
+  border: 2px solid #0b1324;
+}
+
+html.accessible-mode .form-group input::placeholder {
+  color: #475569;
+}
+
+html.accessible-mode .mobile-sticky-bar {
+  background: #ffffff;
+  border-top: 2px solid #0b1324;
+}
+
+html.accessible-mode .site-footer {
+  background: #eef2f6;
+  border-top: 2px solid #0b1324;
+}
+
+html.accessible-mode p a,
+html.accessible-mode dd a,
+html.accessible-mode .service-card-link,
+html.accessible-mode .team-card-body a,
+html.accessible-mode .footer-col a {
+  color: #00447c;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+html.accessible-mode :focus-visible {
+  outline: 3px solid #005fcc !important;
+  outline-offset: 3px !important;
 }
