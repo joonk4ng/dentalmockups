@@ -3349,12 +3349,18 @@ html.accessible-mode .gallery-cta-bar,
 html.accessible-mode .outcome-card,
 html.accessible-mode .google-summary-pill,
 html.accessible-mode .promo-card,
+html.accessible-mode .promo-card.promo-featured,
 html.accessible-mode .info-card,
 html.accessible-mode .faq-item,
 html.accessible-mode .consultation-card {
   background: #ffffff;
   border: 2px solid #334155;
   box-shadow: none;
+}
+
+html.accessible-mode .swiss-card.card-gold-border {
+  background: #ffffff;
+  border: 2px solid #0b1324;
 }
 
 html.accessible-mode .swiss-card:hover,
@@ -3478,4 +3484,112 @@ html.accessible-mode .footer-col a {
 html.accessible-mode :focus-visible {
   outline: 3px solid #005fcc !important;
   outline-offset: 3px !important;
+}
+
+/* Mobile-Specific Accessible Mode Formatting Across All Pages */
+@media (max-width: 768px) {
+  html.accessible-mode body {
+    padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+  }
+  html.accessible-mode .hero-title {
+    font-size: clamp(1.65rem, 7.2vw, 2.25rem);
+    line-height: 1.18;
+  }
+  html.accessible-mode .page-hero h1 {
+    font-size: clamp(1.65rem, 6.8vw, 2.2rem);
+    line-height: 1.2;
+  }
+  html.accessible-mode .section-header-split h2,
+  html.accessible-mode .doctor-bio-copy h2,
+  html.accessible-mode .home-contact-banner h2,
+  html.accessible-mode .clinic-specs-col h2 {
+    font-size: clamp(1.45rem, 6vw, 1.95rem);
+    line-height: 1.2;
+  }
+  html.accessible-mode .hero-metrics-grid {
+    grid-template-columns: 1fr;
+  }
+  html.accessible-mode .metric-cell {
+    border-right: none;
+    border-bottom: 2px solid #334155;
+    text-align: left;
+    padding: 0.9rem 1.1rem;
+  }
+  html.accessible-mode .metric-cell:last-child {
+    border-bottom: none;
+  }
+  html.accessible-mode .metric-val {
+    font-size: 1.15rem;
+  }
+  html.accessible-mode .metric-lbl {
+    font-size: 0.85rem;
+  }
+  html.accessible-mode .mobile-drawer > a,
+  html.accessible-mode .mobile-submenu-head a,
+  html.accessible-mode .mobile-submenu-links a {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+  html.accessible-mode .mobile-sub-toggle {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  html.accessible-mode .drawer-phone {
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    text-decoration: underline;
+  }
+  html.accessible-mode .a11y-floating-btn {
+    right: 0.75rem;
+    bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+    min-height: 44px;
+    padding: 0.5rem 0.85rem;
+    font-size: 0.78rem;
+  }
+  html.accessible-mode .spec-row dd,
+  html.accessible-mode .doctor-credentials-card dd,
+  html.accessible-mode .footer-col a,
+  html.accessible-mode .footer-col p,
+  html.accessible-mode .info-tag {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+  html.accessible-mode .swiss-card,
+  html.accessible-mode .promo-card,
+  html.accessible-mode .info-card,
+  html.accessible-mode .outcome-card,
+  html.accessible-mode .about-story-card,
+  html.accessible-mode .doctor-credentials-card,
+  html.accessible-mode .consultation-card {
+    padding: 1.35rem 1.2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  html.accessible-mode .telemetry-inner {
+    flex-wrap: wrap;
+    gap: 0.35rem 0.75rem;
+  }
+  html.accessible-mode .ba-split-frame {
+    grid-template-columns: 1fr;
+  }
+  html.accessible-mode .placeholder-hint {
+    display: block;
+  }
+  html.accessible-mode .sticky-btn {
+    font-size: 0.82rem;
+    padding: 0.45rem 0.55rem;
+    white-space: nowrap;
+  }
+  html.accessible-mode .footer-nav-columns {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  html.accessible-mode .footer-col a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
 }
