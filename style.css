@@ -1534,7 +1534,38 @@ main > section:not(.hero-section):not(.page-hero) {
 }
 
 .service-item-card p {
+  margin-bottom: 1rem;
+}
+
+.service-details-list {
+  list-style: none;
+  border-top: 1px solid var(--border-grid);
+  padding-top: 0.9rem;
   margin-bottom: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+  flex-grow: 1;
+}
+
+.service-details-list li {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+  padding-left: 1.1rem;
+  position: relative;
+}
+
+.service-details-list li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: var(--sun-gold);
+  font-weight: 700;
+}
+
+.service-details-list strong {
+  color: var(--text-primary);
 }
 
 .service-card-link {
@@ -2315,7 +2346,8 @@ main > section:not(.hero-section):not(.page-hero) {
 }
 
 .form-group input,
-.form-group select {
+.form-group select,
+.form-group textarea {
   width: 100%;
   padding: 0.85rem 1rem;
   background-color: var(--bg-obsidian);
@@ -2328,12 +2360,19 @@ main > section:not(.hero-section):not(.page-hero) {
   transition: var(--transition);
 }
 
-.form-group input::placeholder {
+.form-group textarea {
+  resize: vertical;
+  min-height: 96px;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
   color: var(--text-dim);
 }
 
 .form-group input:focus,
-.form-group select:focus {
+.form-group select:focus,
+.form-group textarea:focus {
   border-color: var(--sky-blue);
   box-shadow: 0 0 0 3px rgba(30, 170, 231, 0.2);
 }
@@ -3177,13 +3216,15 @@ html.accessible-mode .placeholder-icon {
 }
 
 html.accessible-mode .form-group input,
-html.accessible-mode .form-group select {
+html.accessible-mode .form-group select,
+html.accessible-mode .form-group textarea {
   background: #ffffff;
   color: #0b1324;
   border: 2px solid #0b1324;
 }
 
-html.accessible-mode .form-group input::placeholder {
+html.accessible-mode .form-group input::placeholder,
+html.accessible-mode .form-group textarea::placeholder {
   color: #475569;
 }
 

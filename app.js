@@ -192,11 +192,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // --- 5. Consultation Request Form Handling ---
+  // --- 5. Privacy-First Contact Form Handling (No Patient Database) ---
   const consultationForm = document.getElementById('consultationForm');
   const formSuccess = document.getElementById('formSuccess');
   const resetBookingBtn = document.getElementById('resetBookingBtn');
-  const confirmComfortNote = document.getElementById('confirmComfortNote');
 
   if (consultationForm && formSuccess) {
     consultationForm.addEventListener('submit', (e) => {
@@ -204,26 +203,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const name = document.getElementById('patientName').value.trim();
       const phone = document.getElementById('patientPhone').value.trim();
-      const day = document.getElementById('preferredDay').value;
+      const contactMethodEl = document.getElementById('contactMethod');
+      const method = contactMethodEl ? contactMethodEl.value : 'Phone Call';
       const focus = document.getElementById('clinicalFocus').value;
 
-      const selectedComforts = Array.from(
-        document.querySelectorAll('.comfort-pill.selected')
-      ).map((el) => el.getAttribute('data-comfort'));
-
       document.getElementById('confirmName').textContent = name || 'Neighbor';
-      document.getElementById('confirmPhone').textContent = phone || 'your phone';
-      document.getElementById('confirmDay').textContent = day || 'your preferred day';
-      document.getElementById('confirmFocus').textContent = focus || 'appointment';
-
-      if (confirmComfortNote) {
-        if (selectedComforts.length > 0) {
-          confirmComfortNote.textContent = `Comfort preferences noted: ${selectedComforts.join(', ')}.`;
-          confirmComfortNote.style.display = 'block';
-        } else {
-          confirmComfortNote.style.display = 'none';
-        }
-      }
+      document.getElementById('confirmPhone').textContent = phone || 'your contact details';
+      const confirmMethodEl = document.getElementById('confirmMethod');
+      if (confirmMethodEl) confirmMethodEl.textContent = method;
+      document.getElementById('confirmFocus').textContent = focus || 'your inquiry';
 
       consultationForm.classList.add('hidden');
       formSuccess.classList.add('active');
@@ -232,10 +220,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (resetBookingBtn) {
       resetBookingBtn.addEventListener('click', () => {
         consultationForm.reset();
-        comfortPills.forEach((pill) => {
-          pill.classList.remove('selected');
-          pill.setAttribute('aria-pressed', 'false');
-        });
         consultationForm.classList.remove('hidden');
         formSuccess.classList.remove('active');
       });

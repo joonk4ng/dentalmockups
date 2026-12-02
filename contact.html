@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
-  <title>Contact &amp; Schedule a Visit | Sunrise Dental</title>
-  <meta name="description" content="Call, email, get directions, or request an appointment online at Sunrise Dental serving Oregon and Southern Washington.">
+  <title>Contact Us | Sunrise Dental</title>
+  <meta name="description" content="Call, email, get directions, or send a simple contact inquiry to Sunrise Dental serving Oregon and Southern Washington.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -91,7 +91,7 @@
       </nav>
 
       <div class="header-actions">
-        <a href="#booking-card" class="btn btn-gold header-cta">Schedule a Visit &rarr;</a>
+        <a href="#contact-form" class="btn btn-gold header-cta">Contact Us &rarr;</a>
         <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false">
           <span></span><span></span><span></span>
         </button>
@@ -152,16 +152,16 @@
         <span class="a11y-toggle-label">Accessible Mode: <strong class="a11y-state">OFF</strong></span>
       </button>
       <a href="tel:5415550123" class="drawer-phone">📞 Call Our Front Desk: (541) 555-0123</a>
-      <a href="#booking-card" class="btn btn-gold btn-full">Schedule a Visit &rarr;</a>
+      <a href="#contact-form" class="btn btn-gold btn-full">Send a Message &rarr;</a>
     </div>
   </header>
 
   <main id="main-content">
     <section class="page-hero">
       <div class="container">
-        <span class="section-code">CONTACT &amp; SCHEDULE</span>
-        <h1>Ready for a Calmer <span class="serif-italic">Dental Visit?</span></h1>
-        <p>Call, email, or send a quick request below—serving patients throughout Oregon and Southern Washington.</p>
+        <span class="section-code">CONTACT US</span>
+        <h1>Questions or Ready to <span class="serif-italic">Visit?</span></h1>
+        <p>Call, email, or send a simple contact inquiry below—with zero online patient database exposure.</p>
       </div>
     </section>
 
@@ -169,8 +169,8 @@
       <div class="container consultation-grid">
         <div class="clinic-specs-col">
           <span class="section-code">OFFICE DETAILS</span>
-          <h2>Visit or Reach Out <span class="serif-italic">Anytime.</span></h2>
-          <p class="specs-intro">Need a same-day emergency slot or have questions about pricing, insurance, or promotions? Our team will follow up promptly.</p>
+          <h2>Reach Our Front Desk <span class="serif-italic">Directly.</span></h2>
+          <p class="specs-intro">For your privacy and security, we don't store patient medical records or live booking databases online. Send a quick contact message or call us directly.</p>
 
           <dl class="swiss-spec-table">
             <div class="spec-row">
@@ -194,8 +194,8 @@
               <dd>Free dedicated patient parking lot, ground-level entry</dd>
             </div>
             <div class="spec-row">
-              <dt>PRIVACY</dt>
-              <dd>Simple contact request only—no sensitive medical records stored online</dd>
+              <dt>PATIENT PRIVACY</dt>
+              <dd>General contact inquiries only—no patient records or medical databases connected here</dd>
             </div>
           </dl>
 
@@ -205,12 +205,12 @@
           </div>
         </div>
 
-        <div class="consultation-card" id="booking-card">
+        <div class="consultation-card" id="contact-form">
           <div class="card-top-gradient"></div>
           <div class="card-head">
-            <span class="mono-pill gold">QUICK APPOINTMENT REQUEST</span>
-            <h3>Schedule Your Visit</h3>
-            <p>Tell us how to reach you and how we can make you most comfortable.</p>
+            <span class="mono-pill gold">DIRECT CONTACT FORM</span>
+            <h3>Send Us a Message</h3>
+            <p>Leave your contact info and topic, and our front desk will follow up personally.</p>
           </div>
 
           <form id="consultationForm" class="swiss-dark-form">
@@ -219,56 +219,55 @@
               <input type="text" id="patientName" placeholder="Alex Morgan" required>
             </div>
 
-            <div class="form-group">
-              <label for="patientPhone">PHONE NUMBER</label>
-              <input type="tel" id="patientPhone" placeholder="(541) 555-0199" required>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="patientPhone">PHONE NUMBER</label>
+                <input type="tel" id="patientPhone" placeholder="(541) 555-0199" required>
+              </div>
+
+              <div class="form-group">
+                <label for="patientEmail">EMAIL (OPTIONAL)</label>
+                <input type="email" id="patientEmail" placeholder="you@example.com">
+              </div>
             </div>
 
             <div class="form-row">
               <div class="form-group">
-                <label for="preferredDay">PREFERRED DAY</label>
-                <select id="preferredDay" required>
-                  <option value="">Select Day...</option>
-                  <option value="Monday">Monday</option>
-                  <option value="Tuesday">Tuesday</option>
-                  <option value="Wednesday">Wednesday</option>
-                  <option value="Thursday">Thursday</option>
-                  <option value="Friday">Friday</option>
+                <label for="contactMethod">PREFERRED REPLY</label>
+                <select id="contactMethod" required>
+                  <option value="Phone Call">Phone Call</option>
+                  <option value="Text Message">Text Message</option>
+                  <option value="Email">Email</option>
                 </select>
               </div>
 
               <div class="form-group">
                 <label for="clinicalFocus">HOW CAN WE HELP?</label>
                 <select id="clinicalFocus" required>
-                  <option value="Cleaning & Checkup">Cleaning &amp; Checkup</option>
-                  <option value="New Patient Visit">New Patient Visit</option>
-                  <option value="Toothache / Urgent">Toothache / Urgent</option>
-                  <option value="Whitening / Cosmetic">Whitening / Cosmetic</option>
-                  <option value="Family / Kids Visit">Family / Kids Visit</option>
+                  <option value="General Question">General Question</option>
+                  <option value="New Patient Visit">New Patient Visit ($149 Special)</option>
+                  <option value="Dental Emergency">Dental Emergency</option>
+                  <option value="Dental Implants">Dental Implants</option>
+                  <option value="Cosmetic / Whitening">Cosmetic / Whitening</option>
+                  <option value="Insurance & Pricing">Insurance &amp; Pricing</option>
                 </select>
               </div>
             </div>
 
             <div class="form-group">
-              <label>OPTIONAL COMFORT PREFERENCES</label>
-              <div class="comfort-pills-row">
-                <button type="button" class="comfort-pill" data-comfort="Warm Blanket" aria-pressed="false">🧣 Warm Blanket</button>
-                <button type="button" class="comfort-pill" data-comfort="Quiet Suite" aria-pressed="false">🎧 Quiet Suite</button>
-                <button type="button" class="comfort-pill" data-comfort="Extra Gentle Numbing" aria-pressed="false">✨ Extra Gentle Care</button>
-                <button type="button" class="comfort-pill" data-comfort="Explain Every Step" aria-pressed="false">💬 Explain Every Step</button>
-              </div>
+              <label for="patientMessage">MESSAGE (OPTIONAL)</label>
+              <textarea id="patientMessage" rows="3" placeholder="Tell us briefly what you're looking for (please avoid sharing sensitive medical history)."></textarea>
             </div>
 
-            <button type="submit" class="btn btn-gold btn-full submit-btn">Send Appointment Request &rarr;</button>
-            <p class="form-privacy">🔒 For your privacy, please do not include sensitive medical conditions or SSNs.</p>
+            <button type="submit" class="btn btn-gold btn-full submit-btn">Send Message &rarr;</button>
+            <p class="form-privacy">🔒 Privacy Notice: Please do not include medical diagnoses, insurance IDs, or SSNs.</p>
           </form>
 
           <div class="form-success" id="formSuccess">
             <div class="success-badge">☀️</div>
-            <h3>We've Received Your Request!</h3>
-            <p>Thank you, <strong id="confirmName">Neighbor</strong>. Our front desk will call <strong id="confirmPhone">your number</strong> shortly to confirm your <strong id="confirmFocus">appointment</strong> for <strong id="confirmDay">your preferred day</strong>.</p>
-            <p class="confirm-comfort-note" id="confirmComfortNote"></p>
-            <button type="button" class="btn btn-ghost-dark btn-full" id="resetBookingBtn">Request Another Time</button>
+            <h3>We've Received Your Message!</h3>
+            <p>Thank you, <strong id="confirmName">Neighbor</strong>. Our front desk will follow up via <strong id="confirmMethod">Phone Call</strong> (<strong id="confirmPhone">your contact details</strong>) regarding <strong id="confirmFocus">your inquiry</strong>.</p>
+            <button type="button" class="btn btn-ghost-dark btn-full" id="resetBookingBtn">Send Another Message</button>
           </div>
         </div>
       </div>
@@ -285,7 +284,7 @@
 
   <div class="mobile-sticky-bar">
     <a href="tel:5415550123" class="sticky-btn sticky-call">📞 Call (541) 555-0123</a>
-    <a href="#booking-card" class="sticky-btn sticky-book">Schedule Visit &rarr;</a>
+    <a href="#contact-form" class="sticky-btn sticky-book">Contact Us &rarr;</a>
   </div>
 
   <footer class="site-footer">
