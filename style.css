@@ -1726,6 +1726,14 @@ main > section:not(.hero-section):not(.page-hero) {
   color: var(--sun-gold);
 }
 
+.service-card-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
 .anchor-highlight {
   animation: anchorFlash 1.8s ease-out;
 }
@@ -2151,12 +2159,38 @@ main > section:not(.hero-section):not(.page-hero) {
   flex-grow: 1;
 }
 
+.outcome-card-urgent {
+  border-color: var(--border-gold);
+}
+
 .outcome-author {
   font-family: var(--font-mono);
   font-size: 0.78rem;
   color: var(--sky-blue-bright);
   border-top: 1px solid var(--border-grid);
   padding-top: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+
+.card-inline-link {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--sun-gold);
+}
+
+.card-inline-link:hover {
+  color: var(--sky-blue-bright);
+}
+
+.cta-subtext {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
 }
 
 /* ==========================================================================
@@ -3403,6 +3437,7 @@ html.accessible-mode .site-footer {
 html.accessible-mode p a,
 html.accessible-mode dd a,
 html.accessible-mode .service-card-link,
+html.accessible-mode .card-inline-link,
 html.accessible-mode .team-card-body a,
 html.accessible-mode .footer-col a {
   color: #00447c;
