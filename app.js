@@ -261,8 +261,13 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // --- 7. Pre-fill Booking Form Focus from Promotions / Gallery CTAs ---
+  // --- 7. Pre-fill Booking Form Focus from Query Params or Same-Page CTAs ---
   const clinicalFocusSelect = document.getElementById('clinicalFocus');
+  const urlFocus = params.get('focus');
+  if (clinicalFocusSelect && urlFocus) {
+    clinicalFocusSelect.value = urlFocus;
+  }
+
   document.querySelectorAll('[data-prefill-focus]').forEach((trigger) => {
     trigger.addEventListener('click', () => {
       const desiredFocus = trigger.getAttribute('data-prefill-focus');
@@ -276,34 +281,39 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // --- 8. Smooth Anchor Scrolling & Active Top-Bar Highlighting ---
+  // --- 8. Multi-Page Active Nav + Smooth Same-Page & Cross-Page Anchor Scrolling ---
   const siteHeader = document.querySelector('.site-header');
   const navLinks = document.querySelectorAll('.desktop-nav .nav-link');
-  const trackedSections = Array.from(navLinks)
-    .map((link) => {
-      const href = link.getAttribute('href');
-      const el = href && href !== '#top' ? document.querySelector(href) : null;
-      return { link, href, el };
-    });
+  const currentPage = window.location.pathname.split('/').pop() || 'index.html';
 
-  const updateActiveNav = () => {
+  navLinks.forEach((link) => {
+    const href = (link.getAttribute('href') || '').split('#')[0] || 'index.html';
+    const isHomeMatch = (currentPage === '' || currentPage === 'index.html') && (href === 'index.html' || href === '');
+    const isExactMatch = href === currentPage;
+    link.classList.toggle('active', isHomeMatch || isExactMatch);
+  });
+
+  const scrollToTarget = (targetEl, instant = false) => {
+    const isAccessible = document.documentElement.classList.contains('accessible-mode');
+    const scrollBehavior = instant || isAccessible ? 'auto' : 'smooth';
     const headerHeight = siteHeader ? siteHeader.offsetHeight : 0;
-    const scrollPos = window.scrollY + headerHeight + 80;
-    let activeHref = '#top';
+    const targetTop = targetEl.getBoundingClientRect().top + window.scrollY - headerHeight - 16;
+    window.scrollTo({ top: Math.max(0, targetTop), behavior: scrollBehavior });
 
-    trackedSections.forEach(({ href, el }) => {
-      if (el && el.offsetTop <= scrollPos) {
-        activeHref = href;
-      }
-    });
-
-    navLinks.forEach((link) => {
-      link.classList.toggle('active', link.getAttribute('href') === activeHref);
-    });
+    if (!isAccessible && targetEl.matches('.service-item-card, .info-card, .about-team-card, .about-subblock, .faq-block, .consultation-card')) {
+      targetEl.classList.remove('anchor-highlight');
+      void targetEl.offsetWidth;
+      targetEl.classList.add('anchor-highlight');
+      setTimeout(() => targetEl.classList.remove('anchor-highlight'), 1800);
+    }
   };
 
-  window.addEventListener('scroll', updateActiveNav, { passive: true });
-  updateActiveNav();
+  if (window.location.hash) {
+    const initialTarget = document.querySelector(window.location.hash);
+    if (initialTarget) {
+      requestAnimationFrame(() => scrollToTarget(initialTarget, true));
+    }
+  }
 
   document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     anchor.addEventListener('click', (e) => {
@@ -322,16 +332,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const targetEl = document.querySelector(targetId);
       if (targetEl) {
         e.preventDefault();
-        const headerHeight = siteHeader ? siteHeader.offsetHeight : 0;
-        const targetTop = targetEl.getBoundingClientRect().top + window.scrollY - headerHeight - 16;
-        window.scrollTo({ top: Math.max(0, targetTop), behavior: scrollBehavior });
-
-        if (!isAccessible && targetEl.matches('.service-item-card, .info-card, .about-team-card, .about-subblock, .faq-block')) {
-          targetEl.classList.remove('anchor-highlight');
-          void targetEl.offsetWidth;
-          targetEl.classList.add('anchor-highlight');
-          setTimeout(() => targetEl.classList.remove('anchor-highlight'), 1800);
-        }
+        scrollToTarget(targetEl, false);
       }
     });
   });
