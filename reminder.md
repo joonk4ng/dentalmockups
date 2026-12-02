@@ -38,6 +38,7 @@
 ## 3. Content & Setup Still to Fill In
 - [x] **Doctor Bio (`index.html`, `about.html`):** Dr. Jiyung Kang, DMD bio added (Western University of Health Sciences, U.S. Army Combat Medic / Iraq tour, family & Ducks).
 - [ ] **Doctor & Staff Photos (`index.html`, `about.html`):** Add Dr. Kang's 3 photos (Professional, Woodworking, Military) + Hygienist & Assisting Staff names/bios/photos.
+- [ ] **Dedicated Procedure Subpages:** [dental-implants.html](dental-implants.html) is live; split out the remaining 9 procedures from `services.html` (`root-canals.html`, `general-dentistry.html`, etc.) as Dr. Kang's copy is shared.
 - [ ] **Smile Gallery (`smile-gallery.html`):** Before & After photos and real case summaries.
 - [ ] **Office Pictures (`about.html`):** Treatment suite and exterior/comfort bar photos.
 - [ ] **Clinic Email & Domain:** Confirm public email (currently `hello@sunrisedentaleugene.com`) and final custom domain.

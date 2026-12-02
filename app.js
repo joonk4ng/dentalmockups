@@ -270,11 +270,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const navLinks = document.querySelectorAll('.desktop-nav .nav-link');
   const currentPage = window.location.pathname.split('/').pop() || 'index.html';
 
+  const serviceSubpages = new Set(['dental-implants.html']);
   navLinks.forEach((link) => {
     const href = (link.getAttribute('href') || '').split('#')[0] || 'index.html';
     const isHomeMatch = (currentPage === '' || currentPage === 'index.html') && (href === 'index.html' || href === '');
+    const isServiceSubMatch = href === 'services.html' && serviceSubpages.has(currentPage);
     const isExactMatch = href === currentPage;
-    link.classList.toggle('active', isHomeMatch || isExactMatch);
+    link.classList.toggle('active', isHomeMatch || isServiceSubMatch || isExactMatch);
   });
 
   const scrollToTarget = (targetEl, instant = false) => {

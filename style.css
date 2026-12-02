@@ -1559,12 +1559,13 @@ main > section:not(.hero-section):not(.page-hero) {
 .mono-pill {
   display: inline-block;
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   font-weight: 600;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  padding: 0.28rem 0.7rem;
+  padding: 0.26rem 0.68rem;
   border-radius: var(--radius-full);
+  white-space: nowrap;
 }
 
 .mono-pill.sky {
@@ -1736,6 +1737,70 @@ main > section:not(.hero-section):not(.page-hero) {
   gap: 0.75rem;
 }
 
+/* Dedicated Procedure Pages (e.g., dental-implants.html) */
+.procedure-split-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.procedure-prose-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-grid);
+  border-radius: var(--radius-lg);
+  padding: 2rem 1.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.procedure-prose-highlight {
+  border-color: var(--border-gold);
+  background: linear-gradient(180deg, #1b2640 0%, #141d33 100%);
+}
+
+.procedure-prose-card h2 {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  color: var(--text-primary);
+  margin-top: 0.25rem;
+}
+
+.procedure-prose-card p {
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+  line-height: 1.68;
+}
+
+.implant-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.4rem;
+}
+
+.procedure-step-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-grid);
+  border-radius: var(--radius-lg);
+  padding: 1.85rem 1.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.procedure-step-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--text-primary);
+}
+
+.procedure-step-card p {
+  font-size: 0.91rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
 .anchor-highlight {
   animation: anchorFlash 1.8s ease-out;
 }
@@ -1779,6 +1844,8 @@ main > section:not(.hero-section):not(.page-hero) {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
   margin-bottom: 1.35rem;
 }
 
@@ -2238,9 +2305,10 @@ main > section:not(.hero-section):not(.page-hero) {
 
 .promo-price {
   font-family: var(--font-display);
-  font-size: 1.5rem;
+  font-size: 1.35rem;
   font-weight: 700;
   color: var(--sun-gold);
+  white-space: nowrap;
 }
 
 .promo-card h3 {
@@ -2830,6 +2898,7 @@ main > section:not(.hero-section):not(.page-hero) {
   .about-grid,
   .doctor-triptych,
   .staff-grid,
+  .implant-steps-grid,
   .tech-grid,
   .office-photos-grid,
   .gallery-grid,
@@ -2848,6 +2917,8 @@ main > section:not(.hero-section):not(.page-hero) {
   }
   .hero-grid,
   .about-grid,
+  .procedure-split-grid,
+  .implant-steps-grid,
   .doctor-bio-header,
   .doctor-triptych,
   .staff-grid,
@@ -3350,12 +3421,22 @@ html.accessible-mode .outcome-card,
 html.accessible-mode .google-summary-pill,
 html.accessible-mode .promo-card,
 html.accessible-mode .promo-card.promo-featured,
+html.accessible-mode .procedure-prose-card,
+html.accessible-mode .procedure-prose-highlight,
+html.accessible-mode .procedure-step-card,
 html.accessible-mode .info-card,
 html.accessible-mode .faq-item,
 html.accessible-mode .consultation-card {
   background: #ffffff;
   border: 2px solid #334155;
   box-shadow: none;
+}
+
+@media (max-width: 768px) {
+  html.accessible-mode .procedure-prose-card,
+  html.accessible-mode .procedure-step-card {
+    padding: 1.35rem 1.2rem;
+  }
 }
 
 html.accessible-mode .swiss-card.card-gold-border {
