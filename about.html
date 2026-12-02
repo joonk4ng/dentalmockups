@@ -180,73 +180,189 @@
 
     <section class="protocols-section" id="about">
       <div class="container">
-        <!-- About Story + Doctor Bio Placeholder Card -->
-        <div class="about-grid">
-          <div class="about-story-card">
+        <!-- Practice Philosophy -->
+        <div class="about-story-card about-philosophy-banner">
+          <div class="philosophy-top">
             <span class="mono-pill sky">OUR PHILOSOPHY</span>
             <h3>Inexpensive, Honest &amp; High-Quality Care</h3>
             <p>We believe every patient throughout Oregon and Southern Washington deserves dependable dental care without inflated prices or rushed appointments. Every visit starts with a clear exam, digital photos so you see what we see, and straightforward upfront pricing before any treatment begins.</p>
-            <div class="about-pillars">
-              <div class="pillar-item">
-                <span class="pillar-num">01</span>
-                <div>
-                  <strong>Fair, Transparent Pricing</strong>
-                  <p>Inexpensive options, specials, and clear written estimates upfront.</p>
-                </div>
+          </div>
+          <div class="about-pillars">
+            <div class="pillar-item">
+              <span class="pillar-num">01</span>
+              <div>
+                <strong>Fair, Transparent Pricing</strong>
+                <p>Inexpensive options, specials, and clear written estimates upfront.</p>
               </div>
-              <div class="pillar-item">
-                <span class="pillar-num">02</span>
-                <div>
-                  <strong>High-Quality Materials</strong>
-                  <p>Durable, metal-free ceramics and trusted Northwest labs.</p>
-                </div>
+            </div>
+            <div class="pillar-item">
+              <span class="pillar-num">02</span>
+              <div>
+                <strong>High-Quality Materials</strong>
+                <p>Durable, metal-free ceramics and trusted Northwest labs.</p>
               </div>
-              <div class="pillar-item">
-                <span class="pillar-num">03</span>
-                <div>
-                  <strong>Same-Day Emergency Care</strong>
-                  <p>Reserved daily openings when sudden tooth pain strikes.</p>
-                </div>
+            </div>
+            <div class="pillar-item">
+              <span class="pillar-num">03</span>
+              <div>
+                <strong>Same-Day Emergency Care</strong>
+                <p>Reserved daily openings when sudden tooth pain strikes.</p>
               </div>
             </div>
           </div>
+        </div>
 
-          <!--
-            HOW TO FILL IN DOCTOR INFORMATION:
-            1. Replace .doctor-headshot-slot's .photo-placeholder with:
-               <img src="assets/doctor-headshot.jpg" alt="Dr. [Name]" class="team-photo">
-            2. Replace [Doctor Name], [Dental School], [Years], and the bio paragraph below.
-          -->
-          <aside class="about-team-card" id="our-team">
-            <div class="team-photo-slot doctor-headshot-slot">
-              <div class="photo-placeholder">
-                <span class="placeholder-icon">+</span>
-                <span class="placeholder-label">Add Doctor Headshot</span>
-                <span class="placeholder-hint">Recommended 16:9 or 4:3</span>
-              </div>
-              <span class="team-photo-badge">LEAD DENTIST</span>
-            </div>
-            <div class="team-card-body">
+        <!--
+          ===================================================================
+          MEET THE DOCTOR (3-PHOTO STORY: PROFESSIONAL, WOODWORKING, MILITARY)
+          Replace each .photo-placeholder inside .doctor-photo-frame with:
+          <img src="assets/your-photo.jpg" alt="Description" class="doctor-story-photo" loading="lazy" decoding="async">
+          ===================================================================
+        -->
+        <div class="about-subblock doctor-showcase" id="our-team">
+          <div class="doctor-bio-header">
+            <div class="doctor-bio-copy">
               <span class="mono-pill gold">MEET THE DOCTOR</span>
-              <h3>Dr. [First Last], [DDS / DMD]</h3>
-              <dl class="doctor-meta-list">
-                <div>
-                  <dt>EDUCATION</dt>
-                  <dd>[Dental School &amp; Graduation Year]</dd>
-                </div>
-                <div>
-                  <dt>EXPERIENCE</dt>
-                  <dd>[XX+ Years Serving OR &amp; S. WA]</dd>
-                </div>
-                <div>
-                  <dt>SPECIALTIES</dt>
-                  <dd>[General, Implants, Cosmetic &amp; Emergency]</dd>
-                </div>
-              </dl>
-              <p>[Insert Doctor Bio: Share your background, calm patient-first philosophy, and commitment to delivering affordable, high-quality dental care across Oregon and Southern Washington.]</p>
-              <a href="contact.html#contact-form" class="link-sky">Contact Dr. [Last]’s Office &rarr;</a>
+              <h2>Dr. [First Last], <span class="serif-italic">[DDS / DMD]</span></h2>
+              <p class="doctor-bio-lead">[Insert Doctor Bio: Share his background, commitment to hardworking Oregon &amp; Southern Washington families, down-to-earth approach, and years of gentle clinical experience.]</p>
+              <a href="contact.html#contact-form" class="btn btn-gold">Contact Dr. [Last]’s Office &rarr;</a>
             </div>
-          </aside>
+
+            <dl class="doctor-credentials-card">
+              <div>
+                <dt>EDUCATION</dt>
+                <dd>[Dental School &amp; Graduation Year]</dd>
+              </div>
+              <div>
+                <dt>MILITARY SERVICE</dt>
+                <dd>[Branch, Role &amp; Years of Service]</dd>
+              </div>
+              <div>
+                <dt>COMMUNITY</dt>
+                <dd>Proudly serving union, blue-collar &amp; military families across OR &amp; S. WA</dd>
+              </div>
+              <div>
+                <dt>CRAFT &amp; HOBBIES</dt>
+                <dd>Woodworking &amp; hands-on craftsmanship outside the clinic</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="doctor-triptych">
+            <!-- Photo 1: Professional & Dressed Up -->
+            <figure class="doctor-photo-card">
+              <div class="doctor-photo-frame">
+                <span class="ba-badge after">PROFESSIONAL</span>
+                <div class="photo-placeholder">
+                  <span class="placeholder-icon">+</span>
+                  <span class="placeholder-label">Add Dressed-Up Portrait</span>
+                  <span class="placeholder-hint">Recommended 4:3</span>
+                </div>
+              </div>
+              <figcaption>
+                <strong>In the Clinic</strong>
+                <p>Dedicated to delivering honest, affordable, high-quality care without pressure or rushed visits.</p>
+              </figcaption>
+            </figure>
+
+            <!-- Photo 2: Woodworking (Blue Collar / Union Connection) -->
+            <figure class="doctor-photo-card">
+              <div class="doctor-photo-frame">
+                <span class="ba-badge">WOODWORKING</span>
+                <div class="photo-placeholder">
+                  <span class="placeholder-icon">+</span>
+                  <span class="placeholder-label">Add Woodworking Photo</span>
+                  <span class="placeholder-hint">Recommended 4:3</span>
+                </div>
+              </div>
+              <figcaption>
+                <strong>Hands-On Craftsman</strong>
+                <p>Outside the clinic, you'll find him in the woodshop—staying grounded, practical, and connected to the blue-collar and union families we serve.</p>
+              </figcaption>
+            </figure>
+
+            <!-- Photo 3: Military Service -->
+            <figure class="doctor-photo-card">
+              <div class="doctor-photo-frame">
+                <span class="ba-badge">MILITARY SERVICE</span>
+                <div class="photo-placeholder">
+                  <span class="placeholder-icon">+</span>
+                  <span class="placeholder-label">Add Military Service Photo</span>
+                  <span class="placeholder-hint">Recommended 4:3</span>
+                </div>
+              </div>
+              <figcaption>
+                <strong>Service &amp; Integrity</strong>
+                <p>[Insert branch/unit note] — Bringing discipline, respect, and gratitude to every neighbor who sits in our chair.</p>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!--
+          ===================================================================
+          HYGIENIST & ASSISTING STAFF (FILLABLE TEAM SLOTS)
+          To add more staff members, copy any .staff-card block below.
+          ===================================================================
+        -->
+        <div class="about-subblock" id="staff">
+          <div class="subblock-head">
+            <div>
+              <span class="section-code">HYGIENIST &amp; ASSISTING STAFF</span>
+              <h3>Warm, Experienced Hands <span class="serif-italic">Every Step of the Way.</span></h3>
+            </div>
+            <p class="section-lead">Our hygienist and assisting team make every visit calm, unhurried, and welcoming.</p>
+          </div>
+
+          <div class="staff-grid">
+            <article class="staff-card">
+              <div class="staff-photo-frame">
+                <span class="ba-badge after">HYGIENIST</span>
+                <div class="photo-placeholder">
+                  <span class="placeholder-icon">+</span>
+                  <span class="placeholder-label">Add Hygienist Photo</span>
+                  <span class="placeholder-hint">Recommended 4:3</span>
+                </div>
+              </div>
+              <div class="staff-card-body">
+                <h3>[Hygienist Name], RDH</h3>
+                <span class="staff-role-tag">Registered Dental Hygienist</span>
+                <p>[Insert short bio: gentle warm-water cleanings, preventive care education, and helping nervous patients feel completely at ease.]</p>
+              </div>
+            </article>
+
+            <article class="staff-card">
+              <div class="staff-photo-frame">
+                <span class="ba-badge">ASSISTING STAFF</span>
+                <div class="photo-placeholder">
+                  <span class="placeholder-icon">+</span>
+                  <span class="placeholder-label">Add Dental Assistant Photo</span>
+                  <span class="placeholder-hint">Recommended 4:3</span>
+                </div>
+              </div>
+              <div class="staff-card-body">
+                <h3>[Assistant Name], CDA / EFDA</h3>
+                <span class="staff-role-tag">Lead Dental Assistant</span>
+                <p>[Insert short bio: chairside comfort, digital 3D scanning, and keeping restorative and emergency visits smooth and stress-free.]</p>
+              </div>
+            </article>
+
+            <article class="staff-card">
+              <div class="staff-photo-frame">
+                <span class="ba-badge">ASSISTING STAFF</span>
+                <div class="photo-placeholder">
+                  <span class="placeholder-icon">+</span>
+                  <span class="placeholder-label">Add Assisting Staff Photo</span>
+                  <span class="placeholder-hint">Recommended 4:3</span>
+                </div>
+              </div>
+              <div class="staff-card-body">
+                <h3>[Assisting Staff Name]</h3>
+                <span class="staff-role-tag">Dental Assistant &amp; Patient Care</span>
+                <p>[Insert short bio: welcoming patients, assisting chairside, and helping families with straightforward treatment &amp; insurance questions.]</p>
+              </div>
+            </article>
+          </div>
         </div>
 
         <!-- Technology Spotlight -->

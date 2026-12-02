@@ -1249,6 +1249,152 @@ main > section:not(.hero-section):not(.page-hero) {
   border-top: 1px solid var(--border-grid);
 }
 
+.about-philosophy-banner {
+  margin-bottom: 3rem;
+}
+
+.philosophy-top p {
+  font-size: 0.98rem;
+  color: var(--text-secondary);
+  margin-bottom: 1.75rem;
+  max-width: 780px;
+}
+
+/* Doctor 3-Photo Story Showcase */
+.doctor-bio-header {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 2rem;
+  align-items: start;
+  margin-bottom: 2rem;
+}
+
+.doctor-bio-copy h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+  color: var(--text-primary);
+  margin: 0.85rem 0 0.75rem;
+}
+
+.doctor-bio-lead {
+  font-size: 0.98rem;
+  color: var(--text-secondary);
+  margin-bottom: 1.4rem;
+  max-width: 600px;
+}
+
+.doctor-credentials-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem 1.75rem;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.doctor-credentials-card > div {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 0.75rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border-grid);
+  align-items: baseline;
+}
+
+.doctor-credentials-card > div:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.doctor-credentials-card dt {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--sun-gold);
+}
+
+.doctor-credentials-card dd {
+  font-size: 0.9rem;
+  color: var(--text-primary);
+}
+
+.doctor-triptych {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.35rem;
+}
+
+.doctor-photo-card,
+.staff-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-grid);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.doctor-photo-frame,
+.staff-photo-frame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: #0d1526;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border-grid);
+}
+
+.doctor-story-photo,
+.staff-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.doctor-photo-card figcaption,
+.staff-card-body {
+  padding: 1.35rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  flex-grow: 1;
+}
+
+.doctor-photo-card figcaption strong {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  color: var(--text-primary);
+}
+
+.doctor-photo-card figcaption p,
+.staff-card-body p {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+/* Hygienist & Assisting Staff Grid */
+.staff-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.35rem;
+}
+
+.staff-card-body h3 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--text-primary);
+}
+
+.staff-role-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--sky-blue-bright);
+  margin-bottom: 0.35rem;
+}
+
 .subblock-head {
   display: flex;
   justify-content: space-between;
@@ -2620,6 +2766,8 @@ main > section:not(.hero-section):not(.page-hero) {
     display: flex;
   }
   .about-grid,
+  .doctor-triptych,
+  .staff-grid,
   .tech-grid,
   .office-photos-grid,
   .gallery-grid,
@@ -2638,12 +2786,15 @@ main > section:not(.hero-section):not(.page-hero) {
   }
   .hero-grid,
   .about-grid,
+  .doctor-bio-header,
+  .doctor-triptych,
+  .staff-grid,
   .office-photos-grid,
   .consultation-grid,
   .comfort-strip,
   .faq-block {
     grid-template-columns: 1fr;
-    gap: 2.5rem;
+    gap: 2rem;
   }
   .about-pillars {
     grid-template-columns: 1fr;
@@ -2745,6 +2896,8 @@ main > section:not(.hero-section):not(.page-hero) {
     padding-top: 2rem;
     margin-bottom: 2rem;
   }
+  .doctor-triptych,
+  .staff-grid,
   .tech-grid,
   .services-directory-grid,
   .gallery-grid,
@@ -2838,10 +2991,14 @@ main > section:not(.hero-section):not(.page-hero) {
   .faq-answer {
     padding: 0 1.1rem 1rem;
   }
-  .spec-row {
+  .spec-row,
+  .doctor-credentials-card > div {
     grid-template-columns: 1fr;
     gap: 0.25rem;
     padding: 0.85rem 0;
+  }
+  .doctor-credentials-card > div:last-child {
+    padding-bottom: 0;
   }
   .consultation-card {
     padding: 1.75rem 1.25rem;
@@ -3115,6 +3272,9 @@ html.accessible-mode .home-section-actions,
 html.accessible-mode .home-contact-banner,
 html.accessible-mode .about-story-card,
 html.accessible-mode .about-team-card,
+html.accessible-mode .doctor-credentials-card,
+html.accessible-mode .doctor-photo-card,
+html.accessible-mode .staff-card,
 html.accessible-mode .tech-card,
 html.accessible-mode .office-photo-card,
 html.accessible-mode .protocol-tabs-layout,
@@ -3183,7 +3343,9 @@ html.accessible-mode .live-slot {
 
 html.accessible-mode .ba-photo-slot,
 html.accessible-mode .office-photo-frame,
-html.accessible-mode .doctor-headshot-slot {
+html.accessible-mode .doctor-headshot-slot,
+html.accessible-mode .doctor-photo-frame,
+html.accessible-mode .staff-photo-frame {
   background: #eef2f6;
 }
 
