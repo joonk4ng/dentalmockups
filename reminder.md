@@ -70,7 +70,7 @@
 1. **Allow AI Search Crawlers in `robots.txt`:**
    - Explicitly allow `OAI-SearchBot` (ChatGPT Search), `PerplexityBot`, `Claude-SearchBot`, and `Googlebot` (and register in **Bing Webmaster Tools**, since ChatGPT Search pulls heavily from Bing's index).
 2. **Add `/llms.txt` at Site Root:**
-   - Provide a concise, structured Markdown overview at `https://yourdomain.com/llms.txt` containing clinic name, exact address/phone/hours, Oregon & Southern Washington service area, emergency policy, promotions (`$149` new patient visit, etc.), insurance accepted, doctor credentials, and direct links to each page.
+   - Provide a concise, structured Markdown overview at `https://yourdomain.com/llms.txt` containing clinic name, exact address/phone/hours, Oregon & Southern Washington service area, emergency policy, promotions (`$120` New Patient Special, `$500` off Dental Implants, `$200` off Bridges, `$100` off Crowns & Root Canals, etc.), insurance accepted, doctor credentials, and direct links to each page.
 3. **Fact-First, Quotable Page Structure:**
    - Keep direct question-and-answer headings (`patient-info.html`) and structured service bullets (`services.html`) with clear pricing/value statements so LLMs can extract accurate answers without hallucinating.
 4. **Off-Site Citation Consistency:**

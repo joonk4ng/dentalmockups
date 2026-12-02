@@ -2253,12 +2253,38 @@ main > section:not(.hero-section):not(.page-hero) {
 .promo-card > p {
   font-size: 0.92rem;
   color: var(--text-muted);
-  margin-bottom: 1.35rem;
+  margin-bottom: 1rem;
 }
 
 .promo-card .card-bullets {
-  margin-bottom: 1.6rem;
-  flex-grow: 1;
+  margin-bottom: 1.15rem;
+}
+
+.promo-fine-print {
+  font-size: 0.78rem !important;
+  color: var(--text-dim) !important;
+  line-height: 1.45;
+  margin-bottom: 1.15rem !important;
+}
+
+.promo-card-footer {
+  margin-top: auto;
+  padding-top: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.promo-learn-link {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--sky-blue-bright);
+  text-align: center;
+}
+
+.promo-learn-link:hover {
+  color: var(--sun-gold);
 }
 
 /* ==========================================================================
@@ -3441,6 +3467,7 @@ html.accessible-mode p a,
 html.accessible-mode dd a,
 html.accessible-mode .service-card-link,
 html.accessible-mode .card-inline-link,
+html.accessible-mode .promo-learn-link,
 html.accessible-mode .team-card-body a,
 html.accessible-mode .footer-col a {
   color: #00447c;
