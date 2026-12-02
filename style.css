@@ -726,12 +726,13 @@ body.drawer-open .a11y-floating-btn {
 
 .title-accent-gold {
   display: block;
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 500;
-  color: var(--sun-gold);
-  margin-top: 0.25rem;
-  letter-spacing: -0.01em;
+  font-family: var(--font-display);
+  font-style: normal;
+  font-weight: 700;
+  color: #fde047;
+  text-shadow: 0 2px 22px rgba(250, 204, 21, 0.26);
+  margin-top: 0.2rem;
+  letter-spacing: -0.02em;
 }
 
 .hero-manifesto {
@@ -973,10 +974,11 @@ body.drawer-open .a11y-floating-btn {
 }
 
 .serif-italic {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 500;
-  color: var(--sun-gold);
+  font-family: var(--font-display);
+  font-style: normal;
+  font-weight: 700;
+  color: #fde047;
+  text-shadow: 0 2px 18px rgba(250, 204, 21, 0.22);
 }
 
 .section-lead {
@@ -3272,6 +3274,7 @@ html.accessible-mode .title-accent-gold {
   font-style: normal;
   font-weight: 700;
   color: #00447c;
+  text-shadow: none;
 }
 
 html.accessible-mode .title-accent-sky {
