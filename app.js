@@ -271,12 +271,14 @@ document.addEventListener('DOMContentLoaded', () => {
   const currentPage = window.location.pathname.split('/').pop() || 'index.html';
 
   const serviceSubpages = new Set(['dental-implants.html', 'root-canals.html']);
+  const aboutSubpages = new Set(['technology.html']);
   navLinks.forEach((link) => {
     const href = (link.getAttribute('href') || '').split('#')[0] || 'index.html';
     const isHomeMatch = (currentPage === '' || currentPage === 'index.html') && (href === 'index.html' || href === '');
+    const isAboutSubMatch = href === 'about.html' && aboutSubpages.has(currentPage);
     const isServiceSubMatch = href === 'services.html' && serviceSubpages.has(currentPage);
     const isExactMatch = href === currentPage;
-    link.classList.toggle('active', isHomeMatch || isServiceSubMatch || isExactMatch);
+    link.classList.toggle('active', isHomeMatch || isAboutSubMatch || isServiceSubMatch || isExactMatch);
   });
 
   const scrollToTarget = (targetEl, instant = false) => {

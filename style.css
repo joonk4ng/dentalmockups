@@ -1510,10 +1510,62 @@ main > section:not(.hero-section):not(.page-hero) {
   margin-bottom: 1.75rem;
 }
 
+.cbct-spotlight {
+  display: grid;
+  grid-template-columns: minmax(250px, 340px) 1fr;
+  gap: 2.25rem;
+  align-items: center;
+  background: linear-gradient(135deg, rgba(19, 28, 49, 0.96) 0%, rgba(12, 19, 34, 0.98) 100%);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-lg);
+  padding: 1.85rem;
+  margin-bottom: 1.75rem;
+}
+
+.cbct-portrait-frame {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  width: 100%;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  background: #0d1526;
+}
+
+.cbct-portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cbct-spotlight-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.cbct-spotlight-copy h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.cbct-spotlight-copy > p {
+  font-size: 0.96rem;
+  color: var(--text-secondary);
+  line-height: 1.68;
+}
+
 .tech-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 1.15rem;
+}
+
+.tech-grid--three {
+  grid-template-columns: repeat(3, 1fr);
 }
 
 .tech-card {
@@ -2226,6 +2278,13 @@ main > section:not(.hero-section):not(.page-hero) {
   overflow: hidden;
   background: #0d1526;
   margin-bottom: 1.15rem;
+}
+
+.card-image-slot--portrait {
+  aspect-ratio: 2 / 3;
+  max-width: 240px;
+  margin: 0 auto 1.15rem;
+  border: 1px solid var(--border-grid);
 }
 
 .card-image-slot .photo-placeholder {
@@ -3378,9 +3437,19 @@ main > section:not(.hero-section):not(.page-hero) {
     padding-top: 2rem;
     margin-bottom: 2rem;
   }
+  .cbct-spotlight {
+    grid-template-columns: 1fr;
+    gap: 1.4rem;
+    padding: 1.35rem;
+  }
+  .cbct-portrait-frame {
+    max-width: 280px;
+    margin: 0 auto;
+  }
   .doctor-triptych,
   .staff-grid,
   .tech-grid,
+  .tech-grid--three,
   .services-directory-grid,
   .gallery-grid,
   .promotions-grid,
@@ -3971,6 +4040,25 @@ html.accessible-mode .office-showcase-section {
 
 html.accessible-mode .card-image-slot {
   background: #eef2f6;
+}
+
+html.accessible-mode .card-image-slot--portrait {
+  border: 2px solid #334155;
+}
+
+html.accessible-mode .cbct-spotlight {
+  background: #ffffff;
+  border: 2px solid #0b1324;
+}
+
+html.accessible-mode .cbct-portrait-frame {
+  border: 2px solid #0b1324;
+  background: #eef2f6;
+}
+
+html.accessible-mode .cbct-spotlight-copy h3,
+html.accessible-mode .cbct-spotlight-copy > p {
+  color: #0b1324;
 }
 
 html.accessible-mode .slot-thumb-earmark,
