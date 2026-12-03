@@ -9,7 +9,7 @@
   <!-- Open Graph -->
   <meta property="og:title" content="Sunrise Dental — High-Quality, Affordable Dental Care">
   <meta property="og:description" content="Gentle, affordable family, cosmetic & same-day emergency dentistry serving patients throughout Oregon and Southern Washington. Contact us or call (458) 201-8471.">
-  <meta property="og:image" content="assets/clinic-welcome.jpg">
+  <meta property="og:image" content="assets/office-entrance.jpg">
   <meta property="og:type" content="website">
 
   <!-- Fonts: Space Grotesk, Plus Jakarta Sans, JetBrains Mono -->
@@ -270,11 +270,30 @@
           </div>
 
           <div class="hero-visual-stack">
-            <div class="clinic-photo-frame">
-              <img src="assets/clinic-welcome.jpg" alt="Smiling dentist talking with a relaxed patient in our sunlit lounge" class="clinic-photo" fetchpriority="high" decoding="async">
+            <div class="clinic-photo-frame" data-hero-tour>
+              <!-- HERO TOUR SLIDES: Interactive office preview using clinic photos -->
+              <div class="hero-tour-stage">
+                <img src="assets/office-entrance.jpg" alt="Sunrise Dental of Eugene glass entrance at 2550 Willakenzie Rd Suite 3" data-title="Suite 3 Entrance • Eugene, OR" class="hero-tour-slide active" fetchpriority="high" decoding="async">
+                <img src="assets/office-suite-1.jpg" alt="Modern treatment suite with ergonomic dental chair and display" data-title="Treatment Suite #1 • Eugene, OR" class="hero-tour-slide" loading="lazy" decoding="async">
+                <img src="assets/office-consult-area.jpg" alt="Bright consultation and front desk area with sunlit greenery" data-title="Consultation Hub • Eugene, OR" class="hero-tour-slide" loading="lazy" decoding="async">
+                <img src="assets/office-suite-2.jpg" alt="Quiet dental operatory prepared for gentle care" data-title="Treatment Suite #2 • Eugene, OR" class="hero-tour-slide" loading="lazy" decoding="async">
+
+                <div class="hero-tour-nav">
+                  <div class="hero-tour-pills" role="tablist" aria-label="Clinic tour photos">
+                    <button type="button" class="hero-tour-pill active" role="tab" aria-selected="true">Entrance</button>
+                    <button type="button" class="hero-tour-pill" role="tab" aria-selected="false">Suite 01</button>
+                    <button type="button" class="hero-tour-pill" role="tab" aria-selected="false">Consult</button>
+                    <button type="button" class="hero-tour-pill" role="tab" aria-selected="false">Suite 02</button>
+                  </div>
+                  <div class="hero-tour-arrows">
+                    <button type="button" class="hero-tour-arrow" data-tour-prev aria-label="Previous office photo">&lsaquo;</button>
+                    <button type="button" class="hero-tour-arrow" data-tour-next aria-label="Next office photo">&rsaquo;</button>
+                  </div>
+                </div>
+              </div>
               <div class="photo-caption-bar">
                 <span class="live-slot"><span class="ping-dot"></span> Welcoming New &amp; Emergency Patients</span>
-                <span class="photo-loc">Willakenzie Lounge</span>
+                <span class="photo-loc" id="heroTourLabel">Suite 3 Entrance &bull; Eugene, OR</span>
               </div>
             </div>
 

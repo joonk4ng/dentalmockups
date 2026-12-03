@@ -322,4 +322,71 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   });
+
+  // --- 9. Hero Interactive Office Tour Switcher ---
+  const heroTour = document.querySelector('[data-hero-tour]');
+  if (heroTour) {
+    const slides = Array.from(heroTour.querySelectorAll('.hero-tour-slide'));
+    const pills = Array.from(heroTour.querySelectorAll('.hero-tour-pill'));
+    const labelEl = document.getElementById('heroTourLabel');
+    const prevBtn = heroTour.querySelector('[data-tour-prev]');
+    const nextBtn = heroTour.querySelector('[data-tour-next]');
+    let currentIdx = 0;
+    let tourTimer = null;
+
+    const showSlide = (idx) => {
+      currentIdx = (idx + slides.length) % slides.length;
+      slides.forEach((slide, i) => slide.classList.toggle('active', i === currentIdx));
+      pills.forEach((pill, i) => {
+        const isCurrent = i === currentIdx;
+        pill.classList.toggle('active', isCurrent);
+        pill.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
+      });
+      if (labelEl && slides[currentIdx]) {
+        const title = slides[currentIdx].getAttribute('data-title') || '';
+        if (title) labelEl.textContent = title;
+      }
+    };
+
+    const stopAutoTour = () => {
+      if (tourTimer) {
+        clearInterval(tourTimer);
+        tourTimer = null;
+      }
+    };
+
+    const startAutoTour = () => {
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const isAccessible = document.documentElement.classList.contains('accessible-mode');
+      if (reducedMotion || isAccessible || slides.length < 2) return;
+      stopAutoTour();
+      tourTimer = setInterval(() => showSlide(currentIdx + 1), 4800);
+    };
+
+    pills.forEach((pill, i) => {
+      pill.addEventListener('click', () => {
+        showSlide(i);
+        stopAutoTour();
+      });
+    });
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => {
+        showSlide(currentIdx - 1);
+        stopAutoTour();
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        showSlide(currentIdx + 1);
+        stopAutoTour();
+      });
+    }
+
+    heroTour.addEventListener('mouseenter', stopAutoTour);
+    heroTour.addEventListener('mouseleave', startAutoTour);
+    heroTour.addEventListener('focusin', stopAutoTour);
+    startAutoTour();
+  }
 });
