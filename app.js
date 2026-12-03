@@ -323,9 +323,10 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // --- 9. Hero Interactive Office Tour Switcher ---
+  // --- 9. Hero Interactive Office Tour Switcher (Click + Touch Swipe) ---
   const heroTour = document.querySelector('[data-hero-tour]');
   if (heroTour) {
+    const stage = heroTour.querySelector('.hero-tour-stage');
     const slides = Array.from(heroTour.querySelectorAll('.hero-tour-slide'));
     const pills = Array.from(heroTour.querySelectorAll('.hero-tour-pill'));
     const labelEl = document.getElementById('heroTourLabel');
@@ -333,6 +334,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const nextBtn = heroTour.querySelector('[data-tour-next]');
     let currentIdx = 0;
     let tourTimer = null;
+    let touchStartX = 0;
+    let touchStartY = 0;
 
     const showSlide = (idx) => {
       currentIdx = (idx + slides.length) % slides.length;
@@ -383,6 +386,34 @@ document.addEventListener('DOMContentLoaded', () => {
         stopAutoTour();
       });
     }
+
+    if (stage) {
+      stage.addEventListener('touchstart', (e) => {
+        if (!e.touches || !e.touches.length) return;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+        stopAutoTour();
+      }, { passive: true });
+
+      stage.addEventListener('touchend', (e) => {
+        if (!e.changedTouches || !e.changedTouches.length) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy)) {
+          showSlide(dx < 0 ? currentIdx + 1 : currentIdx - 1);
+        }
+      }, { passive: true });
+    }
+
+    a11yToggleBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (document.documentElement.classList.contains('accessible-mode')) {
+          stopAutoTour();
+        } else {
+          startAutoTour();
+        }
+      });
+    });
 
     heroTour.addEventListener('mouseenter', stopAutoTour);
     heroTour.addEventListener('mouseleave', startAutoTour);
