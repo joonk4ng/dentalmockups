@@ -683,10 +683,17 @@ body.drawer-open .a11y-floating-btn {
   align-items: start;
 }
 
+.hero-copy,
+.hero-visual-stack {
+  min-width: 0;
+  max-width: 100%;
+}
+
 .kicker-badge {
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
+  max-width: 100%;
   font-family: var(--font-mono);
   font-size: 0.78rem;
   font-weight: 600;
@@ -3319,15 +3326,39 @@ main > section:not(.hero-section):not(.page-hero) {
   .consultation-grid,
   .comfort-strip,
   .faq-block {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 2rem;
+  }
+  .hero-copy,
+  .hero-visual-stack,
+  .clinic-photo-frame,
+  .hero-index-card,
+  .about-story-card,
+  .about-team-card,
+  .clinic-specs-col,
+  .consultation-card,
+  .procedure-prose-card,
+  .procedure-step-card,
+  .swiss-card,
+  .tech-card,
+  .office-photo-card,
+  .outcome-card,
+  .info-card,
+  .faq-intro,
+  .faq-list,
+  .protocol-panel-wrap,
+  .cbct-spotlight-copy,
+  .office-hours-panel,
+  .office-map-panel {
+    min-width: 0;
+    max-width: 100%;
   }
   .about-pillars,
   .tech-grid--three {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .cbct-spotlight {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.5rem;
   }
   .cbct-portrait-frame {
@@ -3335,7 +3366,7 @@ main > section:not(.hero-section):not(.page-hero) {
     margin: 0 auto;
   }
   .office-map-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     min-height: 0;
   }
   .office-hours-panel {
@@ -3449,7 +3480,7 @@ main > section:not(.hero-section):not(.page-hero) {
     margin-bottom: 2rem;
   }
   .cbct-spotlight {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.4rem;
     padding: 1.35rem;
   }
@@ -3465,18 +3496,25 @@ main > section:not(.hero-section):not(.page-hero) {
   .gallery-grid,
   .promotions-grid,
   .patient-info-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.1rem;
   }
   .swiss-meta-strip {
     font-size: 0.64rem;
     letter-spacing: 0.1em;
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.25rem;
     flex-wrap: wrap;
     gap: 0.35rem 0.75rem;
   }
+  .kicker-badge {
+    font-size: 0.68rem;
+    letter-spacing: 0.05em;
+    padding: 0.42rem 0.85rem;
+    border-radius: var(--radius-md);
+    margin-bottom: 1.15rem;
+  }
   .hero-title {
-    font-size: clamp(2rem, 8.5vw, 2.75rem);
+    font-size: clamp(1.9rem, 8.2vw, 2.75rem);
     margin-bottom: 1rem;
   }
   .hero-manifesto {
@@ -3487,9 +3525,10 @@ main > section:not(.hero-section):not(.page-hero) {
     margin-bottom: 1.75rem;
   }
   .hero-metrics-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .metric-cell {
+    min-width: 0;
     padding: 0.85rem 0.6rem;
     text-align: center;
   }
@@ -3503,9 +3542,10 @@ main > section:not(.hero-section):not(.page-hero) {
   .protocol-index-grid,
   .pane-specs-grid,
   .form-row {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .index-item {
+    min-width: 0;
     border-right: none;
     border-bottom: 1px solid var(--border-grid) !important;
     padding: 0.95rem 1.05rem;
@@ -3555,7 +3595,7 @@ main > section:not(.hero-section):not(.page-hero) {
   }
   .spec-row,
   .doctor-credentials-card > div {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.25rem;
     padding: 0.85rem 0;
   }
@@ -3570,10 +3610,10 @@ main > section:not(.hero-section):not(.page-hero) {
   }
   .a11y-floating-btn {
     right: 0.85rem;
-    bottom: calc(74px + env(safe-area-inset-bottom, 0px));
-    padding: 0.55rem 0.9rem;
-    min-height: 44px;
-    font-size: 0.78rem;
+    bottom: calc(70px + env(safe-area-inset-bottom, 0px));
+    padding: 0.45rem 0.78rem;
+    min-height: 40px;
+    font-size: 0.74rem;
   }
   .site-footer {
     padding: 3rem 0 1.75rem;
@@ -3604,11 +3644,29 @@ main > section:not(.hero-section):not(.page-hero) {
   .swiss-meta-strip span:nth-child(2) {
     display: none;
   }
+  .hero-metrics-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .metric-cell {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    border-right: none;
+    border-bottom: 1px solid var(--border-grid);
+    padding: 0.72rem 1rem;
+    text-align: left;
+  }
+  .metric-cell:last-child {
+    border-bottom: none;
+  }
   .metric-val {
-    font-size: clamp(0.88rem, 3.8vw, 1.05rem);
+    font-size: 0.98rem;
+    margin-bottom: 0;
   }
   .metric-lbl {
-    font-size: clamp(0.64rem, 2.5vw, 0.72rem);
+    font-size: 0.76rem;
+    text-align: right;
   }
   .hero-tour-pill {
     padding: 0.36rem 0.56rem;
@@ -3622,7 +3680,7 @@ main > section:not(.hero-section):not(.page-hero) {
     max-width: 220px;
   }
   .ba-split-frame {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .hero-cta-row .btn,
   .contact-quick-actions .btn,
@@ -4288,9 +4346,10 @@ html.accessible-mode :focus-visible {
     line-height: 1.2;
   }
   html.accessible-mode .hero-metrics-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   html.accessible-mode .metric-cell {
+    display: block;
     border-right: none;
     border-bottom: 2px solid #334155;
     text-align: left;
@@ -4301,12 +4360,14 @@ html.accessible-mode :focus-visible {
   }
   html.accessible-mode .metric-val {
     font-size: 1.15rem;
+    margin-bottom: 0.2rem;
   }
   html.accessible-mode .metric-lbl {
     font-size: 0.85rem;
+    text-align: left;
   }
   html.accessible-mode .ba-split-frame {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   html.accessible-mode .mobile-drawer > a,
   html.accessible-mode .mobile-submenu-head a,
