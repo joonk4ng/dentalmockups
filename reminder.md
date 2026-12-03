@@ -37,11 +37,11 @@
 
 ## 3. Content & Setup Still to Fill In
 - [x] **Doctor Bio (`index.html`, `about.html`):** Dr. Jiyung Kang, DMD bio added (Western University of Health Sciences, U.S. Army Combat Medic / Iraq tour, family & Ducks).
-- [ ] **Doctor & Staff Photos (`index.html`, `about.html`):** Add Dr. Kang's 3 photos (Professional, Woodworking, Military) + Hygienist & Assisting Staff names/bios/photos.
+- [ ] **Doctor & Staff Photos (`index.html`, `about.html`):** Added team portraits and roles for **Shannon (RDH)**, **Edna (EFDA)**, **Kim (Office Manager)**, and **Christina (Receptionist)**; still add Dr. Kang's 3 photos (Professional, Woodworking, Military) and optional personal team bios.
 - [ ] **Dedicated Procedure Subpages:** [dental-implants.html](dental-implants.html) and [root-canals.html](root-canals.html) are live; split out the remaining 8 procedures from `services.html` (`general-dentistry.html`, etc.) as Dr. Kang's copy is shared.
 - [ ] **Smile Gallery (`smile-gallery.html`):** Before & After photos and real case summaries.
 - [x] **Office Pictures (`index.html`, `about.html`):** Added entrance, two treatment suites, consultation hub, and clinical corridor photos.
-- [ ] **Clinic Email & Domain:** Confirm public email (currently `hello@sunrisedentaleugene.com`) and final custom domain.
+- [ ] **Clinic Email & Domain:** Email confirmed (`myeugenedentist@gmail.com`); confirm final custom domain.
 - [ ] **Contact Form Delivery:** When ready to go live, connect `#contact-form` to a rate-limited + Cloudflare Turnstile-protected forwarder (e.g., Cloudflare Worker or Formspree) without storing PHI/patient records.
 
 ---

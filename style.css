@@ -1464,6 +1464,11 @@ main > section:not(.hero-section):not(.page-hero) {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 22%;
+}
+
+.staff-photo-frame {
+  aspect-ratio: 3 / 2;
 }
 
 .doctor-photo-card figcaption,
@@ -1488,10 +1493,10 @@ main > section:not(.hero-section):not(.page-hero) {
   line-height: 1.55;
 }
 
-/* Hygienist & Assisting Staff Grid */
+/* Hygienist & Assisting Staff Grid (2x2 balanced grid for 4 portraits) */
 .staff-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.35rem;
 }
 
