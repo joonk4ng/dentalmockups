@@ -15,7 +15,7 @@
   - Display order & active/hidden toggle
 
 ### B. Secure No-Code Editing System for Dad (Anti-Griefing Architecture)
-- **Goal:** Let Dad add/edit/remove specific content (Staff, Promotions, Smile Gallery cases, Office Pictures, Hours, Doctor Bio, FAQs) without touching HTML/CSS/JS, while keeping the live website as secure as possible against griefing, defacement, or database breaches.
+- **Goal:** Let Dad add/edit/remove specific content (Staff, Smile Gallery cases, Office Pictures, Hours, Doctor Bio, FAQs) without touching HTML/CSS/JS, while keeping the live website as secure as possible against griefing, defacement, or database breaches.
 - **Core Rule:** Keep the public website **100% static** (no live admin backend, no SQL database, no public write API).
 - **Planned Approach:**
   1. Extract editable sections into a single schema-validated `data/content.json` + `assets/` folder.
@@ -40,7 +40,7 @@
 - [ ] **Doctor & Staff Photos (`index.html`, `about.html`):** Add Dr. Kang's 3 photos (Professional, Woodworking, Military) + Hygienist & Assisting Staff names/bios/photos.
 - [ ] **Dedicated Procedure Subpages:** [dental-implants.html](dental-implants.html) is live; split out the remaining 9 procedures from `services.html` (`root-canals.html`, `general-dentistry.html`, etc.) as Dr. Kang's copy is shared.
 - [ ] **Smile Gallery (`smile-gallery.html`):** Before & After photos and real case summaries.
-- [ ] **Office Pictures (`about.html`):** Treatment suite and exterior/comfort bar photos.
+- [x] **Office Pictures (`index.html`, `about.html`):** Added entrance, two treatment suites, consultation hub, and clinical corridor photos.
 - [ ] **Clinic Email & Domain:** Confirm public email (currently `hello@sunrisedentaleugene.com`) and final custom domain.
 - [ ] **Contact Form Delivery:** When ready to go live, connect `#contact-form` to a rate-limited + Cloudflare Turnstile-protected forwarder (e.g., Cloudflare Worker or Formspree) without storing PHI/patient records.
 
@@ -72,11 +72,11 @@
 1. **Allow AI Search Crawlers in `robots.txt`:**
    - Explicitly allow `OAI-SearchBot` (ChatGPT Search), `PerplexityBot`, `Claude-SearchBot`, and `Googlebot` (and register in **Bing Webmaster Tools**, since ChatGPT Search pulls heavily from Bing's index).
 2. **Add `/llms.txt` at Site Root:**
-   - Provide a concise, structured Markdown overview at `https://yourdomain.com/llms.txt` containing clinic name, exact address/phone/hours, Oregon & Southern Washington service area, emergency policy, promotions (`$120` New Patient Special, `$500` off Dental Implants, `$200` off Bridges, `$100` off Crowns & Root Canals, etc.), insurance accepted, doctor credentials, and direct links to each page.
+   - Provide a concise, structured Markdown overview at `https://yourdomain.com/llms.txt` containing clinic name, exact address/phone/hours, Oregon & Southern Washington service area, emergency policy, services offered, insurance accepted, doctor credentials, and direct links to each page.
 3. **Fact-First, Quotable Page Structure:**
    - Keep direct question-and-answer headings (`patient-info.html`) and structured service bullets (`services.html`) with clear pricing/value statements so LLMs can extract accurate answers without hallucinating.
 4. **Off-Site Citation Consistency:**
    - Keep identical NAP + Tue–Fri hours across **Apple Business Connect, Bing Places, Yelp, Healthgrades, Zocdoc, and ADA Find-a-Dentist**—LLMs cross-check these sources to decide who to recommend.
 
 ### C. Keeping SEO Automatically Updated
-- When Dad's `content.json` editing workflow is implemented, pair it with a lightweight build/CI script (GitHub Action or Cloudflare Pages build step) that **auto-updates** `sitemap.xml` (`lastmod` dates), `llms.txt`, and page JSON-LD directly from `content.json` whenever Hours, Promotions, Services, or Staff change—preventing SEO/AI facts from ever going stale.
+- When Dad's `content.json` editing workflow is implemented, pair it with a lightweight build/CI script (GitHub Action or Cloudflare Pages build step) that **auto-updates** `sitemap.xml` (`lastmod` dates), `llms.txt`, and page JSON-LD directly from `content.json` whenever Hours, Services, or Staff change—preventing SEO/AI facts from ever going stale.
