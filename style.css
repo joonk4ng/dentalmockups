@@ -2247,6 +2247,10 @@ main > section:not(.hero-section):not(.page-hero) {
   display: block;
 }
 
+.card-slot-img--cbct {
+  object-position: center 42%;
+}
+
 .slot-thumb-earmark {
   width: 44px;
   height: 44px;
