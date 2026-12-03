@@ -270,7 +270,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const navLinks = document.querySelectorAll('.desktop-nav .nav-link');
   const currentPage = window.location.pathname.split('/').pop() || 'index.html';
 
-  const serviceSubpages = new Set(['dental-implants.html']);
+  const serviceSubpages = new Set(['dental-implants.html', 'root-canals.html']);
   navLinks.forEach((link) => {
     const href = (link.getAttribute('href') || '').split('#')[0] || 'index.html';
     const isHomeMatch = (currentPage === '' || currentPage === 'index.html') && (href === 'index.html' || href === '');
