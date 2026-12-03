@@ -688,13 +688,13 @@ body.drawer-open .a11y-floating-btn {
   align-items: center;
   gap: 0.55rem;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   color: var(--sky-blue-bright);
   background: rgba(30, 170, 231, 0.11);
   border: 1px solid var(--border-sky);
-  padding: 0.4rem 0.9rem;
+  padding: 0.44rem 0.95rem;
   border-radius: var(--radius-full);
   margin-bottom: 1.4rem;
 }
@@ -1662,14 +1662,18 @@ main > section:not(.hero-section):not(.page-hero) {
 
 .mono-pill {
   display: inline-block;
+  align-self: flex-start;
+  width: fit-content;
+  max-width: 100%;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  padding: 0.26rem 0.68rem;
+  padding: 0.34rem 0.85rem;
   border-radius: var(--radius-full);
-  white-space: nowrap;
+  white-space: normal;
+  line-height: 1.35;
 }
 
 .mono-pill.sky {
@@ -1967,10 +1971,10 @@ main > section:not(.hero-section):not(.page-hero) {
 .card-badge-sky,
 .card-badge-gold {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.76rem;
   font-weight: 600;
   letter-spacing: 0.08em;
-  padding: 0.25rem 0.65rem;
+  padding: 0.32rem 0.8rem;
   border-radius: var(--radius-full);
 }
 
@@ -3728,6 +3732,14 @@ html.accessible-mode .title-accent-gold {
 html.accessible-mode .title-accent-sky {
   color: #00447c;
   text-decoration-color: #00447c;
+}
+
+html.accessible-mode .kicker-badge,
+html.accessible-mode .mono-pill,
+html.accessible-mode .card-badge-sky,
+html.accessible-mode .card-badge-gold {
+  font-size: 0.84rem;
+  padding: 0.36rem 0.9rem;
 }
 
 html.accessible-mode .kicker-badge,
