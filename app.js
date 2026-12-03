@@ -337,17 +337,25 @@ document.addEventListener('DOMContentLoaded', () => {
     let touchStartX = 0;
     let touchStartY = 0;
 
-    const showSlide = (idx) => {
+    const showSlide = (idx, announce = false) => {
       currentIdx = (idx + slides.length) % slides.length;
-      slides.forEach((slide, i) => slide.classList.toggle('active', i === currentIdx));
+      slides.forEach((slide, i) => {
+        const isCurrent = i === currentIdx;
+        slide.classList.toggle('active', isCurrent);
+        slide.setAttribute('aria-hidden', isCurrent ? 'false' : 'true');
+      });
       pills.forEach((pill, i) => {
         const isCurrent = i === currentIdx;
         pill.classList.toggle('active', isCurrent);
         pill.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
+        pill.setAttribute('tabindex', isCurrent ? '0' : '-1');
       });
-      if (labelEl && slides[currentIdx]) {
-        const title = slides[currentIdx].getAttribute('data-title') || '';
-        if (title) labelEl.textContent = title;
+      const title = slides[currentIdx] ? (slides[currentIdx].getAttribute('data-title') || '') : '';
+      if (labelEl && title) {
+        labelEl.textContent = `${currentIdx + 1} / ${slides.length} • ${title}`;
+      }
+      if (announce && a11yAnnouncer && title) {
+        a11yAnnouncer.textContent = `Photo ${currentIdx + 1} of ${slides.length}: ${title}`;
       }
     };
 
@@ -363,26 +371,40 @@ document.addEventListener('DOMContentLoaded', () => {
       const isAccessible = document.documentElement.classList.contains('accessible-mode');
       if (reducedMotion || isAccessible || slides.length < 2) return;
       stopAutoTour();
-      tourTimer = setInterval(() => showSlide(currentIdx + 1), 4800);
+      tourTimer = setInterval(() => showSlide(currentIdx + 1, false), 4800);
     };
 
     pills.forEach((pill, i) => {
       pill.addEventListener('click', () => {
-        showSlide(i);
+        showSlide(i, true);
         stopAutoTour();
+      });
+
+      pill.addEventListener('keydown', (e) => {
+        let next = null;
+        if (e.key === 'ArrowRight') next = (i + 1) % pills.length;
+        else if (e.key === 'ArrowLeft') next = (i - 1 + pills.length) % pills.length;
+        else if (e.key === 'Home') next = 0;
+        else if (e.key === 'End') next = pills.length - 1;
+        if (next !== null) {
+          e.preventDefault();
+          showSlide(next, true);
+          stopAutoTour();
+          pills[next].focus();
+        }
       });
     });
 
     if (prevBtn) {
       prevBtn.addEventListener('click', () => {
-        showSlide(currentIdx - 1);
+        showSlide(currentIdx - 1, true);
         stopAutoTour();
       });
     }
 
     if (nextBtn) {
       nextBtn.addEventListener('click', () => {
-        showSlide(currentIdx + 1);
+        showSlide(currentIdx + 1, true);
         stopAutoTour();
       });
     }
@@ -400,7 +422,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const dx = e.changedTouches[0].clientX - touchStartX;
         const dy = e.changedTouches[0].clientY - touchStartY;
         if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy)) {
-          showSlide(dx < 0 ? currentIdx + 1 : currentIdx - 1);
+          showSlide(dx < 0 ? currentIdx + 1 : currentIdx - 1, true);
         }
       }, { passive: true });
     }
@@ -415,6 +437,7 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
 
+    showSlide(0, false);
     heroTour.addEventListener('mouseenter', stopAutoTour);
     heroTour.addEventListener('mouseleave', startAutoTour);
     heroTour.addEventListener('focusin', stopAutoTour);

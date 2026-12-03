@@ -270,29 +270,29 @@
           </div>
 
           <div class="hero-visual-stack">
-            <div class="clinic-photo-frame" data-hero-tour>
+            <div class="clinic-photo-frame" data-hero-tour role="region" aria-roledescription="carousel" aria-label="Sunrise Dental Eugene Clinic Photos">
               <!-- HERO TOUR SLIDES: Interactive office preview using clinic photos -->
-              <div class="hero-tour-stage">
-                <img src="assets/office-entrance.jpg" alt="Sunrise Dental of Eugene glass entrance at 2550 Willakenzie Rd Suite 3" data-title="Suite 3 Entrance • Eugene, OR" class="hero-tour-slide active" fetchpriority="high" decoding="async">
-                <img src="assets/office-suite-1.jpg" alt="Modern treatment suite with ergonomic dental chair and display" data-title="Treatment Suite #1 • Eugene, OR" class="hero-tour-slide" decoding="async">
-                <img src="assets/office-consult-area.jpg" alt="Bright consultation and front desk area with sunlit greenery" data-title="Consultation Hub • Eugene, OR" class="hero-tour-slide" decoding="async">
-                <img src="assets/office-suite-2.jpg" alt="Quiet dental operatory prepared for gentle care" data-title="Treatment Suite #2 • Eugene, OR" class="hero-tour-slide" decoding="async">
+              <div class="hero-tour-stage" id="heroTourStage">
+                <img src="assets/office-entrance.jpg" alt="Sunrise Dental of Eugene glass entrance at 2550 Willakenzie Rd Suite 3" data-title="Suite 3 Entrance • Eugene, OR" class="hero-tour-slide active" aria-hidden="false" fetchpriority="high" decoding="async">
+                <img src="assets/office-suite-1.jpg" alt="Modern treatment suite with ergonomic dental chair and display" data-title="Treatment Suite #1 • Eugene, OR" class="hero-tour-slide" aria-hidden="true" decoding="async">
+                <img src="assets/office-consult-area.jpg" alt="Bright consultation and front desk area with sunlit greenery" data-title="Consultation Hub • Eugene, OR" class="hero-tour-slide" aria-hidden="true" decoding="async">
+                <img src="assets/office-suite-2.jpg" alt="Quiet dental operatory prepared for gentle care" data-title="Treatment Suite #2 • Eugene, OR" class="hero-tour-slide" aria-hidden="true" decoding="async">
               </div>
               <div class="hero-tour-nav">
-                <div class="hero-tour-pills" role="tablist" aria-label="Clinic tour photos">
-                  <button type="button" class="hero-tour-pill active" role="tab" aria-selected="true">Entrance</button>
-                  <button type="button" class="hero-tour-pill" role="tab" aria-selected="false">Suite 01</button>
-                  <button type="button" class="hero-tour-pill" role="tab" aria-selected="false">Consult</button>
-                  <button type="button" class="hero-tour-pill" role="tab" aria-selected="false">Suite 02</button>
+                <div class="hero-tour-pills" role="tablist" aria-label="Choose a clinic photo">
+                  <button type="button" class="hero-tour-pill active" role="tab" aria-selected="true" aria-controls="heroTourStage">Entrance</button>
+                  <button type="button" class="hero-tour-pill" role="tab" aria-selected="false" aria-controls="heroTourStage">Suite 01</button>
+                  <button type="button" class="hero-tour-pill" role="tab" aria-selected="false" aria-controls="heroTourStage">Consult</button>
+                  <button type="button" class="hero-tour-pill" role="tab" aria-selected="false" aria-controls="heroTourStage">Suite 02</button>
                 </div>
                 <div class="hero-tour-arrows">
-                  <button type="button" class="hero-tour-arrow" data-tour-prev aria-label="Previous office photo">&lsaquo;</button>
-                  <button type="button" class="hero-tour-arrow" data-tour-next aria-label="Next office photo">&rsaquo;</button>
+                  <button type="button" class="hero-tour-arrow" data-tour-prev aria-label="Previous clinic photo">&lsaquo;</button>
+                  <button type="button" class="hero-tour-arrow" data-tour-next aria-label="Next clinic photo">&rsaquo;</button>
                 </div>
               </div>
               <div class="photo-caption-bar">
-                <span class="live-slot"><span class="ping-dot"></span> Welcoming New &amp; Emergency Patients</span>
-                <span class="photo-loc" id="heroTourLabel">Suite 3 Entrance &bull; Eugene, OR</span>
+                <span class="live-slot"><span class="ping-dot" aria-hidden="true"></span> Welcoming New &amp; Emergency Patients</span>
+                <span class="photo-loc" id="heroTourLabel">1 / 4 &bull; Suite 3 Entrance &bull; Eugene, OR</span>
               </div>
             </div>
 
