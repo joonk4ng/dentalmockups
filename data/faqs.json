@@ -1,0 +1,24 @@
+{
+  "faqs": [
+    {
+      "question": "I feel anxious at the dentist—how do you help make visits easier?",
+      "answer": "You're in complete control of the pace. Let our front desk know what helps you feel at ease (like a warm blanket, noise-canceling headphones, or asking us to explain every step gently), and we never rush through appointments.",
+      "active": true
+    },
+    {
+      "question": "Do you accept dental insurance?",
+      "answer": "Yes! We work with most major PPO dental insurance plans—including Delta Dental, Cigna, MetLife, Aetna, and BlueCross—and file claims on your behalf so you always know your estimated coverage upfront.",
+      "active": true
+    },
+    {
+      "question": "How quickly can I be seen for a toothache or dental emergency?",
+      "answer": "During clinic hours (Tuesday–Friday, 8:00 AM – 5:00 PM), we keep buffer openings specifically for urgent needs—call (458) 201-8471 early in the day for priority same-day triage. Outside office hours (Mondays, evenings, or weekends), leave a message or send an urgent note via our Contact page for priority next-business-day follow-up; for severe facial swelling, fever, or uncontrolled bleeding, please go to the nearest ER.",
+      "active": true
+    },
+    {
+      "question": "Do you see children and whole families?",
+      "answer": "Absolutely. We love caring for patients of every generation and can even schedule parents and kids side-by-side so you only need one trip across town.",
+      "active": true
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "name": "Sunrise Dental of Eugene",
+  "phoneDisplay": "(458) 201-8471",
+  "phoneHref": "tel:4582018471",
+  "email": "myeugenedentist@gmail.com",
+  "address": "2550 Willakenzie Rd #3, Eugene, OR 97401",
+  "serviceArea": "Oregon & Southern Washington",
+  "hoursSummary": "Tue–Fri: 8:00 AM – 5:00 PM",
+  "emergencyNote": "Emergencies Seen Promptly",
+  "hours": [
+    { "day": "Tuesday", "time": "8:00 AM – 5:00 PM" },
+    { "day": "Wednesday", "time": "8:00 AM – 5:00 PM" },
+    { "day": "Thursday", "time": "8:00 AM – 5:00 PM" },
+    { "day": "Friday", "time": "8:00 AM – 5:00 PM" }
+  ],
+  "contactFormEndpoint": "",
+  "announcement": {
+    "enabled": false,
+    "label": "CLINIC NOTICE",
+    "message": "",
+    "linkText": "",
+    "linkUrl": ""
+  }
+}

@@ -192,23 +192,119 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // --- 5. Privacy-First Contact Form Handling (No Patient Database) ---
+  // --- 5. Privacy-First Contact Form Handling (Spam Guards + Host-Agnostic Endpoint) ---
   const consultationForm = document.getElementById('consultationForm');
   const formSuccess = document.getElementById('formSuccess');
   const resetBookingBtn = document.getElementById('resetBookingBtn');
+  const formStatusMsg = document.getElementById('formStatusMsg');
+  const submitInquiryBtn = document.getElementById('submitInquiryBtn');
+  let contactFormEndpoint = '';
+  const formLoadedAt = Date.now();
+
+  const setFormStatus = (msg) => {
+    if (!formStatusMsg) return;
+    formStatusMsg.textContent = msg;
+    formStatusMsg.classList.toggle('active', Boolean(msg));
+  };
 
   if (consultationForm && formSuccess) {
-    consultationForm.addEventListener('submit', (e) => {
+    consultationForm.addEventListener('submit', async (e) => {
       e.preventDefault();
+      setFormStatus('');
 
-      const name = document.getElementById('patientName').value.trim();
-      const phone = document.getElementById('patientPhone').value.trim();
+      // 1. Honeypot trap — bots fill hidden fields; exit silently
+      const hpInput = document.getElementById('companyWebsite');
+      if (hpInput && hpInput.value.trim() !== '') {
+        consultationForm.classList.add('hidden');
+        formSuccess.classList.add('active');
+        return;
+      }
+
+      // 2. Minimum fill-time guard (>= 3 seconds after load)
+      if (Date.now() - formLoadedAt < 3000) {
+        setFormStatus('Please take a moment to review your details and submit again.');
+        return;
+      }
+
+      // 3. Input validation & length limits
+      const name = document.getElementById('patientName').value.trim().slice(0, 80);
+      const phone = document.getElementById('patientPhone').value.trim().slice(0, 30);
+      const emailEl = document.getElementById('patientEmail');
+      const email = emailEl ? emailEl.value.trim().slice(0, 120) : '';
       const contactMethodEl = document.getElementById('contactMethod');
       const method = contactMethodEl ? contactMethodEl.value : 'Phone Call';
       const focus = document.getElementById('clinicalFocus').value;
+      const messageEl = document.getElementById('patientMessage');
+      const message = messageEl ? messageEl.value.trim().slice(0, 800) : '';
+
+      if (name.length < 2) {
+        setFormStatus('Please enter your name (at least 2 characters).');
+        document.getElementById('patientName').focus();
+        return;
+      }
+
+      const phoneDigits = phone.replace(/\D/g, '');
+      if (phoneDigits.length < 7) {
+        setFormStatus('Please enter a valid phone number so our front desk can reach you.');
+        document.getElementById('patientPhone').focus();
+        return;
+      }
+
+      const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      if (method === 'Email' && !emailValid) {
+        setFormStatus('Please enter a valid email address for Email replies.');
+        if (emailEl) emailEl.focus();
+        return;
+      }
+      if (email && !emailValid) {
+        setFormStatus('Please check the format of your email address.');
+        if (emailEl) emailEl.focus();
+        return;
+      }
+
+      const endpoint = (contactFormEndpoint || consultationForm.getAttribute('data-endpoint') || '').trim();
+      if (endpoint && /^https:\/\/[a-zA-Z0-9.-]+/.test(endpoint)) {
+        if (submitInquiryBtn) {
+          submitInquiryBtn.disabled = true;
+          submitInquiryBtn.textContent = 'Sending...';
+        }
+        try {
+          const response = await fetch(endpoint, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Accept: 'application/json',
+            },
+            body: JSON.stringify({
+              name,
+              phone,
+              email,
+              contactMethod: method,
+              topic: focus,
+              message,
+              submittedAt: new Date().toISOString(),
+            }),
+          });
+          if (!response.ok) {
+            throw new Error('Submission failed');
+          }
+        } catch (_) {
+          setFormStatus('We could not send your message online right now. Please call us directly at (458) 201-8471.');
+          if (submitInquiryBtn) {
+            submitInquiryBtn.disabled = false;
+            submitInquiryBtn.textContent = 'Send Message →';
+          }
+          return;
+        } finally {
+          if (submitInquiryBtn) {
+            submitInquiryBtn.disabled = false;
+            submitInquiryBtn.textContent = 'Send Message →';
+          }
+        }
+      }
 
       document.getElementById('confirmName').textContent = name || 'Neighbor';
-      document.getElementById('confirmPhone').textContent = phone || 'your contact details';
+      document.getElementById('confirmPhone').textContent = method === 'Email' && email ? email : (phone || 'your contact details');
       const confirmMethodEl = document.getElementById('confirmMethod');
       if (confirmMethodEl) confirmMethodEl.textContent = method;
       document.getElementById('confirmFocus').textContent = focus || 'your inquiry';
@@ -220,6 +316,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (resetBookingBtn) {
       resetBookingBtn.addEventListener('click', () => {
         consultationForm.reset();
+        setFormStatus('');
         consultationForm.classList.remove('hidden');
         formSuccess.classList.remove('active');
       });
@@ -445,4 +542,478 @@ document.addEventListener('DOMContentLoaded', () => {
     heroTour.addEventListener('focusin', stopAutoTour);
     startAutoTour();
   }
+
+  // --- 10. Static CMS Hydration (data/*.json — Strict textContent Only) ---
+  const safeAssetPath = (raw) => {
+    if (typeof raw !== 'string') return '';
+    const cleaned = raw.trim().replace(/^\/+/, '');
+    if (cleaned.includes('..')) return '';
+    return /^assets\/[a-zA-Z0-9/_\-.]+\.(jpg|jpeg|png|webp)$/i.test(cleaned) ? cleaned : '';
+  };
+
+  const safeHref = (raw) => {
+    if (typeof raw !== 'string') return '';
+    const cleaned = raw.trim();
+    if (/^(tel:[+0-9()-]+|mailto:[^\s@]+@[^\s@]+\.[^\s@]+|#[a-zA-Z0-9_-]+)$/.test(cleaned)) {
+      return cleaned;
+    }
+    if (/^[a-z0-9-]+\.html(\?[a-zA-Z0-9_=&+%.-]+)?(#[a-zA-Z0-9_-]+)?$/.test(cleaned)) {
+      return cleaned;
+    }
+    return '';
+  };
+
+  const fetchJsonSafe = async (path) => {
+    try {
+      const res = await fetch(path, { cache: 'no-cache' });
+      if (!res.ok) return null;
+      return await res.json();
+    } catch (_) {
+      return null;
+    }
+  };
+
+  const createPlaceholderEl = (labelText, hintText) => {
+    const wrap = document.createElement('div');
+    wrap.className = 'photo-placeholder';
+    const icon = document.createElement('span');
+    icon.className = 'placeholder-icon';
+    icon.textContent = '+';
+    const lbl = document.createElement('span');
+    lbl.className = 'placeholder-label';
+    lbl.textContent = labelText || 'Add Photo';
+    const hint = document.createElement('span');
+    hint.className = 'placeholder-hint';
+    hint.textContent = hintText || 'Recommended 4:3';
+    wrap.append(icon, lbl, hint);
+    return wrap;
+  };
+
+  const hydrateClinic = async () => {
+    const clinic = await fetchJsonSafe('data/clinic.json');
+    if (!clinic || typeof clinic !== 'object') return;
+
+    if (typeof clinic.contactFormEndpoint === 'string' && clinic.contactFormEndpoint.trim()) {
+      contactFormEndpoint = clinic.contactFormEndpoint.trim();
+    }
+
+    // Optional Clinic Announcement Banner (renders below top clinic bar when enabled)
+    const ann = clinic.announcement;
+    if (ann && ann.enabled && typeof ann.message === 'string' && ann.message.trim()) {
+      const topBar = document.querySelector('.swiss-telemetry-bar');
+      if (topBar && !document.querySelector('.clinic-announcement-bar')) {
+        const bar = document.createElement('div');
+        bar.className = 'clinic-announcement-bar';
+        bar.setAttribute('role', 'status');
+        const inner = document.createElement('div');
+        inner.className = 'container clinic-announcement-inner';
+
+        if (ann.label && ann.label.trim()) {
+          const badge = document.createElement('span');
+          badge.className = 'clinic-announcement-badge';
+          badge.textContent = ann.label.trim();
+          inner.appendChild(badge);
+        }
+
+        const msg = document.createElement('span');
+        msg.textContent = ann.message.trim();
+        inner.appendChild(msg);
+
+        const safeUrl = safeHref(ann.linkUrl);
+        if (ann.linkText && ann.linkText.trim() && safeUrl) {
+          const link = document.createElement('a');
+          link.className = 'clinic-announcement-link';
+          link.href = safeUrl;
+          link.textContent = ann.linkText.trim();
+          inner.appendChild(link);
+        }
+
+        bar.appendChild(inner);
+        topBar.insertAdjacentElement('afterend', bar);
+      }
+    }
+
+    // Hydrate Homepage Office Hours List
+    const hoursList = document.querySelector('.office-hours-list');
+    if (hoursList && Array.isArray(clinic.hours) && clinic.hours.length > 0) {
+      hoursList.textContent = '';
+      clinic.hours.forEach((row) => {
+        if (!row || !row.day || !row.time) return;
+        const li = document.createElement('li');
+        const daySpan = document.createElement('span');
+        daySpan.textContent = String(row.day);
+        const timeSpan = document.createElement('span');
+        timeSpan.textContent = String(row.time);
+        li.append(daySpan, timeSpan);
+        hoursList.appendChild(li);
+      });
+    }
+
+    const urgentEl = document.querySelector('.office-hours-urgent');
+    if (urgentEl && clinic.emergencyNote) {
+      urgentEl.textContent = String(clinic.emergencyNote);
+    }
+  };
+
+  const hydrateTeam = async () => {
+    const staffGrid = document.querySelector('#staff .staff-grid');
+    const doctorBioSection = document.getElementById('our-team');
+    const homeDoctorSection = document.getElementById('home-doctor');
+    if (!staffGrid && !doctorBioSection && !homeDoctorSection) return;
+
+    const data = await fetchJsonSafe('data/team.json');
+    if (!data || typeof data !== 'object') return;
+
+    // Hydrate Homepage Doctor Headshot & Summary
+    if (homeDoctorSection && data.doctor) {
+      const headshotSrc = safeAssetPath(data.doctor.headshot);
+      const slot = homeDoctorSection.querySelector('.doctor-headshot-slot');
+      if (slot && headshotSrc) {
+        const placeholder = slot.querySelector('.photo-placeholder');
+        if (placeholder) {
+          const img = document.createElement('img');
+          img.src = headshotSrc;
+          img.alt = `${data.doctor.name || 'Dr. Jiyung Kang'}, ${data.doctor.credentials || 'DMD'}`;
+          img.className = 'team-photo';
+          img.loading = 'lazy';
+          img.decoding = 'async';
+          placeholder.replaceWith(img);
+        }
+      }
+      const summaryP = homeDoctorSection.querySelector('.team-card-body p');
+      if (summaryP && data.doctor.homeSummary) {
+        summaryP.textContent = String(data.doctor.homeSummary);
+      }
+    }
+
+    // Hydrate About Page Doctor Story Photos & Bio
+    if (doctorBioSection && data.doctor) {
+      const bioPs = doctorBioSection.querySelectorAll('.doctor-bio-lead');
+      if (bioPs[0] && data.doctor.bioParagraph1) bioPs[0].textContent = String(data.doctor.bioParagraph1);
+      if (bioPs[1] && data.doctor.bioParagraph2) bioPs[1].textContent = String(data.doctor.bioParagraph2);
+
+      if (Array.isArray(data.doctor.storyPhotos)) {
+        const cards = doctorBioSection.querySelectorAll('.doctor-photo-card');
+        data.doctor.storyPhotos.forEach((item, idx) => {
+          const card = cards[idx];
+          if (!card || !item) return;
+          const imgPath = safeAssetPath(item.photo);
+          const frame = card.querySelector('.doctor-photo-frame');
+          if (frame && imgPath) {
+            const placeholder = frame.querySelector('.photo-placeholder');
+            if (placeholder) {
+              const img = document.createElement('img');
+              img.src = imgPath;
+              img.alt = String(item.title || 'Dr. Jiyung Kang');
+              img.className = 'doctor-story-photo';
+              img.loading = 'lazy';
+              img.decoding = 'async';
+              placeholder.replaceWith(img);
+            }
+          }
+          const strong = card.querySelector('figcaption strong');
+          const cap = card.querySelector('figcaption p');
+          if (strong && item.title) strong.textContent = String(item.title);
+          if (cap && item.caption) cap.textContent = String(item.caption);
+        });
+      }
+    }
+
+    // Hydrate Staff Cards (sorted by display order, filtered by active)
+    if (staffGrid && Array.isArray(data.staff)) {
+      const activeStaff = data.staff
+        .filter((m) => m && m.active !== false && m.name)
+        .sort((a, b) => (Number(a.order) || 99) - (Number(b.order) || 99));
+
+      if (activeStaff.length > 0) {
+        staffGrid.textContent = '';
+        activeStaff.forEach((member) => {
+          const article = document.createElement('article');
+          article.className = 'staff-card';
+
+          const frame = document.createElement('div');
+          frame.className = 'staff-photo-frame';
+          const photoSrc = safeAssetPath(member.photo);
+          if (photoSrc) {
+            const img = document.createElement('img');
+            img.src = photoSrc;
+            img.alt = `${member.name} — ${member.role || 'Sunrise Dental Team'}`;
+            img.className = 'staff-photo';
+            img.loading = 'lazy';
+            img.decoding = 'async';
+            frame.appendChild(img);
+          } else {
+            frame.appendChild(createPlaceholderEl(`Add ${member.name} Photo`, 'Recommended 3:2'));
+          }
+
+          if (member.badge) {
+            const badge = document.createElement('span');
+            badge.className = member.badgeStyle === 'after' ? 'ba-badge after' : 'ba-badge';
+            badge.textContent = String(member.badge);
+            frame.appendChild(badge);
+          }
+
+          const body = document.createElement('div');
+          body.className = 'staff-card-body';
+          const h3 = document.createElement('h3');
+          h3.textContent = String(member.name);
+          const role = document.createElement('span');
+          role.className = 'staff-role-tag';
+          role.textContent = String(member.role || '');
+          const bio = document.createElement('p');
+          bio.textContent = String(member.bio || '');
+          body.append(h3, role, bio);
+
+          article.append(frame, body);
+          staffGrid.appendChild(article);
+        });
+      }
+    }
+  };
+
+  const hydrateTestimonials = async () => {
+    const fullGrid = document.querySelector('#testimonials .outcomes-grid');
+    const homeGrid = document.querySelector('#home-testimonials .outcomes-grid');
+    if (!fullGrid && !homeGrid) return;
+
+    const data = await fetchJsonSafe('data/testimonials.json');
+    if (!data || !Array.isArray(data.reviews)) return;
+
+    const buildCard = (rev, isHome) => {
+      const bq = document.createElement('blockquote');
+      bq.className = rev.urgent ? 'outcome-card outcome-card-urgent' : 'outcome-card';
+
+      const meta = document.createElement('div');
+      meta.className = 'outcome-meta';
+      const stars = document.createElement('span');
+      stars.className = 'stars';
+      stars.textContent = '★★★★★';
+      const loc = document.createElement('span');
+      loc.className = 'mono-loc';
+      loc.textContent = String(rev.tag || 'PATIENT REVIEW');
+      meta.append(stars, loc);
+
+      const p = document.createElement('p');
+      p.className = 'outcome-quote';
+      const quoteText = isHome && rev.homeExcerpt ? rev.homeExcerpt : rev.quote;
+      p.textContent = `"${String(quoteText || '')}"`;
+
+      const footer = document.createElement('footer');
+      footer.className = 'outcome-author';
+      const authorSpan = document.createElement('span');
+      authorSpan.textContent = !isHome && rev.source
+        ? `— ${rev.author} • ${rev.source}`
+        : `— ${rev.author}`;
+      footer.appendChild(authorSpan);
+
+      const safeUrl = safeHref(rev.linkUrl);
+      if (rev.linkText && safeUrl) {
+        const a = document.createElement('a');
+        a.className = 'card-inline-link';
+        a.href = safeUrl;
+        a.textContent = `${rev.linkText} →`;
+        footer.appendChild(a);
+      }
+
+      bq.append(meta, p, footer);
+      return bq;
+    };
+
+    const activeReviews = data.reviews.filter((r) => r && r.active !== false && r.author && r.quote);
+    if (fullGrid && activeReviews.length > 0) {
+      fullGrid.textContent = '';
+      activeReviews.forEach((rev) => fullGrid.appendChild(buildCard(rev, false)));
+    }
+    if (homeGrid) {
+      const homeReviews = activeReviews.filter((r) => r.showOnHome).slice(0, 3);
+      if (homeReviews.length > 0) {
+        homeGrid.textContent = '';
+        homeReviews.forEach((rev) => homeGrid.appendChild(buildCard(rev, true)));
+      }
+    }
+  };
+
+  const hydrateFaqs = async () => {
+    const faqList = document.querySelector('#patient-faqs .faq-list');
+    if (!faqList) return;
+    const data = await fetchJsonSafe('data/faqs.json');
+    if (!data || !Array.isArray(data.faqs)) return;
+
+    const activeFaqs = data.faqs.filter((f) => f && f.active !== false && f.question && f.answer);
+    if (activeFaqs.length === 0) return;
+
+    faqList.textContent = '';
+    activeFaqs.forEach((faq, idx) => {
+      const item = document.createElement('div');
+      item.className = idx === 0 ? 'faq-item open' : 'faq-item';
+
+      const btn = document.createElement('button');
+      btn.className = 'faq-question';
+      btn.type = 'button';
+      btn.setAttribute('aria-expanded', idx === 0 ? 'true' : 'false');
+
+      const qSpan = document.createElement('span');
+      qSpan.textContent = String(faq.question);
+      const iconSpan = document.createElement('span');
+      iconSpan.className = 'faq-icon';
+      iconSpan.textContent = '+';
+      btn.append(qSpan, iconSpan);
+
+      const ansWrap = document.createElement('div');
+      ansWrap.className = 'faq-answer';
+      const ansP = document.createElement('p');
+      ansP.textContent = String(faq.answer);
+      ansWrap.appendChild(ansP);
+
+      btn.addEventListener('click', () => {
+        const isOpen = item.classList.contains('open');
+        faqList.querySelectorAll('.faq-item').forEach((other) => {
+          other.classList.remove('open');
+          const otherBtn = other.querySelector('.faq-question');
+          if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
+        });
+        if (!isOpen) {
+          item.classList.add('open');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+
+      item.append(btn, ansWrap);
+      faqList.appendChild(item);
+    });
+  };
+
+  const hydrateGallery = async () => {
+    const galleryGrid = document.querySelector('#smile-gallery .gallery-grid');
+    if (!galleryGrid) return;
+    const data = await fetchJsonSafe('data/gallery.json');
+    if (!data || !Array.isArray(data.cases)) return;
+
+    const activeCases = data.cases.filter((c) => c && c.active !== false && c.title);
+    if (activeCases.length === 0) return;
+
+    galleryGrid.textContent = '';
+    activeCases.forEach((c) => {
+      const card = document.createElement('article');
+      card.className = 'gallery-card';
+      card.setAttribute('data-category', String(c.category || 'restorative'));
+
+      const frame = document.createElement('div');
+      frame.className = 'ba-split-frame';
+
+      ['before', 'after'].forEach((side) => {
+        const slot = document.createElement('div');
+        slot.className = 'ba-photo-slot';
+        const badge = document.createElement('span');
+        badge.className = side === 'after' ? 'ba-badge after' : 'ba-badge';
+        badge.textContent = side.toUpperCase();
+        slot.appendChild(badge);
+
+        const imgPath = safeAssetPath(side === 'before' ? c.beforePhoto : c.afterPhoto);
+        if (imgPath) {
+          const img = document.createElement('img');
+          img.src = imgPath;
+          img.alt = `${c.title} (${side})`;
+          img.className = 'ba-photo';
+          img.loading = 'lazy';
+          img.decoding = 'async';
+          slot.appendChild(img);
+        } else {
+          slot.appendChild(createPlaceholderEl(`Add ${side === 'before' ? 'Before' : 'After'} Photo`, 'Recommended 4:3'));
+        }
+        frame.appendChild(slot);
+      });
+
+      const body = document.createElement('div');
+      body.className = 'gallery-card-body';
+      const topRow = document.createElement('div');
+      topRow.className = 'card-top-row';
+      const pill = document.createElement('span');
+      pill.className = c.badgeStyle === 'gold' ? 'mono-pill gold' : 'mono-pill sky';
+      pill.textContent = String(c.badge || 'SMILE CASE');
+      const num = document.createElement('span');
+      num.className = 'mono-loc';
+      num.textContent = String(c.caseNumber || '');
+      topRow.append(pill, num);
+
+      const h3 = document.createElement('h3');
+      h3.textContent = String(c.title);
+      const p = document.createElement('p');
+      p.textContent = String(c.summary || '');
+
+      body.append(topRow, h3, p);
+      card.append(frame, body);
+      galleryGrid.appendChild(card);
+    });
+
+    // Re-bind filter buttons to freshly rendered cards
+    const activeFilterBtn = document.querySelector('.gallery-filter-btn.active');
+    const currentFilter = activeFilterBtn ? activeFilterBtn.getAttribute('data-filter') : 'all';
+    const applyFilter = (filterVal) => {
+      galleryGrid.querySelectorAll('.gallery-card').forEach((card) => {
+        const cat = card.getAttribute('data-category');
+        card.classList.toggle('hidden-card', !(filterVal === 'all' || cat === filterVal));
+      });
+    };
+    applyFilter(currentFilter);
+    galleryFilterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => applyFilter(btn.getAttribute('data-filter')));
+    });
+  };
+
+  const hydrateOfficePhotos = async () => {
+    const aboutGrid = document.querySelector('#office-pictures .office-photos-grid');
+    const homeGrid = document.querySelector('#home-office .office-photos-grid');
+    if (!aboutGrid && !homeGrid) return;
+
+    const data = await fetchJsonSafe('data/office-photos.json');
+    if (!data || !Array.isArray(data.photos)) return;
+
+    const buildFigure = (item) => {
+      const fig = document.createElement('figure');
+      fig.className = 'office-photo-card';
+      const frame = document.createElement('div');
+      frame.className = 'office-photo-frame';
+      const imgPath = safeAssetPath(item.image);
+      if (imgPath) {
+        const img = document.createElement('img');
+        img.src = imgPath;
+        img.alt = String(item.alt || item.title || 'Sunrise Dental office');
+        img.className = 'office-photo';
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        frame.appendChild(img);
+      } else {
+        frame.appendChild(createPlaceholderEl(item.title || 'Add Office Photo', 'Recommended 16:10'));
+      }
+      const cap = document.createElement('figcaption');
+      const strong = document.createElement('strong');
+      strong.textContent = String(item.title || '');
+      const span = document.createElement('span');
+      span.textContent = String(item.caption || '');
+      cap.append(strong, span);
+      fig.append(frame, cap);
+      return fig;
+    };
+
+    const activePhotos = data.photos.filter((p) => p && p.active !== false && safeAssetPath(p.image));
+    if (aboutGrid && activePhotos.length > 0) {
+      aboutGrid.textContent = '';
+      activePhotos.forEach((p) => aboutGrid.appendChild(buildFigure(p)));
+    }
+    if (homeGrid) {
+      const homePhotos = activePhotos.filter((p) => p.showOnHome).slice(0, 3);
+      if (homePhotos.length > 0) {
+        homeGrid.textContent = '';
+        homePhotos.forEach((p) => homeGrid.appendChild(buildFigure(p)));
+      }
+    }
+  };
+
+  hydrateClinic();
+  hydrateTeam();
+  hydrateOfficePhotos();
+  hydrateTestimonials();
+  hydrateFaqs();
+  hydrateGallery();
 });

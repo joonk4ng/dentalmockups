@@ -1,28 +1,23 @@
 # Project Reminders & Roadmap — Sunrise Dental
 
-> **Status:** Do **not** implement Section 1 (Staff Options & Dad's No-Code Editor) until explicitly requested.
+> **Status:** Phase 1 (Host-Agnostic Sveltia CMS, `data/*.json`, safe `textContent` hydration, and `#contact-form` spam guards) is implemented; connect the OAuth Worker & external form endpoint whenever ready.
 
 ---
 
-## 1. Priority Pending Features (Hold Until Ready)
+## 1. CMS & Staff System (Phase 1 Implemented — Host-Agnostic)
 
 ### A. Staff Options
-- Add support for **multiple staff / team member profiles** (Lead Dentist, Hygienists, Dental Assistants, Front Desk) on `about.html` (and optionally summarized on `index.html`).
-- Each staff entry should support:
-  - Photo (`.jpg` / `.png` / `.webp`, EXIF-stripped)
-  - Name & Role / Credentials
-  - Short bio / patient-care note
-  - Display order & active/hidden toggle
+- [x] Structured staff profiles live in `data/team.json` (Lead Dentist + Shannon RDH, Edna EFDA, Kim, Christina) with photo, role, bio, display order, and active/hidden toggle rendered safely on `about.html`.
 
-### B. Secure No-Code Editing System for Dad (Anti-Griefing Architecture)
-- **Goal:** Let Dad add/edit/remove specific content (Staff, Smile Gallery cases, Office Pictures, Hours, Doctor Bio, FAQs) without touching HTML/CSS/JS, while keeping the live website as secure as possible against griefing, defacement, or database breaches.
-- **Core Rule:** Keep the public website **100% static** (no live admin backend, no SQL database, no public write API).
-- **Planned Approach:**
-  1. Extract editable sections into a single schema-validated `data/content.json` + `assets/` folder.
-  2. Render text in `app.js` strictly using `textContent` (never `innerHTML`) to prevent stored XSS.
-  3. Put editing behind an authenticated Git-backed CMS (**Pages CMS** or **Decap CMS**) protected by **2FA / Passkey** (and optionally **Cloudflare Zero Trust Access**).
-  4. Restrict uploads strictly to `.jpg`, `.png`, `.webp` (block `.svg` uploads) and strip EXIF metadata.
-  5. Lock code files (`*.html`, `style.css`, `app.js`) using **GitHub `CODEOWNERS` + branch protection**; optionally enable Editorial/PR preview so edits require 1-click approval before going live (with instant `git revert` rollback).
+### B. Secure No-Code Editing System for Dad (Sveltia CMS — Host-Agnostic)
+- **Goal:** Let Dad add/edit/remove specific content (Clinic Hours & Announcement Banner, Doctor Bio & Staff, Office Pictures, Testimonials, Smile Gallery cases, FAQs) without touching HTML/CSS/JS, while keeping the live website 100% static and portable across any static host (Vercel today, Cloudflare Pages / Netlify / GitHub Pages later).
+- **Implemented Files:**
+  1. `data/*.json` (`clinic.json`, `team.json`, `office-photos.json`, `testimonials.json`, `faqs.json`, `gallery.json`).
+  2. Safe `textContent`-only hydration in `app.js` (strict `.jpg`/`.png`/`.webp` path validation, zero `innerHTML`, static HTML fallback intact).
+  3. `/admin/index.html` + `/admin/config.yml` (Sveltia CMS targeting `joonk4ng/dentalmockups`, image uploads restricted to `assets/uploads/` with automatic `.webp` optimization).
+  4. `.github/CODEOWNERS` locking `*.html`, `style.css`, `app.js`, and `admin/` to `@joonk4ng`.
+- **One-Time External Setup (Host-Independent, $0):**
+  - Deploy `https://github.com/sveltia/sveltia-cms-auth` to Cloudflare Workers (Free tier), register a GitHub OAuth App pointing to `https://<worker>.workers.dev/callback`, set `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, and `ALLOWED_DOMAINS=dentalmockups.vercel.app`, and uncomment `base_url` in `admin/config.yml`. (Or sign in with a GitHub PAT for immediate testing.)
 
 ---
 
@@ -42,7 +37,7 @@
 - [ ] **Smile Gallery (`smile-gallery.html`):** Before & After photos and real case summaries.
 - [x] **Office Pictures (`index.html`, `about.html`):** Added entrance, two treatment suites, consultation hub, and clinical corridor photos.
 - [ ] **Clinic Email & Domain:** Email confirmed (`myeugenedentist@gmail.com`); confirm final custom domain.
-- [ ] **Contact Form Delivery:** When ready to go live, connect `#contact-form` to a rate-limited + Cloudflare Turnstile-protected forwarder (e.g., Cloudflare Worker or Formspree) without storing PHI/patient records.
+- [ ] **Contact Form Delivery (Host-Agnostic):** Client-side honeypot, `>= 3s` min fill-time check, and input/length validation are live in `contact.html` + `app.js`. Paste your Formspree, Web3Forms, or standalone Cloudflare Worker + Resend URL into `data/clinic.json` (`contactFormEndpoint`) via `/admin` whenever ready to receive live emails at `myeugenedentist@gmail.com`.
 
 ---
 

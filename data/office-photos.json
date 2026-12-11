@@ -1,0 +1,59 @@
+{
+  "photos": [
+    {
+      "title": "Willakenzie Rd Entrance (Suite 3)",
+      "caption": "Ground-level entry with dedicated off-street patient parking right outside.",
+      "alt": "Sunrise Dental of Eugene glass front door at 2550 Willakenzie Rd Suite 3",
+      "image": "assets/office-entrance.jpg",
+      "showInHero": true,
+      "heroTab": "Entrance",
+      "heroLabel": "Suite 3 Entrance • Eugene, OR",
+      "showOnHome": true,
+      "active": true
+    },
+    {
+      "title": "Calm Treatment Suite #1",
+      "caption": "Ergonomic patient chair, warm wood cabinetry, and overhead screen.",
+      "alt": "Treatment suite with contoured patient chair, cabinetry, and digital monitor",
+      "image": "assets/office-suite-1.jpg",
+      "showInHero": true,
+      "heroTab": "Suite 01",
+      "heroLabel": "Treatment Suite #1 • Eugene, OR",
+      "showOnHome": true,
+      "active": true
+    },
+    {
+      "title": "Bright Consultation Hub",
+      "caption": "Natural daylight, calming greenery, and clear views into our clinical wing.",
+      "alt": "Bright consultation and front desk area with lush plants and glass partitions",
+      "image": "assets/office-consult-area.jpg",
+      "showInHero": true,
+      "heroTab": "Consult",
+      "heroLabel": "Consultation Hub • Eugene, OR",
+      "showOnHome": true,
+      "active": true
+    },
+    {
+      "title": "Calm Treatment Suite #2",
+      "caption": "Quiet, organized operatory equipped for gentle everyday and restorative care.",
+      "alt": "Modern dental operatory room prepared for restorative and family visits",
+      "image": "assets/office-suite-2.jpg",
+      "showInHero": true,
+      "heroTab": "Suite 02",
+      "heroLabel": "Treatment Suite #2 • Eugene, OR",
+      "showOnHome": false,
+      "active": true
+    },
+    {
+      "title": "Spacious Clinical Corridor",
+      "caption": "Easy, stroller- and accessibility-friendly layout between treatment bays.",
+      "alt": "Spacious clinic corridor connecting Sunrise Dental treatment suites",
+      "image": "assets/office-hallway.jpg",
+      "showInHero": false,
+      "heroTab": "",
+      "heroLabel": "",
+      "showOnHome": false,
+      "active": true
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "reviews": [
+    {
+      "author": "Dylan W.",
+      "source": "Google Review",
+      "tag": "GOOGLE REVIEW • URGENT CARE",
+      "quote": "I can’t say enough about the team at Sunrise Dental. I came in for an emergency visit with an extremely painful tooth that ended up needing to be extracted. Even though the dentist clearly didn’t have time in his schedule, he still made room for me and took care of the problem on the spot. It happened to be Veterans Day, and as a veteran myself, I felt truly seen and cared for... The dentist himself is also prior military, and he shared some of his story with me while we talked. That connection alone made the experience feel personal and grounding. Thank you for taking care of a veteran in need when it mattered most.",
+      "homeExcerpt": "Even though the dentist clearly didn’t have time in his schedule, he still made room for me and took care of the problem on the spot. It happened to be Veterans Day, and as a veteran myself, I felt truly seen and cared for... Thank you for taking care of a veteran in need when it mattered most.",
+      "urgent": true,
+      "linkText": "Emergency Care",
+      "linkUrl": "services.html#service-emergency",
+      "showOnHome": true,
+      "active": true
+    },
+    {
+      "author": "Aaron W.",
+      "source": "Google Review",
+      "tag": "GOOGLE REVIEW • ROOT CANALS",
+      "quote": "I recently had a root canal at Sunrise Dental in Eugene, Oregon, and I couldn’t be more pleased with the experience. From the moment I walked in, the staff was incredibly welcoming and professional. Dr. Kang and the entire team made sure I was comfortable throughout the entire procedure. The clinic is spotless and equipped with the latest technology... Dr. Kang explained every step of the process and answered all my questions, which really put me at ease. The procedure itself was virtually painless, and I was amazed at how smoothly everything went.",
+      "homeExcerpt": "The clinic is spotless and equipped with the latest technology, which reassured me that I was in good hands. Dr. Kang explained every step of the process and answered all my questions, which really put me at ease. The procedure itself was virtually painless, and I was amazed at how smoothly everything went.",
+      "urgent": false,
+      "linkText": "Root Canal Therapy",
+      "linkUrl": "root-canals.html",
+      "showOnHome": true,
+      "active": true
+    },
+    {
+      "author": "Bee S.",
+      "source": "Google Review",
+      "tag": "GOOGLE REVIEW • UPFRONT PRICING",
+      "quote": "I would give them 100/10. They were able to get me in next day for an emergency appointment, they were very upfront about costs, and they got me in and out so quickly that I told them they reminded me of a pit crew (but nicer.) Everyone very kind, special shout out to Edna and her rad earrings. Thank you guys!",
+      "homeExcerpt": "I would give them 100/10. They were able to get me in next day for an emergency appointment, they were very upfront about costs, and they got me in and out so quickly that I told them they reminded me of a pit crew (but nicer.) Everyone very kind, special shout out to Edna and her rad earrings.",
+      "urgent": true,
+      "linkText": "Financial Info",
+      "linkUrl": "patient-info.html#patient-financial",
+      "showOnHome": true,
+      "active": true
+    },
+    {
+      "author": "Kareli A.",
+      "source": "Google Local Guide",
+      "tag": "GOOGLE REVIEW • LOCAL GUIDE",
+      "quote": "Every single person in this clinic is amazing! Been going here since 2021, had all my wisdom teeth removed, and I do regular cleanings. Dr. Kang is an incredible dentist, very kind and absolutely no judgement from him or any of the other staff. They are also very quick to accommodate any dental emergencies! The front office staff are awesome. I always love coming here and chatting with everyone.",
+      "homeExcerpt": "",
+      "urgent": false,
+      "linkText": "Wisdom Teeth & Cleanings",
+      "linkUrl": "services.html#service-extraction",
+      "showOnHome": false,
+      "active": true
+    },
+    {
+      "author": "Andrea M.",
+      "source": "Google Local Guide",
+      "tag": "GOOGLE REVIEW • LOCAL GUIDE",
+      "quote": "Wow... 🤩 just wow. I can confidently say, that I have never been to a more friendly dental office in my 40 years old life! I’m serious... they literally made me feel comfortable and at ease. The woman that took my X-rays was so nice, funny and caring. The dentist came in, and he was so professional and kind. I’m so glad I chose them as my dentist. I will 💯 percent recommend them to anyone. Thank you for being so kind.",
+      "homeExcerpt": "",
+      "urgent": false,
+      "linkText": "Meet Our Team",
+      "linkUrl": "about.html",
+      "showOnHome": false,
+      "active": true
+    },
+    {
+      "author": "Deb M.",
+      "source": "",
+      "tag": "PATIENT TESTIMONIAL • DR. KANG",
+      "quote": "Dr. Kang was extremely nice and very caring. Dental work is not anyone’s favorite thing I’m sure but he made it a good experience.",
+      "homeExcerpt": "",
+      "urgent": false,
+      "linkText": "Dental Implants Info",
+      "linkUrl": "dental-implants.html",
+      "showOnHome": false,
+      "active": true
+    }
+  ]
+}

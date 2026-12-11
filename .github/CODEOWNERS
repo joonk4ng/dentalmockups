@@ -1,0 +1,5 @@
+# Lock core code files to repository owner so CMS data edits stay isolated
+*.html @joonk4ng
+style.css @joonk4ng
+app.js @joonk4ng
+admin/ @joonk4ng

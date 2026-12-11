@@ -1,0 +1,199 @@
+# ==============================================================================
+# Sunrise Dental of Eugene — Sveltia CMS Configuration (Host-Agnostic)
+# Works identically on Vercel, Cloudflare Pages, Netlify, or GitHub Pages.
+#
+# ONE-TIME OAUTH SETUP (Free, Host-Independent):
+# 1. Deploy https://github.com/sveltia/sveltia-cms-auth to Cloudflare Workers.
+# 2. Create a GitHub OAuth App with callback: https://<your-worker>.workers.dev/callback
+# 3. Set GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET, and ALLOWED_DOMAINS on the Worker.
+# 4. Uncomment base_url below and paste your Worker URL.
+# (Tip: You can also sign in immediately with a GitHub Personal Access Token
+#  while testing before deploying the Worker.)
+# ==============================================================================
+
+backend:
+  name: github
+  repo: joonk4ng/dentalmockups
+  branch: main
+  # base_url: https://sveltia-cms-auth.YOUR-SUBDOMAIN.workers.dev
+
+media_folder: "assets/uploads"
+public_folder: "assets/uploads"
+
+media_libraries:
+  default:
+    config:
+      max_file_size: 4194304
+      transformations:
+        raster_image:
+          format: webp
+          quality: 85
+          width: 1600
+          height: 1600
+
+site_url: https://dentalmockups.vercel.app
+display_url: https://dentalmockups.vercel.app
+
+collections:
+  - name: "site_content"
+    label: "Clinic Content"
+    delete: false
+    files:
+      - name: "clinic"
+        label: "Clinic Info, Hours & Announcement Banner"
+        file: "data/clinic.json"
+        format: "json"
+        fields:
+          - { label: "Clinic Name", name: "name", widget: "string" }
+          - { label: "Phone (Display)", name: "phoneDisplay", widget: "string" }
+          - { label: "Phone (tel: link)", name: "phoneHref", widget: "string", hint: "Example: tel:4582018471" }
+          - { label: "Clinic Email", name: "email", widget: "string" }
+          - { label: "Street Address", name: "address", widget: "string" }
+          - { label: "Service Area", name: "serviceArea", widget: "string" }
+          - { label: "Hours Summary (Footer & Top Bar)", name: "hoursSummary", widget: "string" }
+          - { label: "Emergency Emphasis Line", name: "emergencyNote", widget: "string" }
+          - label: "Weekly Office Hours"
+            name: "hours"
+            widget: "list"
+            fields:
+              - { label: "Day", name: "day", widget: "string" }
+              - { label: "Hours", name: "time", widget: "string" }
+          - label: "Contact Form Endpoint URL (Optional)"
+            name: "contactFormEndpoint"
+            widget: "string"
+            required: false
+            hint: "Paste your Formspree, Web3Forms, or Cloudflare Worker endpoint URL when ready to receive live emails."
+          - label: "Top Announcement Banner"
+            name: "announcement"
+            widget: "object"
+            fields:
+              - { label: "Show Banner on Website", name: "enabled", widget: "boolean", default: false }
+              - { label: "Short Label", name: "label", widget: "string", default: "CLINIC NOTICE", required: false }
+              - { label: "Announcement Text", name: "message", widget: "string", required: false, hint: "Example: Closed Thursday, Nov 26 for Thanksgiving. Regular hours resume Friday at 8 AM." }
+              - { label: "Optional Link Text", name: "linkText", widget: "string", required: false }
+              - { label: "Optional Link URL", name: "linkUrl", widget: "string", required: false, hint: "Relative page link (e.g. contact.html) or tel:4582018471" }
+
+      - name: "team"
+        label: "Dr. Kang & Care Team"
+        file: "data/team.json"
+        format: "json"
+        fields:
+          - label: "Lead Dentist"
+            name: "doctor"
+            widget: "object"
+            fields:
+              - { label: "Name", name: "name", widget: "string" }
+              - { label: "Credentials", name: "credentials", widget: "string" }
+              - { label: "Badge", name: "badge", widget: "string" }
+              - { label: "Homepage Headshot", name: "headshot", widget: "image", required: false, allow_multiple: false }
+              - { label: "Bio Paragraph 1", name: "bioParagraph1", widget: "text" }
+              - { label: "Bio Paragraph 2", name: "bioParagraph2", widget: "text" }
+              - { label: "Homepage Short Summary", name: "homeSummary", widget: "text" }
+              - { label: "Education", name: "education", widget: "string" }
+              - { label: "Military Service", name: "militaryService", widget: "string" }
+              - { label: "Philosophy", name: "philosophy", widget: "string" }
+              - { label: "Outside Work", name: "outsideWork", widget: "string" }
+              - label: "3 Story Photos (Professional, Woodworking, Military)"
+                name: "storyPhotos"
+                widget: "list"
+                max: 3
+                fields:
+                  - { label: "Badge", name: "badge", widget: "string" }
+                  - { label: "Card Title", name: "title", widget: "string" }
+                  - { label: "Caption", name: "caption", widget: "text" }
+                  - { label: "Photo", name: "photo", widget: "image", required: false, allow_multiple: false }
+                  - { label: "Empty Placeholder Text", name: "placeholderLabel", widget: "string", required: false }
+          - label: "Staff Members"
+            name: "staff"
+            widget: "list"
+            fields:
+              - { label: "Name & Credentials", name: "name", widget: "string" }
+              - { label: "Photo Badge", name: "badge", widget: "string" }
+              - label: "Badge Highlight"
+                name: "badgeStyle"
+                widget: "select"
+                options: ["after", "default"]
+                default: "default"
+              - { label: "Role / Title", name: "role", widget: "string" }
+              - { label: "Short Bio", name: "bio", widget: "text" }
+              - { label: "Portrait Photo (.jpg / .png / .webp)", name: "photo", widget: "image", required: false, allow_multiple: false }
+              - { label: "Display Order", name: "order", widget: "number", value_type: "int", default: 1 }
+              - { label: "Visible on Site", name: "active", widget: "boolean", default: true }
+
+      - name: "office_photos"
+        label: "Office Pictures & Hero Slideshow"
+        file: "data/office-photos.json"
+        format: "json"
+        fields:
+          - label: "Office Photos"
+            name: "photos"
+            widget: "list"
+            fields:
+              - { label: "Room Title", name: "title", widget: "string" }
+              - { label: "Caption", name: "caption", widget: "string" }
+              - { label: "Alt Text (Accessibility)", name: "alt", widget: "string" }
+              - { label: "Photo", name: "image", widget: "image", allow_multiple: false }
+              - { label: "Show in Homepage Hero Slideshow", name: "showInHero", widget: "boolean", default: false }
+              - { label: "Hero Tab Button Label", name: "heroTab", widget: "string", required: false }
+              - { label: "Hero Caption Bar Label", name: "heroLabel", widget: "string", required: false }
+              - { label: "Feature on Homepage Office Grid", name: "showOnHome", widget: "boolean", default: false }
+              - { label: "Visible on Site", name: "active", widget: "boolean", default: true }
+
+      - name: "testimonials"
+        label: "Patient Reviews (No Full Last Names)"
+        file: "data/testimonials.json"
+        format: "json"
+        fields:
+          - label: "Verified Reviews"
+            name: "reviews"
+            widget: "list"
+            fields:
+              - { label: "Reviewer (First Name + Initial Only)", name: "author", widget: "string", hint: "Example: Dylan W. (never full last names)" }
+              - { label: "Source (Optional)", name: "source", widget: "string", required: false, hint: "Example: Google Review" }
+              - { label: "Category Tag", name: "tag", widget: "string" }
+              - { label: "Full Review Quote", name: "quote", widget: "text" }
+              - { label: "Short Homepage Excerpt (Optional)", name: "homeExcerpt", widget: "text", required: false }
+              - { label: "Gold Accent Border", name: "urgent", widget: "boolean", default: false }
+              - { label: "Related Link Text", name: "linkText", widget: "string", required: false }
+              - { label: "Related Page URL", name: "linkUrl", widget: "string", required: false }
+              - { label: "Feature on Homepage", name: "showOnHome", widget: "boolean", default: false }
+              - { label: "Visible on Site", name: "active", widget: "boolean", default: true }
+
+      - name: "faqs"
+        label: "Patient Info FAQs"
+        file: "data/faqs.json"
+        format: "json"
+        fields:
+          - label: "Frequently Asked Questions"
+            name: "faqs"
+            widget: "list"
+            fields:
+              - { label: "Question", name: "question", widget: "string" }
+              - { label: "Answer", name: "answer", widget: "text" }
+              - { label: "Visible on Site", name: "active", widget: "boolean", default: true }
+
+      - name: "gallery"
+        label: "Smile Gallery (Before & After)"
+        file: "data/gallery.json"
+        format: "json"
+        fields:
+          - label: "Cases"
+            name: "cases"
+            widget: "list"
+            fields:
+              - { label: "Case Label", name: "caseNumber", widget: "string", hint: "Example: CASE #01" }
+              - label: "Filter Category"
+                name: "category"
+                widget: "select"
+                options: ["veneers", "whitening", "restorative"]
+              - { label: "Badge Text", name: "badge", widget: "string" }
+              - label: "Badge Color"
+                name: "badgeStyle"
+                widget: "select"
+                options: ["gold", "sky"]
+                default: "sky"
+              - { label: "Case Title", name: "title", widget: "string" }
+              - { label: "Summary", name: "summary", widget: "text" }
+              - { label: "Before Photo", name: "beforePhoto", widget: "image", required: false, allow_multiple: false }
+              - { label: "After Photo", name: "afterPhoto", widget: "image", required: false, allow_multiple: false }
+              - { label: "Visible on Site", name: "active", widget: "boolean", default: true }

@@ -224,28 +224,34 @@
             <p>Leave your contact info and topic, and our front desk will follow up personally.</p>
           </div>
 
-          <form id="consultationForm" class="swiss-dark-form">
+          <form id="consultationForm" class="swiss-dark-form" novalidate>
+            <!-- Honeypot spam trap (hidden from real users & screen readers) -->
+            <div class="hp-field" aria-hidden="true">
+              <label for="companyWebsite">Leave this field blank</label>
+              <input type="text" id="companyWebsite" name="website" tabindex="-1" autocomplete="off">
+            </div>
+
             <div class="form-group">
               <label for="patientName">YOUR NAME</label>
-              <input type="text" id="patientName" placeholder="Alex Morgan" required>
+              <input type="text" id="patientName" name="name" placeholder="Alex Morgan" maxlength="80" autocomplete="name" required>
             </div>
 
             <div class="form-row">
               <div class="form-group">
                 <label for="patientPhone">PHONE NUMBER</label>
-                <input type="tel" id="patientPhone" placeholder="(458) 555-0199" required>
+                <input type="tel" id="patientPhone" name="phone" placeholder="(458) 555-0199" maxlength="30" autocomplete="tel" required>
               </div>
 
               <div class="form-group">
                 <label for="patientEmail">EMAIL (OPTIONAL)</label>
-                <input type="email" id="patientEmail" placeholder="you@example.com">
+                <input type="email" id="patientEmail" name="email" placeholder="you@example.com" maxlength="120" autocomplete="email">
               </div>
             </div>
 
             <div class="form-row">
               <div class="form-group">
                 <label for="contactMethod">PREFERRED REPLY</label>
-                <select id="contactMethod" required>
+                <select id="contactMethod" name="contactMethod" required>
                   <option value="Phone Call">Phone Call</option>
                   <option value="Text Message">Text Message</option>
                   <option value="Email">Email</option>
@@ -254,7 +260,7 @@
 
               <div class="form-group">
                 <label for="clinicalFocus">HOW CAN WE HELP?</label>
-                <select id="clinicalFocus" required>
+                <select id="clinicalFocus" name="topic" required>
                   <option value="General Question">General Question</option>
                   <option value="New Patient Visit">New Patient Visit</option>
                   <option value="Dental Implants">Dental Implants</option>
@@ -269,11 +275,12 @@
 
             <div class="form-group">
               <label for="patientMessage">MESSAGE (OPTIONAL)</label>
-              <textarea id="patientMessage" rows="3"
+              <textarea id="patientMessage" name="message" rows="3" maxlength="800"
                 placeholder="Tell us briefly what you're looking for (please avoid sharing sensitive medical history)."></textarea>
             </div>
 
-            <button type="submit" class="btn btn-gold btn-full submit-btn">Send Message &rarr;</button>
+            <p class="form-status-msg" id="formStatusMsg" role="alert" aria-live="polite"></p>
+            <button type="submit" class="btn btn-gold btn-full submit-btn" id="submitInquiryBtn">Send Message &rarr;</button>
             <p class="form-privacy">🔒 Privacy Notice: Please do not include medical diagnoses, insurance IDs, or SSNs.
             </p>
           </form>

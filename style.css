@@ -2968,6 +2968,87 @@ main > section:not(.hero-section):not(.page-hero) {
   padding: 0.95rem;
 }
 
+.hp-field {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+.form-status-msg {
+  display: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--urgent-coral);
+  background: rgba(251, 113, 133, 0.1);
+  border: 1px solid rgba(251, 113, 133, 0.35);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 0.85rem;
+}
+
+.form-status-msg.active {
+  display: block;
+}
+
+.clinic-announcement-bar {
+  background: linear-gradient(90deg, #173a56 0%, #102a43 100%);
+  border-bottom: 1px solid var(--border-gold);
+  color: #f8fafc;
+  padding: 0.6rem 0;
+  font-size: 0.86rem;
+}
+
+.clinic-announcement-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.75rem;
+  text-align: center;
+}
+
+.clinic-announcement-badge {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #0c1322;
+  background: var(--sun-gold);
+  padding: 0.16rem 0.55rem;
+  border-radius: var(--radius-full);
+}
+
+.clinic-announcement-link {
+  color: #fde047;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+html.accessible-mode .clinic-announcement-bar {
+  background: #fef3c7;
+  color: #0b1324;
+  border-bottom: 2px solid #713f12;
+}
+
+html.accessible-mode .clinic-announcement-badge {
+  background: #0b1324;
+  color: #ffdd00;
+}
+
+html.accessible-mode .clinic-announcement-link {
+  color: #00447c;
+}
+
+html.accessible-mode .form-status-msg {
+  background: #ffe4e6;
+  color: #881337;
+  border: 2px solid #881337;
+}
+
 .form-privacy {
   font-size: 0.76rem;
   color: var(--text-dim);

@@ -1,0 +1,80 @@
+{
+  "doctor": {
+    "name": "Dr. Jiyung Kang",
+    "credentials": "DMD",
+    "badge": "MEET THE DOCTOR",
+    "headshot": "",
+    "bioParagraph1": "Dr. Jiyung Kang was born and raised in South Korea and moved to the United States in 2003 to seek a better opportunity for his family. Before becoming a dentist, he honorably served in the U.S. Army as a Combat Medic and completed a tour in Iraq—where he found his dedication to helping patients and rendering care to people in need.",
+    "bioParagraph2": "After his service in the U.S. Army, Dr. Kang earned his Doctor of Dental Medicine (DMD) degree from Western University of Health Sciences College of Dental Medicine. His most important goal is to treat patients like his own family and ensure the best experience possible, supported by regular continuing education across dentistry. Outside the office, Dr. Kang is married to his lovely wife Susan, and they have three beautiful children. He is also an avid golfer, woodworker, and University of Oregon sports fan—Go Ducks!",
+    "homeSummary": "Born and raised in South Korea before moving to the U.S. in 2003, Dr. Kang found his calling to care for people while serving as a U.S. Army Combat Medic. Outside the clinic, he enjoys woodworking, golf, time with his wife Susan and three children, and cheering on the Ducks.",
+    "education": "Western University of Health Sciences College of Dental Medicine (DMD)",
+    "militaryService": "U.S. Army Combat Medic — Tour in Iraq",
+    "philosophy": "Treating patients like family, backed by ongoing continuing education",
+    "outsideWork": "Family with wife Susan & 3 kids, woodworking, golf & Go Ducks!",
+    "storyPhotos": [
+      {
+        "badge": "PROFESSIONAL",
+        "title": "Dr. Jiyung Kang, DMD",
+        "caption": "Committed to treating every patient like family with honest, affordable, high-quality care and ongoing continuing education.",
+        "photo": "",
+        "placeholderLabel": "Add Dressed-Up Portrait"
+      },
+      {
+        "badge": "WOODWORKING",
+        "title": "Hands-On Craftsman",
+        "caption": "Outside the clinic, Dr. Kang enjoys woodworking and golf—staying grounded, practical, and connected to hardworking union and blue-collar families.",
+        "photo": "",
+        "placeholderLabel": "Add Woodworking Photo"
+      },
+      {
+        "badge": "MILITARY SERVICE",
+        "title": "U.S. Army Combat Medic",
+        "caption": "Honorably served in the U.S. Army including a tour in Iraq—where his dedication to helping patients and caring for people in need began.",
+        "photo": "",
+        "placeholderLabel": "Add Military Service Photo"
+      }
+    ]
+  },
+  "staff": [
+    {
+      "name": "Shannon, RDH",
+      "badge": "HYGIENIST",
+      "badgeStyle": "after",
+      "role": "Registered Dental Hygienist",
+      "bio": "Dedicated to gentle, thorough preventive cleanings, gum health care, and helping patients feel relaxed in the chair.",
+      "photo": "assets/staff-1.jpg",
+      "order": 1,
+      "active": true
+    },
+    {
+      "name": "Edna, EFDA",
+      "badge": "EFDA",
+      "badgeStyle": "after",
+      "role": "Expanded Function Dental Assistant",
+      "bio": "Supports chairside comfort, digital imaging, and keeps routine, restorative, and urgent dental visits running smoothly.",
+      "photo": "assets/staff-2.jpg",
+      "order": 2,
+      "active": true
+    },
+    {
+      "name": "Kim",
+      "badge": "OFFICE MANAGER",
+      "badgeStyle": "default",
+      "role": "Office Manager",
+      "bio": "Coordinates clear written treatment estimates, PPO insurance claims, and helps patients navigate financial options with zero pressure.",
+      "photo": "assets/staff-3.jpg",
+      "order": 3,
+      "active": true
+    },
+    {
+      "name": "Christina",
+      "badge": "RECEPTIONIST",
+      "badgeStyle": "default",
+      "role": "Front Desk & Receptionist",
+      "bio": "Welcomes patients at our Willakenzie Rd front desk, coordinates Tue–Fri scheduling, and assists promptly with urgent phone calls.",
+      "photo": "assets/staff-4.jpg",
+      "order": 4,
+      "active": true
+    }
+  ]
+}

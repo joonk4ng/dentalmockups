@@ -1,0 +1,37 @@
+{
+  "cases": [
+    {
+      "caseNumber": "CASE #01",
+      "category": "veneers",
+      "badge": "PORCELAIN VENEERS",
+      "badgeStyle": "gold",
+      "title": "Natural Enamel Shape & Symmetry",
+      "summary": "Custom-shaded porcelain veneers crafted to repair chipped edges while keeping natural translucency and warmth.",
+      "beforePhoto": "",
+      "afterPhoto": "",
+      "active": true
+    },
+    {
+      "caseNumber": "CASE #02",
+      "category": "whitening",
+      "badge": "IN-OFFICE WHITENING",
+      "badgeStyle": "sky",
+      "title": "45-Minute Gentle Brightening",
+      "summary": "Lifted years of coffee staining in a single relaxing visit using our low-sensitivity whitening gel.",
+      "beforePhoto": "",
+      "afterPhoto": "",
+      "active": true
+    },
+    {
+      "caseNumber": "CASE #03",
+      "category": "restorative",
+      "badge": "CERAMIC CROWNS",
+      "badgeStyle": "sky",
+      "title": "Seamless Molar & Bite Restoration",
+      "summary": "Metal-free ceramic crowns matched precisely to surrounding teeth for lasting bite strength and comfort.",
+      "beforePhoto": "",
+      "afterPhoto": "",
+      "active": true
+    }
+  ]
+}
