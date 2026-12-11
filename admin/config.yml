@@ -85,7 +85,7 @@ collections:
               - { label: "Name", name: "name", widget: "string" }
               - { label: "Credentials", name: "credentials", widget: "string" }
               - { label: "Badge", name: "badge", widget: "string" }
-              - { label: "Homepage Headshot", name: "headshot", widget: "image", required: false, allow_multiple: false }
+              - { label: "Homepage Headshot", name: "headshot", widget: "image", required: false }
               - { label: "Bio Paragraph 1", name: "bioParagraph1", widget: "text" }
               - { label: "Bio Paragraph 2", name: "bioParagraph2", widget: "text" }
               - { label: "Homepage Short Summary", name: "homeSummary", widget: "text" }
@@ -101,7 +101,7 @@ collections:
                   - { label: "Badge", name: "badge", widget: "string" }
                   - { label: "Card Title", name: "title", widget: "string" }
                   - { label: "Caption", name: "caption", widget: "text" }
-                  - { label: "Photo", name: "photo", widget: "image", required: false, allow_multiple: false }
+                  - { label: "Photo", name: "photo", widget: "image", required: false }
                   - { label: "Empty Placeholder Text", name: "placeholderLabel", widget: "string", required: false }
           - label: "Staff Members"
             name: "staff"
@@ -116,7 +116,7 @@ collections:
                 default: "default"
               - { label: "Role / Title", name: "role", widget: "string" }
               - { label: "Short Bio", name: "bio", widget: "text" }
-              - { label: "Portrait Photo (.jpg / .png / .webp)", name: "photo", widget: "image", required: false, allow_multiple: false }
+              - { label: "Portrait Photo (.jpg / .png / .webp)", name: "photo", widget: "image", required: false }
               - { label: "Display Order", name: "order", widget: "number", value_type: "int", default: 1 }
               - { label: "Visible on Site", name: "active", widget: "boolean", default: true }
 
@@ -132,7 +132,7 @@ collections:
               - { label: "Room Title", name: "title", widget: "string" }
               - { label: "Caption", name: "caption", widget: "string" }
               - { label: "Alt Text (Accessibility)", name: "alt", widget: "string" }
-              - { label: "Photo", name: "image", widget: "image", allow_multiple: false }
+              - { label: "Photo", name: "image", widget: "image" }
               - { label: "Show in Homepage Hero Slideshow", name: "showInHero", widget: "boolean", default: false }
               - { label: "Hero Tab Button Label", name: "heroTab", widget: "string", required: false }
               - { label: "Hero Caption Bar Label", name: "heroLabel", widget: "string", required: false }
@@ -194,6 +194,6 @@ collections:
                 default: "sky"
               - { label: "Case Title", name: "title", widget: "string" }
               - { label: "Summary", name: "summary", widget: "text" }
-              - { label: "Before Photo", name: "beforePhoto", widget: "image", required: false, allow_multiple: false }
-              - { label: "After Photo", name: "afterPhoto", widget: "image", required: false, allow_multiple: false }
+              - { label: "Before Photo", name: "beforePhoto", widget: "image", required: false }
+              - { label: "After Photo", name: "afterPhoto", widget: "image", required: false }
               - { label: "Visible on Site", name: "active", widget: "boolean", default: true }
