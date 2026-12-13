@@ -367,7 +367,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const navLinks = document.querySelectorAll('.desktop-nav .nav-link');
   const currentPage = window.location.pathname.split('/').pop() || 'index.html';
 
-  const serviceSubpages = new Set(['dental-implants.html', 'root-canals.html', 'general-dentistry.html', 'emergency-dentistry.html', 'childrens-dentistry.html', 'crowns-and-bridges.html', 'dentures.html']);
+  const serviceSubpages = new Set(['dental-implants.html', 'root-canals.html', 'general-dentistry.html', 'emergency-dentistry.html', 'childrens-dentistry.html', 'crowns-and-bridges.html', 'dentures.html', 'tooth-extraction.html']);
   const aboutSubpages = new Set(['technology.html']);
   navLinks.forEach((link) => {
     const href = (link.getAttribute('href') || '').split('#')[0] || 'index.html';
