@@ -269,6 +269,7 @@ document.addEventListener('DOMContentLoaded', () => {
           submitInquiryBtn.textContent = 'Sending...';
         }
         try {
+          const turnstileField = consultationForm.querySelector('input[name="cf-turnstile-response"]');
           const response = await fetch(endpoint, {
             method: 'POST',
             headers: {
@@ -282,6 +283,8 @@ document.addEventListener('DOMContentLoaded', () => {
               contactMethod: method,
               topic: focus,
               message,
+              companyWebsite: honeypot ? honeypot.value : '',
+              turnstileToken: turnstileField ? turnstileField.value : '',
               submittedAt: new Date().toISOString(),
             }),
           });

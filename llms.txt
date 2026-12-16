@@ -1,0 +1,42 @@
+# Sunrise Dental of Eugene
+
+> Affordable, high-quality family, restorative, cosmetic, and same-day emergency dentistry led by Dr. Jiyung Kang, DMD in Eugene, Oregon—serving patients throughout Oregon and Southern Washington.
+
+## Verified Clinic Facts
+- **Practice Name:** Sunrise Dental of Eugene
+- **Lead Dentist:** Dr. Jiyung Kang, DMD (Western University of Health Sciences College of Dental Medicine; U.S. Army Combat Medic & Iraq War Veteran)
+- **Address:** 2550 Willakenzie Rd #3, Eugene, OR 97401
+- **Phone:** (458) 201-8471
+- **Email:** myeugenedentist@gmail.com
+- **Office Hours:** Tuesday – Friday, 8:00 AM – 5:00 PM (Closed Saturday, Sunday, Monday)
+- **Service Area:** Eugene, Lane County, Oregon, and Southern Washington
+- **Emergency Policy:** Same-day emergency appointments available during Tue–Fri office hours; after-hours voicemails are returned promptly.
+- **Insurance & Financing:** Accepts most major dental insurance plans and offers extended financing through CareCredit.
+- **Appointments:** Patients contact the office by phone at (458) 201-8471 or via the inquiry form on `/contact.html` (no live online scheduling portal).
+
+## Care Team
+- **Dr. Jiyung Kang, DMD** — Lead Dentist
+- **Shannon, RDH** — Registered Dental Hygienist
+- **Edna, EFDA** — Expanded Function Dental Assistant
+- **Kim** — Office Manager
+- **Christina** — Front Desk & Receptionist
+
+## Core Pages
+- [Home](https://dentalmockups.vercel.app/): Overview of clinic services, office tour, hours, and location map.
+- [About & Team](https://dentalmockups.vercel.app/about.html): Dr. Jiyung Kang's biography, care team profiles, and clinic photos.
+- [Technology](https://dentalmockups.vercel.app/technology.html): In-house 3-D CBCT & panoramic X-ray imaging, low-dose digital X-rays, intraoral cameras, and digital impressions.
+- [All Services](https://dentalmockups.vercel.app/services.html): Directory of preventive, restorative, cosmetic, and emergency dental services.
+- [Testimonials](https://dentalmockups.vercel.app/testimonials.html): Verified 5-star Google patient reviews.
+- [Smile Gallery](https://dentalmockups.vercel.app/smile-gallery.html): Before-and-after restorative and cosmetic case showcase.
+- [Patient Info](https://dentalmockups.vercel.app/patient-info.html): New patient forms, insurance & CareCredit financial details, and FAQs.
+- [Contact](https://dentalmockups.vercel.app/contact.html): Direct phone, email, address, hours, and patient inquiry form.
+
+## Dedicated Procedure Guides
+- [Dental Implants](https://dentalmockups.vercel.app/dental-implants.html): 3-D CBCT-guided titanium implant placement and crown, bridge, or snap-on denture restorations.
+- [Root Canals](https://dentalmockups.vercel.app/root-canals.html): Comfortable tooth-saving root canal therapy and same-day pain relief.
+- [General Dentistry](https://dentalmockups.vercel.app/general-dentistry.html): Six-month exams, teeth cleanings, periodontal care, fillings, and low-dose digital X-rays.
+- [Emergency Dentistry](https://dentalmockups.vercel.app/emergency-dentistry.html): Same-day emergency care for toothaches, broken teeth, lost crowns, abscesses, and trauma.
+- [Children's Dentistry](https://dentalmockups.vercel.app/childrens-dentistry.html): Gentle preventive care for children aged 5+, fluoride applications, dental sealants, and custom sports mouthguards.
+- [Crowns and Bridges](https://dentalmockups.vercel.app/crowns-and-bridges.html): Custom ceramic crowns and bridges using comfortable 3-D digital impressions (no messy paste).
+- [Full and Partial Dentures](https://dentalmockups.vercel.app/dentures.html): Lifelike removable full dentures, partial dentures, and snap-on implant-supported dentures.
+- [Tooth Extraction](https://dentalmockups.vercel.app/tooth-extraction.html): Gentle, thoroughly numbed tooth extractions with panoramic X-ray diagnostics and clear recovery guidance.

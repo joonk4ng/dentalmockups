@@ -1,0 +1,8 @@
+name = "sunrise-dental-contact"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+TO_EMAIL = "myeugenedentist@gmail.com"
+FROM_EMAIL = "Sunrise Dental Website <onboarding@resend.dev>"
+ALLOWED_ORIGINS = "https://dentalmockups.vercel.app"

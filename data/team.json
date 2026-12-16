@@ -42,7 +42,7 @@
       "badgeStyle": "after",
       "role": "Registered Dental Hygienist",
       "bio": "Dedicated to gentle, thorough preventive cleanings, gum health care, and helping patients feel relaxed in the chair.",
-      "photo": "assets/staff-1.jpg",
+      "photo": "assets/staff-1.webp",
       "order": 1,
       "active": true
     },
@@ -52,7 +52,7 @@
       "badgeStyle": "after",
       "role": "Expanded Function Dental Assistant",
       "bio": "Supports chairside comfort, digital imaging, and keeps routine, restorative, and urgent dental visits running smoothly.",
-      "photo": "assets/staff-2.jpg",
+      "photo": "assets/staff-2.webp",
       "order": 2,
       "active": true
     },
@@ -62,7 +62,7 @@
       "badgeStyle": "default",
       "role": "Office Manager",
       "bio": "Coordinates clear written treatment estimates, PPO insurance claims, and helps patients navigate financial options with zero pressure.",
-      "photo": "assets/staff-3.jpg",
+      "photo": "assets/staff-3.webp",
       "order": 3,
       "active": true
     },
@@ -72,7 +72,7 @@
       "badgeStyle": "default",
       "role": "Front Desk & Receptionist",
       "bio": "Welcomes patients at our Willakenzie Rd front desk, coordinates Tue–Fri scheduling, and assists promptly with urgent phone calls.",
-      "photo": "assets/staff-4.jpg",
+      "photo": "assets/staff-4.webp",
       "order": 4,
       "active": true
     }

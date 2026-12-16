@@ -1,0 +1,41 @@
+# Sunrise Dental of Eugene — robots.txt
+# Host-agnostic: update the Sitemap domain below when moving to your final custom domain.
+
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /dental-mockups-portal.html
+
+# Explicitly welcome major search & AI answer engines
+User-agent: Googlebot
+Allow: /
+Disallow: /admin/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /admin/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /admin/
+
+User-agent: Applebot
+Allow: /
+Disallow: /admin/
+
+# Block heavy bulk scraper crawlers
+User-agent: Bytespider
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+Sitemap: https://dentalmockups.vercel.app/sitemap.xml
