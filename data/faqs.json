@@ -7,7 +7,7 @@
     },
     {
       "question": "Do you accept dental insurance?",
-      "answer": "Yes! We work with most major PPO dental insurance plans—including Delta Dental, Cigna, MetLife, Aetna, and BlueCross—and file claims on your behalf so you always know your estimated coverage upfront.",
+      "answer": "Yes! We work with most major PPO dental insurance plans—including Delta Dental, Cigna, MetLife, Aetna, and BlueCross—and file claims on your behalf so you always know your estimated coverage upfront. Please note that we do not accept Oregon Health Plan (OHP).",
       "active": true
     },
     {

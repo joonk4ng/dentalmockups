@@ -11,7 +11,7 @@
 - **Office Hours:** Tuesday – Friday, 8:00 AM – 5:00 PM (Closed Saturday, Sunday, Monday)
 - **Service Area:** Eugene, Lane County, Oregon, and Southern Washington
 - **Emergency Policy:** Same-day emergency appointments available during Tue–Fri office hours; after-hours voicemails are returned promptly.
-- **Insurance & Financing:** Accepts most major dental insurance plans and offers extended financing through CareCredit.
+- **Insurance & Financing:** Accepts most major PPO dental insurance plans (does **not** accept Oregon Health Plan / OHP) and offers extended financing through CareCredit.
 - **Appointments:** Patients contact the office by phone at (458) 201-8471 or via the inquiry form on `/contact.html` (no live online scheduling portal).
 
 ## Care Team
