@@ -283,7 +283,7 @@ document.addEventListener('DOMContentLoaded', () => {
               contactMethod: method,
               topic: focus,
               message,
-              companyWebsite: honeypot ? honeypot.value : '',
+              companyWebsite: hpInput ? hpInput.value : '',
               turnstileToken: turnstileField ? turnstileField.value : '',
               submittedAt: new Date().toISOString(),
             }),
