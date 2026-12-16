@@ -15,7 +15,7 @@ backend:
   name: github
   repo: joonk4ng/dentalmockups
   branch: main
-  # base_url: https://sveltia-cms-auth.YOUR-SUBDOMAIN.workers.dev
+  base_url: https://sveltia-cms-auth.myeugenedentist.workers.dev
 
 media_folder: "assets/uploads"
 public_folder: "assets/uploads"
