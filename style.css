@@ -4530,3 +4530,75 @@ html.accessible-mode :focus-visible {
     align-items: center;
   }
 }
+
+/* Closed-hours telemetry indicator */
+.status-pulse--closed {
+  background: #f59e0b !important;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.22) !important;
+  animation: none !important;
+}
+
+/* ==========================================================================
+   PRINT-FRIENDLY STYLESHEET (Clean Black-on-White for Patients)
+   ========================================================================== */
+@media print {
+  *, *::before, *::after {
+    background: transparent !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    font-size: 11pt !important;
+    line-height: 1.45 !important;
+  }
+
+  .ambient-glow,
+  .mobile-drawer,
+  .mobile-menu-btn,
+  .mobile-sticky-bar,
+  .a11y-floating-btn,
+  .desktop-nav,
+  .header-actions,
+  .hero-tour-nav,
+  .hero-priority-links,
+  .contact-quick-actions,
+  .skip-link {
+    display: none !important;
+  }
+
+  .site-header {
+    position: static !important;
+    border-bottom: 1.5pt solid #000000 !important;
+    padding: 0.5rem 0 !important;
+  }
+
+  .swiss-telemetry-bar {
+    border-bottom: 1pt solid #666666 !important;
+  }
+
+  .swiss-card,
+  .procedure-prose-card,
+  .procedure-step-card,
+  .info-card,
+  .outcome-card,
+  .promo-card,
+  .consultation-card,
+  .home-contact-banner {
+    border: 1pt solid #cccccc !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .faq-answer {
+    display: block !important;
+    max-height: none !important;
+    opacity: 1 !important;
+  }
+
+  a {
+    text-decoration: underline !important;
+  }
+}

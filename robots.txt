@@ -4,7 +4,6 @@
 User-agent: *
 Allow: /
 Disallow: /admin/
-Disallow: /dental-mockups-portal.html
 
 # Explicitly welcome major search & AI answer engines
 User-agent: Googlebot

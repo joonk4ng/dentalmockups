@@ -1013,6 +1013,98 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
+  // --- 11. Live Eugene Office Hours Status (Pacific Time) ---
+  const updateLiveClinicStatus = () => {
+    const statusTag = document.querySelector('.telemetry-left .mono-tag:first-child');
+    if (!statusTag) return;
+    try {
+      const now = new Date();
+      const parts = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'America/Los_Angeles',
+        weekday: 'short',
+        hour: 'numeric',
+        minute: 'numeric',
+        hour12: false,
+      }).formatToParts(now);
+      const dayMap = {};
+      parts.forEach((p) => { dayMap[p.type] = p.value; });
+      const day = dayMap.weekday; // Sun, Mon, Tue, Wed, Thu, Fri, Sat
+      const hour = parseInt(dayMap.hour, 10) % 24;
+      const minute = parseInt(dayMap.minute, 10) || 0;
+      const mins = hour * 60 + minute;
+      const openDays = ['Tue', 'Wed', 'Thu', 'Fri'];
+      const isOpenDay = openDays.includes(day);
+      const isOpenNow = isOpenDay && mins >= 8 * 60 && mins < 17 * 60;
+
+      let label = 'WELCOMING NEW PATIENTS';
+      if (isOpenNow) {
+        label = 'OPEN NOW · UNTIL 5:00 PM';
+      } else if (isOpenDay && mins < 8 * 60) {
+        label = 'OPENS TODAY AT 8:00 AM';
+      } else if (day === 'Mon' || (isOpenDay && day !== 'Fri' && mins >= 17 * 60)) {
+        label = 'CLOSED · OPENS TOMORROW 8:00 AM';
+      } else {
+        label = 'CLOSED · OPENS TUE 8:00 AM';
+      }
+
+      statusTag.textContent = '';
+      const dot = document.createElement('span');
+      dot.className = isOpenNow ? 'status-pulse' : 'status-pulse status-pulse--closed';
+      statusTag.append(dot, document.createTextNode(' ' + label));
+    } catch (_) {
+      // Keep static fallback if Intl timezone is unavailable
+    }
+  };
+  updateLiveClinicStatus();
+
+  // --- 12. Phone Number Auto-Formatting & Copy Address Helper ---
+  const phoneInput = document.getElementById('patientPhone');
+  if (phoneInput) {
+    phoneInput.addEventListener('input', () => {
+      const raw = phoneInput.value;
+      // Preserve international numbers starting with '+'
+      if (raw.trim().startsWith('+')) return;
+      const digits = raw.replace(/\D/g, '').slice(0, 10);
+      let formatted = digits;
+      if (digits.length > 6) {
+        formatted = `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6)}`;
+      } else if (digits.length > 3) {
+        formatted = `(${digits.slice(0, 3)}) ${digits.slice(3)}`;
+      } else if (digits.length > 0 && raw.includes('(')) {
+        formatted = `(${digits}`;
+      }
+      if (phoneInput.value !== formatted) {
+        phoneInput.value = formatted;
+      }
+    });
+  }
+
+  const copyAddressBtn = document.getElementById('copyAddressBtn');
+  if (copyAddressBtn) {
+    copyAddressBtn.addEventListener('click', async () => {
+      const address = copyAddressBtn.getAttribute('data-address') || '2550 Willakenzie Rd #3, Eugene, OR 97401';
+      try {
+        await navigator.clipboard.writeText(address);
+      } catch (_) {
+        const tmp = document.createElement('textarea');
+        tmp.value = address;
+        tmp.setAttribute('readonly', '');
+        tmp.style.position = 'absolute';
+        tmp.style.left = '-9999px';
+        document.body.appendChild(tmp);
+        tmp.select();
+        document.execCommand('copy');
+        document.body.removeChild(tmp);
+      }
+      const original = copyAddressBtn.textContent;
+      copyAddressBtn.textContent = 'Copied! ✓';
+      if (a11yAnnouncer) a11yAnnouncer.textContent = 'Clinic address copied to clipboard.';
+      setTimeout(() => {
+        copyAddressBtn.textContent = original;
+      }, 2500);
+    });
+  }
+
   hydrateClinic();
   hydrateTeam();
   hydrateOfficePhotos();
