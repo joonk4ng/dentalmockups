@@ -2,9 +2,20 @@
   "cases": [
     {
       "caseNumber": "CASE #01",
+      "category": "restorative",
+      "badge": "ESTHETIC CROWNS",
+      "badgeStyle": "gold",
+      "title": "Esthetic Anterior Crowns",
+      "summary": "Custom ceramic crowns restoring worn, spaced upper front teeth for a bright, even, natural-looking smile.",
+      "beforePhoto": "assets/gallery-crowns-before.webp",
+      "afterPhoto": "assets/gallery-crowns-after.webp",
+      "active": true
+    },
+    {
+      "caseNumber": "CASE #02",
       "category": "veneers",
       "badge": "PORCELAIN VENEERS",
-      "badgeStyle": "gold",
+      "badgeStyle": "sky",
       "title": "Natural Enamel Shape & Symmetry",
       "summary": "Custom-shaded porcelain veneers designed to repair chipped edges while keeping natural translucency and warmth.",
       "beforePhoto": "",
@@ -12,23 +23,12 @@
       "active": true
     },
     {
-      "caseNumber": "CASE #02",
+      "caseNumber": "CASE #03",
       "category": "whitening",
       "badge": "IN-OFFICE WHITENING",
       "badgeStyle": "sky",
       "title": "45-Minute Gentle Brightening",
       "summary": "Lifted years of coffee staining in a single relaxing visit using our low-sensitivity whitening gel.",
-      "beforePhoto": "",
-      "afterPhoto": "",
-      "active": true
-    },
-    {
-      "caseNumber": "CASE #03",
-      "category": "restorative",
-      "badge": "CERAMIC CROWNS",
-      "badgeStyle": "sky",
-      "title": "Natural-Looking Molar & Bite Restoration",
-      "summary": "Metal-free ceramic crowns matched precisely to surrounding teeth for lasting bite strength and comfort.",
       "beforePhoto": "",
       "afterPhoto": "",
       "active": true

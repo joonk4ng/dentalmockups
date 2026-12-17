@@ -1105,6 +1105,17 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // --- 13. Click-to-Reveal Clinical Surgical Photos ---
+  document.querySelectorAll('[data-clinical-reveal]').forEach((slot) => {
+    const btn = slot.querySelector('.clinical-reveal-btn');
+    if (!btn) return;
+    btn.addEventListener('click', () => {
+      slot.classList.add('is-revealed');
+      btn.setAttribute('aria-pressed', 'true');
+      if (a11yAnnouncer) a11yAnnouncer.textContent = 'Clinical implant placement photo revealed.';
+    });
+  });
+
   hydrateClinic();
   hydrateTeam();
   hydrateOfficePhotos();

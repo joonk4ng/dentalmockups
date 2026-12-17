@@ -4567,6 +4567,57 @@ html.accessible-mode .footer-staff-link {
   text-decoration: underline;
 }
 
+/* Optional click-to-reveal blur for surgical clinical photos */
+.clinical-blur-slot {
+  position: relative;
+  overflow: hidden;
+}
+
+.clinical-blur-slot img {
+  filter: blur(14px) brightness(0.75);
+  transform: scale(1.06);
+  transition: filter 0.3s ease, transform 0.3s ease;
+}
+
+.clinical-blur-slot.is-revealed img {
+  filter: none;
+  transform: none;
+}
+
+.clinical-reveal-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: fit-content;
+  height: fit-content;
+  padding: 0.55rem 1rem;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(12, 19, 34, 0.86);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  z-index: 2;
+  transition: var(--transition);
+}
+
+.clinical-reveal-btn:hover,
+.clinical-reveal-btn:focus-visible {
+  background: var(--sun-gold);
+  color: #0c1322;
+  border-color: var(--sun-gold);
+}
+
+.clinical-blur-slot.is-revealed .clinical-reveal-btn {
+  opacity: 0;
+  pointer-events: none;
+}
+
 /* ==========================================================================
    PRINT-FRIENDLY STYLESHEET (Clean Black-on-White for Patients)
    ========================================================================== */
