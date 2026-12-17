@@ -23,13 +23,13 @@
       "active": true
     },
     {
-      "title": "Bright Consultation Hub",
+      "title": "Bright Consultation Room",
       "caption": "Natural daylight, calming greenery, and clear views into our clinical wing.",
       "alt": "Bright consultation and front desk area with lush plants and glass partitions",
       "image": "assets/office-consult-area.webp",
       "showInHero": true,
       "heroTab": "Consult",
-      "heroLabel": "Consultation Hub • Eugene, OR",
+      "heroLabel": "Bright Consultation Room • Eugene, OR",
       "showOnHome": true,
       "active": true
     },
@@ -45,7 +45,7 @@
       "active": true
     },
     {
-      "title": "Spacious Clinical Corridor",
+      "title": "Convenient Interior Layout for Your Dental Needs",
       "caption": "Easy, stroller- and accessibility-friendly layout between treatment bays.",
       "alt": "Spacious clinic corridor connecting Sunrise Dental treatment suites",
       "image": "assets/office-hallway.webp",
